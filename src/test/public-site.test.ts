@@ -116,3 +116,13 @@ describe("fallback + schemas", () => {
     expect(isRateLimited(5, 5)).toBe(true);
   });
 });
+
+import { matchesStaff } from "@/features/branch/StaffSearch";
+describe("staff search", () => {
+  it("matches name, email and team case-insensitively", () => {
+    expect(matchesStaff("karm", ["Karam Ibrahim", "karm.salesman@newscarab-luxor.com"])).toBe(true);
+    expect(matchesStaff("SALES", ["Mona Ahmed", null, "Sales"])).toBe(true);
+    expect(matchesStaff("zzz", ["Mona Ahmed"])).toBe(false);
+    expect(matchesStaff("  ", ["x"])).toBe(true);
+  });
+});
