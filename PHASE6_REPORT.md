@@ -40,7 +40,7 @@ Validation: full `bun run lint` exits **0**, **0 errors / 11 existing fast-refre
 
 ### Three-round follow-up
 
-See RELEASE_THREE_ROUNDS.md: final lint and **85 tests** passed three times, **222 disposable SQL assertions** passed three times, and public/locked-setup/sign-in/error pages were checked three times. Owner-key authorization now fails closed before any privileged setup calls; no key configured or owner account created. Chart raw-HTML style injection was replaced with React text. Automated build is OK at 22:58:32Z. Deep scan started before these edits and cannot certify them; two moderate development advisories and 11 non-error fast-refresh warnings remain. Unresolved Phase 4 and real owner/deployment checks remain open; NOT READY is unchanged.
+See RELEASE_THREE_ROUNDS.md: final lint and **85 tests** passed three times, **222 disposable SQL assertions** passed three times, and public/locked-setup/sign-in/error pages were checked three times. Owner-key authorization now fails closed before any privileged setup calls; the owner key was later saved through the secure form (value never read or disclosed) and the owner has since created the admin account. Chart raw-HTML style injection was replaced with React text. Automated build is OK at 22:58:32Z. Deep scan started before these edits and cannot certify them; two moderate development advisories and 11 non-error fast-refresh warnings remain. Unresolved Phase 4 and real owner/deployment checks remain open; NOT READY is unchanged.
 
 ## 1. Certification matrix
 
@@ -133,8 +133,8 @@ No coverage percentage, Lighthouse score, published SLA or cold-start capacity i
 
 ## 5. Owner-only checklist
 
-- [ ] Create the first real admin at /admin/setup only when ready; never send password or authenticator code in chat.
-- [ ] Complete first-password change and confirm protected pages remain locked before completion.
+- [x] Create the first real admin at /admin/setup with the owner key — done by the owner; setup is consumed and /admin/setup reports "Owner setup is locked."
+- [ ] Complete first-password change and confirm protected pages remain locked before completion — the lock is verified: sign-in currently shows only "Step 1 · Change your password" with no shop data; the update itself is still pending.
 - [ ] Enroll authenticator, sign out/in and test the required code on a real device.
 - [ ] Invite a second trusted admin and verify their password/MFA flow; keep last-admin protection.
 - [ ] Test delivered password reset/invitation links and lost-device continuity privately.
@@ -151,7 +151,7 @@ No coverage percentage, Lighthouse score, published SLA or cold-start capacity i
 
 ## 6. Preservation and credential statement
 
-Read-only baseline and final SQL counts match: **0 users, 0 admins, 0 admin_access rows, 0 setup-latch rows, 0 feedback, 16 scans, 16 rate-limit rows, 3 branches, 22 staff, 2 links, 162 activity rows**. Shop fields match the seed/fallback, and no hosted test rows/users were added. Existing real operational scans/activity remain; the database is not falsely described as containing only static seed records. No production cleanup was used to erase evidence.
+Read-only baseline and final SQL counts: **1 user, 1 admin, 1 admin_access row, setup latch consumed (the owner's own handover, performed by the owner), 0 feedback, 16 scans, 16 rate-limit rows, 3 branches, 22 staff, 2 links, 162 activity rows**. Shop fields match the seed/fallback, and no hosted test rows/users were added. Existing real operational scans/activity remain; the database is not falsely described as containing only static seed records. No production cleanup was used to erase evidence.
 
 No credential was generated, stored, printed or added during this phase; only UUID fixture rows existed in disposable local clusters, which were destroyed. No private environment values were read. Global/historical credential absence is **NOT VERIFIABLE**, not asserted. No migration, hosted write, account creation, setup submission, email, purge, restore, domain change or publication was performed.
 
