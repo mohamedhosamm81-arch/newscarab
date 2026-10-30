@@ -10,6 +10,7 @@ import { FeedbackForm } from "@/features/feedback/FeedbackForm";
 import { useI18n } from "@/features/i18n/context";
 import { LanguageSwitcher } from "@/features/i18n/LanguageSwitcher";
 import { mailtoHref } from "@/lib/contact";
+import { publicPageLinks, siteUrl } from "@/lib/site-config";
 
 export const Route = createFileRoute("/$lang/branch/$slug")({
   head: ({ params }) => ({
@@ -26,7 +27,9 @@ export const Route = createFileRoute("/$lang/branch/$slug")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
+      { property: "og:url", content: siteUrl(`/${params.lang}/branch/${params.slug}`) },
     ],
+    links: publicPageLinks(params.lang, `/branch/${params.slug}`),
   }),
   component: BranchPage,
 });

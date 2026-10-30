@@ -1,19 +1,22 @@
 import { useEffect, useState } from "react";
 import QRCode from "qrcode";
 import { downloadBlob } from "@/lib/csv";
+import { qrTarget, SITE_ORIGIN } from "@/lib/site-config";
+import { Button } from "@/components/ui/button";
 
-const DEFAULT_BASE = "https://www.newscarab.com";
-
-export function qrTarget(base: string, path: string): string {
-  const url = new URL(path, base);
-  url.searchParams.set("src", "qr");
-  return url.toString();
-}
+export { qrTarget } from "@/lib/site-config";
+const QR_OPTIONS = {
+  margin: 2,
+  width: 1024,
+  color: { dark: "#030303", light: "#FFFFFF" },
+  errorCorrectionLevel: "H" as const,
+};
 
 export default function QrTab() {
-  const [base, setBase] = useState(
-    typeof window !== "undefined" ? window.location.origin : DEFAULT_BASE,
-  );
+  const [base, setBase] = useState(SITE_ORIGIN);
+  useEffect(() => {
+    if (!SITE_ORIGIN) setBase(window.location.origin);
+  }, []);
   const [path, setPath] = useState("/luxor");
   const [png, setPng] = useState("");
   const target = (() => {
@@ -23,21 +26,25 @@ export default function QrTab() {
       return "";
     }
   })();
-  const opts = {
-    margin: 2,
-    width: 1024,
-    color: { dark: "#030303", light: "#FFFFFF" },
-    errorCorrectionLevel: "H" as const,
-  };
-
   useEffect(() => {
-    if (target) void QRCode.toDataURL(target, opts).then(setPng);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    let active = true;
+    setPng("");
+    if (target)
+      void QRCode.toDataURL(target, QR_OPTIONS)
+        .then((value) => {
+          if (active) setPng(value);
+        })
+        .catch(() => {
+          if (active) setPng("");
+        });
+    return () => {
+      active = false;
+    };
   }, [target]);
 
   async function downloadSvg() {
     downloadBlob(
-      await QRCode.toString(target, { ...opts, type: "svg" }),
+      await QRCode.toString(target, { ...QR_OPTIONS, type: "svg" }),
       "new-scarab-qr.svg",
       "image/svg+xml",
     );
@@ -83,12 +90,12 @@ export default function QrTab() {
           The address has no language, so each visitor gets their own language automatically.
         </p>
         <div className="flex gap-2">
-          <button className="btn-gold btn-gold-sm w-auto" onClick={downloadPng} disabled={!png}>
+          <Button className="btn-gold btn-gold-sm w-auto" onClick={downloadPng} disabled={!png}>
             Download PNG
-          </button>
-          <button className="btn-gold btn-gold-sm w-auto" onClick={downloadSvg} disabled={!target}>
+          </Button>
+          <Button className="btn-gold btn-gold-sm w-auto" onClick={downloadSvg} disabled={!target}>
             Download SVG
-          </button>
+          </Button>
         </div>
       </div>
       {png && (

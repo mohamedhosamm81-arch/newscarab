@@ -36,13 +36,13 @@ Admin → **Branches**: edit details, toggle Coming Soon, add a new branch. Admi
 - Interface texts live in `src/locales/{code}/common.json`. **To add a language:** copy `en/common.json` to a new folder, translate it, and add one entry to `LOCALES` in `src/features/i18n/registry.ts` (code, native name, direction, fonts). Tests check that every file has the same keys.
 
 ## QR code
-Admin → **QR code**: download PNG or SVG for print. The code points to the unprefixed address (e.g. `https://www.newscarab.com/luxor?src=qr`) so each visitor lands in their own language, and the visit is counted as "QR".
+Admin → **QR code**: download PNG or SVG for print. The default address comes from `VITE_SITE_URL` (current browser origin when unset). The code points to `/luxor?src=qr` or `/?src=qr` on that address so each visitor lands in their own language. Print final codes only after the verified public domain is live.
 
 ## Custom domain
-Recommended: a subdomain such as `welcome.newscarab.com`. Connect it in Project Settings → Domains, then update the site address in the QR tool and reprint.
+The proposed `welcome.newscarab.com` is not configured. Connect an owner-approved domain in Project Settings → Domains and set `VITE_SITE_URL` once for metadata, sitemap, robots and QR defaults. See [production configuration, HTTPS and redirect checks](PRODUCTION.md).
 
 ## Backups and data retention
-Lovable Cloud keeps automatic database backups. Ratings older than 12 months can be removed with **Purge data older than 12 months** in the Ratings tab. Rate-limit records are deleted automatically after 24 hours. Visit counts contain no personal data and no cookies.
+Cloud documents daily database snapshots with up to roughly 14 days' retention; actual snapshots here remain unverified. Storage files are not included, and restores lose newer data and revert schema. See [backup/export, restore and rollback instructions](PRODUCTION.md). The Ratings purge is manual, confirmation-protected and currently uses a 365-day cutoff; no production purge was run. Rate-limit cleanup runs hourly for records older than 24 hours.
 
 ## Security notes
 - Admin rights live in a separate roles table. The database requires `is_mfa_admin()` (role + verified authenticator + completed password change); hiding the admin page is not the protection.

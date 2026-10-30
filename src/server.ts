@@ -2,6 +2,8 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { withSecurityHeaders } from "./lib/security-headers";
+import { robotsText, sitemapXml } from "./lib/search-documents";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -44,36 +46,47 @@ function isH3SwallowedErrorBody(body: string): boolean {
   }
 }
 
-// Strict browser security policy. frame-ancestors allows the Lovable editor preview only.
-const CSP = [
-  "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'",
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-  "font-src 'self' https://fonts.gstatic.com",
-  "img-src 'self' data: blob:",
-  "connect-src 'self' https://*.supabase.co https://*.lovable.cloud wss://*.supabase.co",
-  "object-src 'none'",
-  "base-uri 'self'",
-  "form-action 'self'",
-  "frame-ancestors 'self' https://lovable.dev https://*.lovable.dev https://*.lovable.app",
-].join("; ");
-
-function withSecurityHeaders(response: Response): Response {
-  const res = new Response(response.body, response);
-  res.headers.set("Content-Security-Policy", CSP);
-  res.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
-  res.headers.set("X-Content-Type-Options", "nosniff");
-  res.headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=()");
-  res.headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
-  return res;
-}
-
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    const url = new URL(request.url);
     try {
+      if (url.pathname === "/robots.txt" || url.pathname === "/sitemap.xml") {
+        if (request.method !== "GET" && request.method !== "HEAD")
+          return withSecurityHeaders(
+            new Response(null, { status: 405, headers: { Allow: "GET, HEAD" } }),
+            url.pathname,
+          );
+        let body: string;
+        if (url.pathname === "/robots.txt") body = robotsText(url.origin);
+        else {
+          const { readPublicSnapshot } = await import("./features/shared/traffic.server");
+          const { loadWithFallback } = await import("./features/shared/public-data");
+          const { default: dict } = await import("./locales/en/common.json");
+          const data = await loadWithFallback(() => readPublicSnapshot("en"), dict, 3000);
+          body = sitemapXml(
+            url.origin,
+            data.branches.filter((b) => !b.comingSoon).map((b) => b.slug),
+            data.enabledLocales,
+          );
+        }
+        return withSecurityHeaders(
+          new Response(request.method === "HEAD" ? null : body, {
+            headers: {
+              "Content-Type": url.pathname.endsWith(".xml")
+                ? "application/xml; charset=utf-8"
+                : "text/plain; charset=utf-8",
+              "Cache-Control": "public, max-age=60, s-maxage=60",
+            },
+          }),
+          url.pathname,
+        );
+      }
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
-      const secured = withSecurityHeaders(await normalizeCatastrophicSsrResponse(response));
+      const secured = withSecurityHeaders(
+        await normalizeCatastrophicSsrResponse(response),
+        url.pathname,
+      );
       if (
         /^\/assets\/[^/]+-[a-zA-Z0-9_-]{8,}\./.test(new URL(request.url).pathname) &&
         secured.ok
@@ -83,10 +96,13 @@ export default {
       return secured;
     } catch (error) {
       console.error(error);
-      return new Response(renderErrorPage(), {
-        status: 500,
-        headers: { "content-type": "text/html; charset=utf-8" },
-      });
+      return withSecurityHeaders(
+        new Response(renderErrorPage(), {
+          status: 500,
+          headers: { "content-type": "text/html; charset=utf-8" },
+        }),
+        url.pathname,
+      );
     }
   },
 };
