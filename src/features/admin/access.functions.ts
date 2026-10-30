@@ -107,7 +107,9 @@ export const removeAdmin = createServerFn({ method: "POST" })
     if (error || !allowed) throw new Error("Forbidden");
     const { data: user } = await context.supabase.auth.getUser();
     await verifySensitivePassword(user.user?.email, data.currentPassword, context.userId);
-    const { data: removed, error: removeError } = await context.supabase.rpc("remove_admin", {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data: removed, error: removeError } = await supabaseAdmin.rpc("remove_admin_as", {
+      _actor: context.userId,
       _user_id: data.userId,
     });
     return { ok: !removeError && removed === true };

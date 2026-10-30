@@ -20,7 +20,7 @@ try {
     create function auth.jwt() returns jsonb language sql as $$ select coalesce(nullif(current_setting('request.jwt.claims',true),''),'{}')::jsonb $$;
     create function auth.role() returns text language sql as $$ select current_user::text $$;
     grant usage on schema auth to anon,authenticated,service_role; grant execute on all functions in schema auth to anon,authenticated,service_role;`);
-  for (const file of ["0000_core_schema.sql", "0005_admin_settings_fallback_recipient.sql", "0006_require_mfa_for_admin_and_atomic_setup.sql", "0008_public_policy_mfa_helper_execute.sql", "0009_admin_handover_password_and_membership.sql"]) {
+  for (const file of ["0000_core_schema.sql", "0005_admin_settings_fallback_recipient.sql", "0006_require_mfa_for_admin_and_atomic_setup.sql", "0008_public_policy_mfa_helper_execute.sql", "0009_admin_handover_password_and_membership.sql", "0010_admin_removal_requires_server_reauthentication.sql"]) {
     await sql.unsafe(readFileSync(`drizzle/migrations/${file}`, "utf8"));
   }
   check((await sql`select public.admin_setup_is_open() open`)[0]?.["open"], true);
@@ -43,6 +43,9 @@ try {
   try { await asUser(adminId,"aal2","update public.admin_access set must_change_password=false where user_id=$1",[adminId]); } catch { denied = true; }
   check(denied,true);
   denied = false;
+  try { await sql`select public.remove_admin_as(${adminId}::uuid,${adminId}::uuid)`; } catch { denied = true; }
+  check(denied,true);
+  denied = false;
   try { await asUser(adminId,"aal2","select public.remove_admin($1::uuid)",[adminId]); } catch { denied = true; }
   check(denied,true);
   await sql`select public.grant_additional_admin(${adminId}::uuid,${ids[2]}::uuid)`;
@@ -50,8 +53,8 @@ try {
   await sql`update public.admin_access set must_change_password=false where user_id=${ids[2]}`;
   // Two simultaneous removals must never leave zero administrators.
   const removals = await Promise.allSettled([
-    asUser(adminId,"aal2","select public.remove_admin($1::uuid)",[String(ids[2])]),
-    asUser(String(ids[2]),"aal2","select public.remove_admin($1::uuid)",[adminId]),
+    sql`select public.remove_admin_as(${adminId}::uuid,${ids[2]}::uuid)`,
+    sql`select public.remove_admin_as(${ids[2]}::uuid,${adminId}::uuid)`,
   ]);
   check(removals.filter(r => r.status === "fulfilled").length,1);
   check(Number((await sql`select count(*) n from public.user_roles where role='admin'`)[0]?.["n"]),1);

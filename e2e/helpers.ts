@@ -8,11 +8,15 @@ export function totp(base32Secret: string, at = Date.now()): string {
   let bits = "";
   for (const ch of base32Secret.replace(/=+$/, "").toUpperCase())
     bits += alphabet.indexOf(ch).toString(2).padStart(5, "0");
-  const key = Buffer.from(bits.match(/.{8}/g)!.map((b) => parseInt(b, 2)));
+  const groups = bits.match(/.{8}/g);
+  if (!groups) throw new Error("Invalid TOTP key");
+  const key = Buffer.from(groups.map((b) => parseInt(b, 2)));
   const counter = Buffer.alloc(8);
   counter.writeBigUInt64BE(BigInt(Math.floor(at / 1000 / 30)));
   const h = createHmac("sha1", key).update(counter).digest();
-  const o = h[h.length - 1]! & 0xf;
+  const last = h[h.length - 1];
+  if (last === undefined) throw new Error("Invalid TOTP digest");
+  const o = last & 0xf;
   return String((h.readUInt32BE(o) & 0x7fffffff) % 1_000_000).padStart(6, "0");
 }
 
@@ -30,6 +34,9 @@ export function env() {
     throw new Error(
       "E2E needs SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY and SUPABASE_PUBLISHABLE_KEY",
     );
+  const host = new URL(url).hostname;
+  if (!["127.0.0.1", "localhost", "[::1]"].includes(host))
+    throw new Error("Admin E2E refuses hosted backends; use a disposable local Auth stack.");
   return { url, service, anon, appUrl: process.env.E2E_APP_URL ?? "http://localhost:8080" };
 }
 
