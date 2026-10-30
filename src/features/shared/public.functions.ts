@@ -73,6 +73,7 @@ export const getPublicData = createServerFn({ method: "GET" })
         return { slug: b.slug, name: tr?.name ?? b.name, address: tr?.address ?? b.address, email: b.email, comingSoon: b.coming_soon };
       }),
       staffByBranch,
+      enabledLocales: (() => { const v = settings.data.find((s) => s.key === "enabled_locales")?.value; return Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : []; })(),
     };
   });
 

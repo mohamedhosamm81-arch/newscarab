@@ -13,6 +13,7 @@ export interface PublicData {
   links: PublicLink[];
   branches: PublicBranch[];
   staffByBranch: Record<string, PublicStaff[]>;
+  enabledLocales: string[];
 }
 
 /** Builds the page data from the bundled seed + translations, used when the database is slow or unreachable. */
@@ -30,6 +31,7 @@ export function buildFallback(dict: Dict): PublicData {
       email: b.email,
       comingSoon: b.comingSoon,
     })),
+    enabledLocales: [],
     staffByBranch: { luxor: LUXOR_STAFF.map((s) => ({ id: null, name: s.name, department: s.department, title: null, email: s.email, phone: s.phone })) },
   };
 }
