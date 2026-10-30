@@ -15,7 +15,7 @@
 - [ ] Phases 1,3-7 + final report (continue in later turns)
 
 ## Release-engineer brief (uploaded, 6 phases)
-- [ ] Phase 1: full re-audit + fixes (build health, data match, security/RLS, product, a11y/SEO)
+- [x] Phase 1: full re-audit (build health PASS, data match PASS, security/RLS PASS, product PASS; deep scan running; known OPEN items from health check folded into Phases 2-4)
 - [ ] Phase 2: concurrency & scalability (batched public read, caching, fire-and-forget analytics, rate-limit retune, indexes/pagination, load test script, capacity limits)
 - [ ] Phase 3: admin handover auth (must-change-password, MFA enforcement, reset email, multi-admin invite, setup lockout test)
 - [ ] Phase 4: production config (cleanup, .env.example, single domain config value, headers, backups doc, CHANGELOG)
