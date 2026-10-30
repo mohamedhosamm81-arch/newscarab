@@ -2,9 +2,9 @@
 
 Date: 2026-10-30 UTC. Candidate: **1.0.0-rc.1**.
 
-## Verdict: NOT READY — updated 2026-10-30 23:05 UTC
+## Verdict: NOT READY — updated 2026-10-30 23:17 UTC
 
-All agent-executable checks now pass, including the previously blocking formatting gate. The candidate still cannot be certified ready to publish: every remaining blocker is owner-only — it requires the owner's real admin account, private credentials, domain, backups page or publication decision, none of which may be performed or simulated here. No publishing was attempted. Phase 4 remains explicitly open.
+All agent-executable checks now pass, including the previously blocking formatting gate. The owner has since created the real admin account with the private owner key, so one-time setup is consumed and /admin/setup reports "Owner setup is locked." The candidate still cannot be certified ready to publish: every remaining blocker is owner-only — completing the password update and authenticator enrollment, domain, backups page or publication decision, none of which may be performed or simulated here. No publishing was attempted. Phase 4 remains explicitly open.
 
 ### Completed checks (agent-side, all passing)
 
@@ -13,12 +13,12 @@ All agent-executable checks now pass, including the previously blocking formatti
 - **Disposable database suites — PASS:** 16 handover assertions + 206 RLS-matrix assertions (222 total), run against throwaway local clusters only.
 - **Isolated load — PASS:** 200 concurrent connections p97.5 38 ms, 300-scan burst p95 244.74 ms, 20-rating burst p95 38.06 ms, zero errors; rate-limit race admits exactly 20.
 - **Security posture — PASS within scope:** 0 vulnerabilities in 55 production dependencies; quick database scan clean except two intentional public-read notices; input-size bounding fixed and tested; setup now fails closed without the owner key.
-- **Data preservation — PASS:** production counts identical before/after (0 users/admins/access/latch, 0 feedback, 16 scans, 16 rate-limit rows, 3 branches, 22 staff, 2 links, 162 activity); shop content matches the seed exactly; unused admin setup untouched.
+- **Data preservation — PASS:** shop content and traffic records unchanged (0 feedback, 16 scans, 16 rate-limit rows, 3 branches, 22 staff, 2 links, 162 activity) and the seed matches exactly. The only account change is the owner's own admin handover (1 user, 1 admin, 1 access row, setup latch consumed), performed by the owner, not by the agent.
 - **Public UI — PASS locally:** language redirects, canonical/hreflang, narrow-screen and Arabic RTL layouts, private-page headers, 404 behavior verified in browser checks.
 
 ### Remaining blockers (owner-only — cannot be done or faked by the agent)
 
-1. **Real first-admin creation at /admin/setup** with the private owner key, then password change and authenticator enrollment on a real device (T04, S04 follow-up).
+1. **Finish the admin handover** — the owner's account is created and one-time setup is consumed and locked, but the password update and authenticator enrollment on a real device are still pending, so admin data access stays blocked by design (T04, S04 follow-up).
 2. **Domain, HTTPS and redirect verification** plus published-site headers, sitemap and email return links — requires the owner to publish and configure a domain (O01, O03 — Phase 4, still open).
 3. **Backup inventory** — owner must open the Backups page and confirm the newest UTC snapshot (O02 — Phase 4, still open).
 4. **Staff notification email** — needs an owner-verified sender domain (O06).
