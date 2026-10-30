@@ -446,6 +446,12 @@ export type Database = {
     }
     Functions: {
       claim_first_admin: { Args: { _user_id: string }; Returns: boolean }
+      consume_visitor_limit: {
+        Args: { _action: string; _key: string; _limit: number }
+        Returns: boolean
+      }
+      get_public_snapshot: { Args: { _locale: string }; Returns: Json }
+      get_visit_stats: { Args: never; Returns: Json }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -454,6 +460,17 @@ export type Database = {
         Returns: boolean
       }
       is_mfa_admin: { Args: never; Returns: boolean }
+      purge_expired_rate_limits: { Args: never; Returns: undefined }
+      record_public_scan: {
+        Args: {
+          _branch_slug?: string
+          _key: string
+          _language: string
+          _path: string
+          _source: Database["public"]["Enums"]["scan_source"]
+        }
+        Returns: boolean
+      }
     }
     Enums: {
       app_role: "admin"
