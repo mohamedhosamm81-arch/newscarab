@@ -3,7 +3,8 @@
 - [x] Stage 2: Lovable Cloud database with bundled fallback
 - [x] Stage 3: Rate-our-service form + scan counting
 - [x] Remove TikTok everywhere; hide Lovable badge
-- [ ] Staff search on Luxor page
+- [x] Staff search on Luxor page
 - [ ] Email to staff member chosen in rating form — blocked: needs a verified email domain owned by the user
-- [ ] Stage 4: Admin panel (login + authenticator app, setup, staff/branches/links/translations editing, ratings inbox + CSV, visit stats, activity log, QR tool)
-- [ ] Stage 5: sitemap, security headers, README, final checklist audit
+- [x] Stage 4: Admin panel (login + authenticator app, setup, staff/branches/links/translations editing, ratings inbox + CSV, visit stats, activity log, QR tool)
+- [x] Stage 5: sitemap, security headers, README, final checklist audit
+- [ ] Verify admin end-to-end (MFA, edits, activity log) — waits on the owner creating the admin account at /admin/setup

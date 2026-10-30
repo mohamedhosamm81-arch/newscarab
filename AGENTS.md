@@ -14,3 +14,5 @@
 - Shop data in src/data/seed.ts is the bundled fallback; never alter names/emails/phones (typos like "cashair"/"karm" are intentional).
 - Public page data is read once in the `/$lang` loader via `getPublicData` (publishable key, RLS) wrapped in `loadWithFallback` (3s timeout → bundled seed), so the shop page is never blank.
 - Feedback and scan events are written only by server functions using the service-role client after zod validation, honeypot and hashed rate limits; the public has no insert policies.
+- Admin lives at /admin (ssr:false); it talks to the database with the signed-in browser client so RLS + has_role is the only gate. Admin creation goes through the bootstrapAdmin server fn, which refuses once any admin exists; public sign-up is disabled.
+- Security headers (CSP etc.) are set in src/server.ts; frame-ancestors allows the Lovable editor for previews.
