@@ -156,3 +156,32 @@ Read-only baseline and final SQL counts: **1 user, 1 admin, 1 admin_access row, 
 No credential was generated, stored, printed or added during this phase; only UUID fixture rows existed in disposable local clusters, which were destroyed. No private environment values were read. Global/historical credential absence is **NOT VERIFIABLE**, not asserted. No migration, hosted write, account creation, setup submission, email, purge, restore, domain change or publication was performed.
 
 Phase 6's report is delivered with a **NOT READY** verdict; this does not close the outstanding certification gates or any Phase 4 owner checks.
+
+## Database rollback and repair (this turn)
+
+The live backend had been rolled back to the state right after the TikTok removal: only 13 public
+tables, three functions, no admin account, no admin settings/access/setup-latch tables, no
+authenticator-based policies, no batched public read, no traffic helpers, no new indexes.
+
+Repaired by re-applying migrations 0003-0010 to the live backend in order, plus the 0002 icon rule:
+
+- feedback: English translation and reply-draft columns
+- admin settings table with its policy and audit trigger
+- authenticator-based admin checks (`is_mfa_admin`), self-only `has_role`, 22 policies rewritten
+- atomic first-admin claim with advisory lock, one-time setup latch, admin access + password gate,
+  admin invitation and removal rules (service-only removal)
+- batched public snapshot, atomic visitor limits, scan recording, visit statistics, seven indexes,
+  expired-limit purge with its hourly schedule
+- TikTok link removed again and the Instagram/Website icon rule restored
+
+Verified afterwards: 16 tables and 13 functions in the generated types, 22 authenticator policies,
+4 of the checked indexes, shop data intact (22 staff, 3 branches, 2 links, 0 ratings, 0 scans),
+0 users and 0 admins so one-time setup is open again, lint 0 errors with 11 warnings, 90 tests
+passing, build OK, public pages render with no page errors.
+
+## Owner-only blocker now
+
+`ADMIN_SETUP_KEY` is saved but only 8 characters long; the setup gate requires 32 or more, so
+`/admin/setup` reports "Owner setup is locked." The owner must lengthen that secret, then create the
+account, update the password and enroll the authenticator. Phase 4 domain, HTTPS, backup inventory
+and published-site checks remain open.
