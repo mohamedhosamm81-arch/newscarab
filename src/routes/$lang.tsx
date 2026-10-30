@@ -3,13 +3,24 @@ import { useEffect } from "react";
 import { I18nProvider } from "@/features/i18n/context";
 import { loadDictionary } from "@/features/i18n/dictionary";
 import { LOCALES, fontHref, getLocale, isLocale } from "@/features/i18n/registry";
+import { loadWithFallback } from "@/features/shared/public-data";
+import { getPublicData } from "@/features/shared/public.functions";
+import { LIMITS } from "@/features/shared/schemas";
+import { useScanTracking } from "@/features/shared/useScanTracking";
 
 const SITE = "https://www.newscarab.com";
 
 export const Route = createFileRoute("/$lang")({
-  loader: async ({ params }) => {
+  loader: async ({ params, context }) => {
     if (!isLocale(params.lang)) throw notFound();
-    return { locale: params.lang, dict: await loadDictionary(params.lang) };
+    const locale = params.lang;
+    const dict = await loadDictionary(locale);
+    const data = await context.queryClient.fetchQuery({
+      queryKey: ["public-data", locale],
+      queryFn: () => loadWithFallback(() => getPublicData({ data: { locale } }), dict, LIMITS.dataTimeoutMs),
+      staleTime: 60_000,
+    });
+    return { locale, dict, data };
   },
   head: ({ loaderData, params }) => {
     if (!loaderData) return { meta: [{ title: "New Scarab" }, { name: "robots", content: "noindex" }] };
@@ -40,13 +51,15 @@ export const Route = createFileRoute("/$lang")({
 
 function LangLayout() {
   const { locale, dict } = Route.useLoaderData();
+  const dir = getLocale(locale).dir;
   useEffect(() => {
     document.documentElement.lang = locale;
-    document.documentElement.dir = getLocale(locale).dir;
-  }, [locale]);
+    document.documentElement.dir = dir;
+  }, [locale, dir]);
+  useScanTracking(locale);
   return (
     <I18nProvider locale={locale} dict={dict}>
-      <div className="shimmer-bg min-h-dvh" dir={getLocale(locale).dir} lang={locale}>
+      <div className="shimmer-bg min-h-dvh" dir={dir} lang={locale}>
         <main className="page-shell">
           <Outlet />
         </main>

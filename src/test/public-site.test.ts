@@ -78,3 +78,40 @@ describe("i18n", () => {
   it("falls back to English for missing keys", () => expect(translate({}, "action.call")).toBe("Call"));
   it("redirect keeps ?src=qr", () => expect(buildLocaleHref("fr", "/branch/luxor", "?src=qr")).toBe("/fr/branch/luxor?src=qr"));
 });
+
+import { buildFallback, loadWithFallback } from "@/features/shared/public-data";
+import { feedbackSchema, isRateLimited, linkSchema, staffSchema } from "@/features/shared/schemas";
+import enDict from "@/locales/en/common.json";
+
+describe("fallback + schemas", () => {
+  it("uses bundled data when the database fails", async () => {
+    const d = await loadWithFallback(() => Promise.reject(new Error("down")), enDict, 50);
+    expect(d.source).toBe("fallback");
+    expect(d.staffByBranch["luxor"]).toHaveLength(22);
+  });
+  it("uses bundled data on timeout", async () => {
+    const d = await loadWithFallback(() => new Promise(() => undefined), enDict, 20);
+    expect(d.source).toBe("fallback");
+  });
+  it("fallback has 3 links and 3 branches", () => {
+    const f = buildFallback(enDict);
+    expect([f.links.length, f.branches.length]).toEqual([3, 3]);
+  });
+  const base = { branchSlug: "luxor", rating: 5, category: "praise", message: "Lovely", language: "ar" };
+  it("accepts valid feedback", () => expect(feedbackSchema.safeParse(base).success).toBe(true));
+  it("rejects rating 0, empty message, honeypot, long message", () => {
+    expect(feedbackSchema.safeParse({ ...base, rating: 0 }).success).toBe(false);
+    expect(feedbackSchema.safeParse({ ...base, message: "  " }).success).toBe(false);
+    expect(feedbackSchema.safeParse({ ...base, website: "spam" }).success).toBe(false);
+    expect(feedbackSchema.safeParse({ ...base, message: "x".repeat(1001) }).success).toBe(false);
+  });
+  it("link schema rejects javascript:", () => expect(linkSchema.safeParse({ label: "x", url: "javascript:alert(1)", icon: "website" }).success).toBe(false));
+  it("staff schema validates phone", () => {
+    expect(staffSchema.safeParse({ name: "A", department: "management", phone: "01003546917" }).success).toBe(true);
+    expect(staffSchema.safeParse({ name: "A", department: "management", phone: "123" }).success).toBe(false);
+  });
+  it("rate limit blocks the 6th feedback in an hour", () => {
+    expect(isRateLimited(4, 5)).toBe(false);
+    expect(isRateLimited(5, 5)).toBe(true);
+  });
+});
