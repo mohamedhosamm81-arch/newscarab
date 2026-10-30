@@ -70,7 +70,7 @@ export async function verifyRlsMatrix(
           role,
           id,
           aal,
-          `insert into public.${table} overriding system value select * from public.${table} limit 1 returning *`,
+          `insert into public.${table} overriding system value select * from (jsonb_populate_record(null::public.${table}, '${JSON.stringify((await sql.unsafe(`select to_jsonb(t) as fixture from public.${table} t limit 1`))[0]?.["fixture"]).replaceAll("'", "''")}')) returning *`,
         );
         inserted = true;
       } catch (error) {
