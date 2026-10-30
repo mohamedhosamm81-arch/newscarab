@@ -10,6 +10,6 @@
 - [ ] Verify admin end-to-end (MFA, edits, activity log) — waits on the owner creating the admin account at /admin/setup
 
 ## QA/release brief (uploaded)
-- [ ] Phase 0 baseline
-- [ ] Phase 2 security fixes: authenticator required in database + server, atomic one-time setup, dependency upgrades
+- [x] Phase 0 baseline
+- [x] Phase 2 security fixes: authenticator required in database + server, atomic one-time setup, dependency upgrades
 - [ ] Phases 1,3-7 + final report (continue in later turns)
