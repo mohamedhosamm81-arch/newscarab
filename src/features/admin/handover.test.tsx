@@ -57,7 +57,7 @@ describe("handover UI with mocked Auth; no hosted accounts", () => {
     fireEvent.change(screen.getByLabelText("Password"), {
       target: { value: "mock-only-not-a-credential" },
     });
-    fireEvent.click(screen.getByRole("button", { name: "Sign in", exact: true }));
+    fireEvent.click(screen.getByRole("button", { name: /^Sign in$/ }));
     await waitFor(() =>
       expect(screen.getByRole("alert").textContent).toBe("Invalid email or password"),
     );

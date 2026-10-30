@@ -16,8 +16,16 @@ Run `bash tests/load/run-isolated.sh` with local PostgreSQL binaries installed. 
 
 ## Create the admin and enable 2-step sign-in
 1. Open `/admin/setup` once and create the admin (password ≥ 12 characters). After that, setup is closed for good. Public sign-up is disabled.
-2. Sign in at `/admin`, open **Security**, and click **Enable authenticator**. Scan the code with an authenticator app. From then on, every sign-in asks for the 6-digit code.
-3. The admin is signed out automatically after 30 minutes of inactivity.
+2. Sign in at `/admin`. **Step 1 · Change your password** requires a different password of at least 12 characters; admin data remains locked until the change succeeds.
+3. **Step 2 · Enable your authenticator**: click **Enable authenticator**, scan the code with an authenticator app, enter its 6-digit code, then **Confirm**. Admin data stays locked until authenticator verification succeeds. From then on, every sign-in asks for the 6-digit code.
+4. The admin is signed out automatically after 30 minutes of inactivity, including during handover. Sign-out clears private cached data.
+
+## Password recovery and a second admin
+- **Forgot password?** on `/admin` sends a standard account-recovery email to `/reset-password` on the current site. Recovery does not remove the authenticator requirement. Keep a second trusted admin for recovery if one person loses their device.
+- **Security → Admin accounts**: enter the new admin's email and your current password, then **Send invitation**. The invited admin chooses a password using the email link, then enables their own authenticator. No temporary credentials are generated or stored by the app.
+- Enter your current password before **Remove access**. The last admin cannot be removed, even by simultaneous requests. This removes the role, not the underlying sign-in account. Setup never reopens after the first successful claim.
+- Hosted checks: email/password login is enabled; the current preview domain and all its paths are on the allowed redirect list. No custom sending domain is configured; default Cloud Auth email is used. Actual email delivery, invite acceptance, password recovery with MFA and published-domain redirects are **NOT VERIFIABLE** until the owner creates an account and tests a real email. No email was sent during this phase.
+- Safe checks: `bunx vitest run` and `bash tests/auth/run-isolated.sh`. The latter destroys its local database after the run. Existing `bun run test:e2e` refuses hosted backends and requires a disposable local Auth stack; it was not run against production.
 
 ## Edit staff, branches, links
 Admin → **Staff**: edit name, title, email, phone; ↑/↓ to reorder; Deactivate hides a person without deleting. Adding an email to someone makes the Email button appear on the public page automatically.
@@ -37,7 +45,7 @@ Recommended: a subdomain such as `welcome.newscarab.com`. Connect it in Project 
 Lovable Cloud keeps automatic database backups. Ratings older than 12 months can be removed with **Purge data older than 12 months** in the Ratings tab. Rate-limit records are deleted automatically after 24 hours. Visit counts contain no personal data and no cookies.
 
 ## Security notes
-- Admin rights live in a separate roles table, checked by the database (`has_role`); hiding the admin page is not the protection — row-level security is.
+- Admin rights live in a separate roles table. The database requires `is_mfa_admin()` (role + verified authenticator + completed password change); hiding the admin page is not the protection.
 - The service-role key is server-only. Server errors return codes, never internals.
 - Links accept only `https://`; `javascript:`/`data:` are rejected at save time and at display time. CSV exports neutralise spreadsheet formulas. No raw HTML rendering anywhere.
 - Response headers: Content-Security-Policy, Referrer-Policy, X-Content-Type-Options, Permissions-Policy, HSTS. `frame-ancestors` allows the Lovable editor so the preview keeps working; tighten it to `'none'` if you stop editing in Lovable.
