@@ -69,6 +69,8 @@ try {
   await sql`insert into public.feedback(branch_id,rating,category,message,language) values(${String(publicBranch)},5,'praise','isolated RLS fixture','en')`;
   await sql`insert into public.scan_events(path,source,language) values('/en','qr','en')`;
   await sql`insert into public.rate_limits(key_hash,action) values(${"a".repeat(64)},'scan')`;
+  await sql`insert into public.staff_translations(staff_id,locale,title) select id,'fr','Isolated RLS title' from public.staff limit 1`;
+  await sql`insert into public.admin_settings(key,value) values('isolated_rls_fixture','private fixture')`;
   await verifyRlsMatrix(sql, adminId, String(ids[3]));
   check(
     (await asUser(String(ids[2]), "aal2", "select public.is_mfa_admin() ok"))[0]?.["ok"],

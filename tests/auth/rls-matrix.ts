@@ -22,7 +22,7 @@ export async function verifyRlsMatrix(
     "link_translations",
     "site_settings_translations",
   ];
-  const privateTables = ["feedback", "scan_events", "rate_limits", "audit_log"];
+  const privateTables = ["feedback", "scan_events", "rate_limits", "audit_log", "admin_settings"];
   const allTables = [
     ...publicTables,
     ...privateTables,
@@ -62,6 +62,17 @@ export async function verifyRlsMatrix(
         if ((error as { code?: string }).code !== "42501") throw error;
       }
       check(count, 0);
+    }
+    for (const table of [...publicTables, ...privateTables]) {
+      for (const operation of ["update", "delete"]) {
+        const query = operation === "delete"
+          ? `delete from public.${table} returning *`
+          : `update public.${table} set ${table.startsWith("site_settings") || table === "admin_settings" ? "key=key" : "id=id"} returning *`;
+        let changed = 0;
+        try { changed = rows(await run(role, id, aal, query)); }
+        catch (error) { if ((error as { code?: string }).code !== "42501") throw error; }
+        check(changed, 0);
+      }
     }
     // Even empty UPDATE/DELETE statements check the table/role authorization.
     // Verify INSERT privilege is absent for anon and RLS rejects non-admin rows.
