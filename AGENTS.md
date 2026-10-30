@@ -17,3 +17,4 @@
 - Admin lives at /admin (ssr:false); it talks to the database with the signed-in browser client so RLS + has_role is the only gate. Admin creation goes through the bootstrapAdmin server fn, which refuses once any admin exists; public sign-up is disabled.
 - Security headers (CSP etc.) are set in src/server.ts; frame-ancestors allows the Lovable editor for previews.
 - Admin end-to-end tests live in e2e/ and run only via `bun run test:e2e` (separate vitest config); they create a temporary admin directly with the service role and a hidden test branch, never via /admin/setup, so the one-time setup is never consumed.
+- Admin data access in RLS and server fns uses public.is_mfa_admin() (admin role AND aal2), never has_role alone, so a password-only session sees nothing; first admin is claimed via claim_first_admin() (advisory lock, service role only).

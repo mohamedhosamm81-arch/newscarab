@@ -7,8 +7,9 @@ export const translateFeedback = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input: unknown) => z.object({ id: z.string().uuid() }).parse(input))
   .handler(async ({ data, context }) => {
-    const { supabase, userId } = context;
-    const { data: isAdmin } = await supabase.rpc("has_role", { _user_id: userId, _role: "admin" });
+    const { supabase } = context;
+    // Requires admin role AND a session verified with the authenticator app.
+    const { data: isAdmin } = await supabase.rpc("is_mfa_admin");
     if (!isAdmin) throw new Error("Forbidden");
 
     const { data: row, error } = await supabase.from("feedback").select("message, language, message_en").eq("id", data.id).single();

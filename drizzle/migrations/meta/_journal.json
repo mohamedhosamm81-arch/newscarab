@@ -43,6 +43,13 @@
       "when": 1793397245640,
       "tag": "0005_admin_settings_fallback_recipient",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1793397861543,
+      "tag": "0006_require_mfa_for_admin_and_atomic_setup",
+      "breakpoints": true
     }
   ]
 }

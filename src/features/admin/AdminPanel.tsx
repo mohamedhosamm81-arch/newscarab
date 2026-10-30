@@ -18,7 +18,10 @@ const LABELS: Record<Tab, string> = {
 };
 
 export function AdminPanel({ email, mfaEnrolled, onSignOut }: { email: string; mfaEnrolled: boolean; onSignOut: () => void }) {
-  const [tab, setTab] = useState<Tab>(mfaEnrolled ? "inbox" : "security");
+  const [chosen, setTab] = useState<Tab>("inbox");
+  // Data is locked in the database until the authenticator app is verified, so only Security is offered.
+  const tab: Tab = mfaEnrolled ? chosen : "security";
+  const visible = mfaEnrolled ? (Object.keys(TABS) as Tab[]) : (["security"] as Tab[]);
   const Current = TABS[tab];
   return (
     <div>
@@ -31,11 +34,11 @@ export function AdminPanel({ email, mfaEnrolled, onSignOut }: { email: string; m
       </header>
       {!mfaEnrolled && (
         <p role="status" className="panel mb-4 border-gold text-sm">
-          Protect this account: enable an authenticator app in <button className="text-gold underline" onClick={() => setTab("security")}>Security</button>.
+          Set up your authenticator app below. The other sections unlock once it is verified.
         </p>
       )}
       <nav aria-label="Admin sections" className="mb-6 flex gap-2 overflow-x-auto pb-2">
-        {(Object.keys(TABS) as Tab[]).map((t) => (
+        {visible.map((t) => (
           <button key={t} aria-current={tab === t} onClick={() => setTab(t)}
             className={`btn-gold btn-gold-sm w-auto shrink-0 ${tab === t ? "bg-gold text-primary-foreground" : ""}`}>
             {LABELS[t]}

@@ -39,8 +39,12 @@ export const bootstrapAdmin = createServerFn({ method: "POST" })
         email_confirm: true,
       });
       if (error || !created.user) return { ok: false, code: "invalid" };
-      const { error: roleErr } = await supabaseAdmin.from("user_roles").insert({ user_id: created.user.id, role: "admin" });
-      if (roleErr) return { ok: false, code: "server" };
+      // Atomic claim: a database lock guarantees only the first request ever becomes admin.
+      const { data: claimed, error: claimErr } = await supabaseAdmin.rpc("claim_first_admin", { _user_id: created.user.id });
+      if (claimErr || !claimed) {
+        await supabaseAdmin.auth.admin.deleteUser(created.user.id);
+        return { ok: false, code: claimErr ? "server" : "closed" };
+      }
       return { ok: true };
     } catch {
       console.error("bootstrap failed");

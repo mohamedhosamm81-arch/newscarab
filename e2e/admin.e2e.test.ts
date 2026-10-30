@@ -172,4 +172,20 @@ describe("admin end-to-end", () => {
     await pub.from("staff").update({ name: "hacked" }).eq("id", staffId);
     expect((await admin.from("staff").select("name").eq("id", staffId).single()).data?.name).toBe("E2E Edited Name");
   });
+
+  it("blocks an admin who signed in with only a password (no authenticator code)", async () => {
+    const pw = anonClient();
+    await pw.auth.signInWithPassword({ email, password });
+    expect((await pw.from("feedback").select("id").eq("id", feedbackId)).data ?? []).toHaveLength(0);
+    expect((await pw.from("audit_log").select("id").limit(1)).data ?? []).toHaveLength(0);
+    expect((await pw.rpc("is_mfa_admin")).data).toBe(false);
+    await pw.from("staff").update({ name: "password-only" }).eq("id", staffId);
+    expect((await admin.from("staff").select("name").eq("id", staffId).single()).data?.name).toBe("E2E Edited Name");
+    await pw.auth.signOut();
+  });
+
+  it("refuses a second admin claim once an admin exists", async () => {
+    expect((await admin.rpc("claim_first_admin", { _user_id: userId })).data).toBe(false);
+    expect((await anonClient().rpc("claim_first_admin", { _user_id: userId })).error).not.toBeNull();
+  });
 });
