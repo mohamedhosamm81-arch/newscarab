@@ -10,6 +10,8 @@ import { FeedbackForm } from "@/features/feedback/FeedbackForm";
 import { useI18n } from "@/features/i18n/context";
 import { LanguageSwitcher } from "@/features/i18n/LanguageSwitcher";
 import { EmailRecipientSelect } from "@/features/branch/EmailRecipientSelect";
+import { DeveloperSection } from "@/features/branch/DeveloperSection";
+import { DEVELOPER_RECIPIENT } from "@/features/feedback/recipient";
 import { publicPageLinks, siteUrl } from "@/lib/site-config";
 
 export const Route = createFileRoute("/$lang/branch/$slug")({
@@ -85,7 +87,8 @@ function BranchPage() {
           </section>
         );
       })}
-      {shown === 0 && (
+      {developerVisible && <DeveloperSection />}
+      {shown === 0 && !developerVisible && (
         <p role="status" className="mt-8 text-center text-sm text-muted-foreground">
           {t("search.empty")}
         </p>
