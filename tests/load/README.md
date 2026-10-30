@@ -28,7 +28,7 @@ Stop on >1% errors, timeouts, or rising p95. Do not launch the next step while a
 
 ## Results and capacity
 
-2026-10-30 final isolated run: zero errors; public p97.5 at 200 connections **52 ms**; 300 scan writes p95 **276 ms**; 20 feedback writes p95 **31 ms**. See `results.json` for request counts. Local results demonstrate concurrency correctness, **not a promise of 200 simultaneous hosted visitors**. Published-site load test: **NOT RUN** (site not published).
+2026-10-30 Phase 6 isolated rerun: zero errors; public p97.5 at 200 connections **38 ms**; 300 scan writes p95 **244.74 ms**; 20 feedback writes p95 **38.06 ms**. Earlier Phase 2 values were 52 / 276 / 31 ms respectively; runs vary and are not a controlled speedup comparison. See `results.json` for current request counts. Local results demonstrate concurrency correctness, **not a promise of 200 simultaneous hosted visitors**. Published-site load test: **NOT RUN** (site not published).
 
 Optimizations: one locale-specific public SQL RPC, optional edge cache for 60 seconds, last-good locale-specific browser snapshot for 24 hours with background refresh, three-second bounded read/fallback, no focus refetch, one delayed beacon per session, one scan transaction, atomic per-visitor limiter, hourly cleanup of limits older than 24 hours, 50-row admin pages, paged full CSV export, SQL totals without the former 10,000-row ceiling. Daily totals use UTC.
 

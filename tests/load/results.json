@@ -3,25 +3,25 @@
   "results": [
     {
       "scenario": "public-20",
-      "requests": 40067,
+      "requests": 43141,
       "errors": 0,
-      "p95ms": 7,
+      "p95ms": 5,
       "percentile": "p97.5 (conservative upper bound on p95)",
       "targetMs": 500
     },
     {
       "scenario": "public-100",
-      "requests": 41643,
+      "requests": 46803,
       "errors": 0,
-      "p95ms": 22,
+      "p95ms": 18,
       "percentile": "p97.5 (conservative upper bound on p95)",
       "targetMs": 500
     },
     {
       "scenario": "public-200",
-      "requests": 35181,
+      "requests": 40431,
       "errors": 0,
-      "p95ms": 52,
+      "p95ms": 38,
       "percentile": "p97.5 (conservative upper bound on p95)",
       "targetMs": 500
     },
@@ -29,14 +29,14 @@
       "scenario": "scans",
       "requests": 300,
       "errors": 0,
-      "p95ms": 275.74917300000016,
+      "p95ms": 244.73873500000082,
       "targetMs": null
     },
     {
       "scenario": "feedback",
       "requests": 20,
       "errors": 0,
-      "p95ms": 30.905917999998564,
+      "p95ms": 38.060051999998905,
       "targetMs": 1000
     },
     {

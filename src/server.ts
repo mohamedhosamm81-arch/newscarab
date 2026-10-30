@@ -4,6 +4,7 @@ import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
 import { withSecurityHeaders } from "./lib/security-headers";
 import { robotsText, sitemapXml } from "./lib/search-documents";
+import { boundedRequest, SERVER_FUNCTION_BODY_MAX } from "./lib/request-body";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -50,6 +51,11 @@ export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     const url = new URL(request.url);
     try {
+      if (url.pathname.startsWith("/_serverFn/") && request.method === "POST") {
+        const bounded = await boundedRequest(request, SERVER_FUNCTION_BODY_MAX);
+        if (!bounded) return withSecurityHeaders(new Response(null, { status: 413 }), url.pathname);
+        request = bounded;
+      }
       if (url.pathname === "/robots.txt" || url.pathname === "/sitemap.xml") {
         if (request.method !== "GET" && request.method !== "HEAD")
           return withSecurityHeaders(
