@@ -14,7 +14,7 @@ Never share passwords, authenticator codes or a picture of the authenticator set
 
 Open `[ADMIN URL]` in your browser. Enter your own email and password received separately through a private handover, or the details you created yourself. Choose **Sign in**.
 
-For the first owner only: when ready, open `[SITE ORIGIN]/admin/setup`, enter your email and a password with at least 12 characters, then **Create admin account**. This page closes permanently after the first account is created. Do not use it for additional accounts or recovery.
+For the first owner only: configure a private owner setup key (at least 32 characters) through the secure secrets form first; without it setup is locked. When ready, open `[SITE ORIGIN]/admin/setup`, enter **Owner setup key**, your email and a password with at least 12 characters, then **Create admin account**. Never share the key in chat. This page closes permanently after the first account is created. Do not use it for additional accounts or recovery.
 
 **[Screenshot placeholder: sign-in page, blank Email and Password fields and Sign in button.]**
 
@@ -130,7 +130,7 @@ For backups, ask the owner to check Cloud Backups and record the latest backup t
 
 افتح <bdi dir="ltr">[ADMIN URL]</bdi> في المتصفح. أدخل بريدك وكلمة المرور اللذين تسلمتهما بشكل منفصل وآمن، أو بيانات الحساب التي أنشأتها بنفسك. اضغط **Sign in** «تسجيل الدخول».
 
-لصاحب الحساب الأول فقط: عندما تكون مستعدًا، افتح <bdi dir="ltr">[SITE ORIGIN]/admin/setup</bdi>، وأدخل بريدك وكلمة مرور لا تقل عن ١٢ حرفًا أو رمزًا، ثم اضغط **Create admin account** «إنشاء حساب مدير». تُغلق صفحة الإعداد نهائيًا بعد إنشاء الحساب الأول. لا تستخدمها لإضافة مدير آخر أو لاستعادة الدخول.
+لصاحب الحساب الأول فقط: احفظ مفتاح إعداد خاصًا لا يقل عن ٣٢ حرفًا عبر نموذج الأسرار الآمن أولًا؛ بدونه تبقى صفحة الإعداد مقفلة. عندما تكون مستعدًا، افتح <bdi dir="ltr">[SITE ORIGIN]/admin/setup</bdi>، وأدخل **Owner setup key** «مفتاح إعداد المالك»، وبريدك وكلمة مرور لا تقل عن ١٢ حرفًا أو رمزًا، ثم اضغط **Create admin account** «إنشاء حساب مدير». لا ترسل المفتاح في المحادثة. تُغلق صفحة الإعداد نهائيًا بعد إنشاء الحساب الأول. لا تستخدمها لإضافة مدير آخر أو لاستعادة الدخول.
 
 **[مكان صورة: صفحة تسجيل الدخول، مع حقلي البريد وكلمة المرور فارغين وزر Sign in ظاهر.]**
 
