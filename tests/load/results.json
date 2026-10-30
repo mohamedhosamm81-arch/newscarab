@@ -1,0 +1,50 @@
+{
+  "environment": "disposable local PostgreSQL + HTTP harness; not published capacity",
+  "results": [
+    {
+      "scenario": "public-20",
+      "requests": 48194,
+      "errors": 0,
+      "p95ms": 5,
+      "percentile": "p97.5 (conservative upper bound on p95)",
+      "targetMs": 500
+    },
+    {
+      "scenario": "public-100",
+      "requests": 46114,
+      "errors": 0,
+      "p95ms": 18,
+      "percentile": "p97.5 (conservative upper bound on p95)",
+      "targetMs": 500
+    },
+    {
+      "scenario": "public-200",
+      "requests": 40198,
+      "errors": 0,
+      "p95ms": 41,
+      "percentile": "p97.5 (conservative upper bound on p95)",
+      "targetMs": 500
+    },
+    {
+      "scenario": "scans",
+      "requests": 300,
+      "errors": 0,
+      "p95ms": 338.9621100000004,
+      "targetMs": null
+    },
+    {
+      "scenario": "feedback",
+      "requests": 20,
+      "errors": 0,
+      "p95ms": 28.269936000000598,
+      "targetMs": 1000
+    },
+    {
+      "scenario": "atomic-limit",
+      "concurrent": 40,
+      "accepted": 20,
+      "expected": 20,
+      "otherVisitorAllowed": true
+    }
+  ]
+}
