@@ -4,10 +4,11 @@ import { LOCALES } from "@/features/i18n/registry";
 export const LIMITS = {
   messageMax: 1000,
   contactMax: 120,
-  feedbackPerHour: 5,
-  scansPerHour: 60,
+  feedbackPerHour: 20,
+  scansPerHour: 300,
   rateWindowMs: 60 * 60 * 1000,
   dataTimeoutMs: 3000,
+  publicCacheMs: 60_000,
 } as const;
 
 const localeCodes = LOCALES.map((l) => l.code) as [string, ...string[]];
@@ -26,10 +27,12 @@ export const feedbackSchema = z.object({
   language: localeSchema,
   /** Honeypot: real visitors never see or fill this. */
   website: z.string().max(0).optional().or(z.literal("")),
+  visitorId: z.string().uuid().optional(),
 });
 export type FeedbackInput = z.infer<typeof feedbackSchema>;
 
 export const scanSchema = z.object({
+  visitorId: z.string().uuid().optional(),
   path: z.string().max(200),
   source: z.enum(["qr", "direct"]),
   language: localeSchema,

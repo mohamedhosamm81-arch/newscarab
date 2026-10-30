@@ -15,6 +15,7 @@ import {
 } from "@/features/shared/schemas";
 import type { PublicStaff } from "@/features/shared/public-data";
 import { StarRating } from "./StarRating";
+import { getVisitorId } from "@/features/shared/visitor";
 
 const field =
   "w-full border border-border bg-background/60 px-3 py-3 text-base text-foreground placeholder:text-muted-foreground/70 focus:border-gold focus:outline-none";
@@ -36,7 +37,7 @@ export function FeedbackForm({ branchSlug, staff }: { branchSlug: string; staff:
     },
   });
   const mutation = useMutation({
-    mutationFn: (data: FeedbackInput) => send({ data }),
+    mutationFn: (data: FeedbackInput) => send({ data: { ...data, visitorId: getVisitorId() } }),
     onSuccess: (r) => r.ok && setDone(true),
   });
   const err = (k: keyof FeedbackInput) => {
