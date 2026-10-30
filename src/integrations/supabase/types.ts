@@ -118,6 +118,7 @@ export type Database = {
           id: string
           language: string
           message: string
+          message_en: string | null
           rating: number
           staff_id: string | null
           status: Database["public"]["Enums"]["feedback_status"]
@@ -130,6 +131,7 @@ export type Database = {
           id?: string
           language: string
           message: string
+          message_en?: string | null
           rating: number
           staff_id?: string | null
           status?: Database["public"]["Enums"]["feedback_status"]
@@ -142,6 +144,7 @@ export type Database = {
           id?: string
           language?: string
           message?: string
+          message_en?: string | null
           rating?: number
           staff_id?: string | null
           status?: Database["public"]["Enums"]["feedback_status"]

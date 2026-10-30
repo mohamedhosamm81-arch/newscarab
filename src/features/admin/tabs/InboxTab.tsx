@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { LOCALES } from "@/features/i18n/registry";
 import { downloadBlob, toCsv } from "@/lib/csv";
+import { TranslatedMessage } from "./TranslatedMessage";
 import { db, useAdminMutation, useBranches } from "../api";
 
 const STATUSES = ["new", "read", "resolved"] as const;
@@ -14,7 +15,7 @@ export default function InboxTab() {
   const { data, isLoading } = useQuery({
     queryKey: ["admin", "feedback", f],
     queryFn: async () => {
-      let q = db.from("feedback").select("id, rating, category, message, contact, language, status, created_at, branch_id, staff:staff_id(name)").order("created_at", { ascending: false }).limit(500);
+      let q = db.from("feedback").select("id, rating, category, message, message_en, contact, language, status, created_at, branch_id, staff:staff_id(name)").order("created_at", { ascending: false }).limit(500);
       if (f.branch) q = q.eq("branch_id", f.branch);
       if (f.rating) q = q.eq("rating", Number(f.rating));
       if (f.status) q = q.eq("status", f.status as Status);
@@ -34,8 +35,8 @@ export default function InboxTab() {
   const branchName = (id: string) => branches?.find((b) => b.id === id)?.name ?? "";
 
   function exportCsv() {
-    const rows = (data ?? []).map((r) => [r.created_at, branchName(r.branch_id), r.rating, r.category, r.message, r.contact ?? "", r.language, r.status, r.staff?.name ?? ""]);
-    downloadBlob(toCsv(["date", "branch", "rating", "category", "message", "contact", "language", "status", "staff"], rows), "ratings.csv", "text/csv;charset=utf-8");
+    const rows = (data ?? []).map((r) => [r.created_at, branchName(r.branch_id), r.rating, r.category, r.message, r.message_en ?? "", r.contact ?? "", r.language, r.status, r.staff?.name ?? ""]);
+    downloadBlob(toCsv(["date", "branch", "rating", "category", "message", "message_english", "contact", "language", "status", "staff"], rows), "ratings.csv", "text/csv;charset=utf-8");
   }
 
   const sel = (k: keyof typeof f, label: string, opts: [string, string][]) => (
@@ -70,6 +71,7 @@ export default function InboxTab() {
               <span className="text-muted-foreground">{fmt.format(new Date(r.created_at))} · {branchName(r.branch_id)} · Reply in: <strong>{LOCALES.find((l) => l.code === r.language)?.nativeName}</strong></span>
             </div>
             <p className="mt-2 whitespace-pre-wrap break-words" lang={r.language} dir="auto">{r.message}</p>
+            <TranslatedMessage id={r.id} language={r.language} messageEn={r.message_en} />
             {(r.contact || r.staff?.name) && (
               <p className="mt-2 text-sm text-muted-foreground">
                 {r.contact && <>Contact: <bdi dir="ltr">{r.contact}</bdi> </>}{r.staff?.name && <>· Staff: {r.staff.name}</>}
