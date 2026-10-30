@@ -27,10 +27,15 @@ export const changeAdminPassword = createServerFn({ method: "POST" })
       return { ok: false };
     if (data.recovery) {
       const methods = context.claims.amr;
-      const emailProof = Array.isArray(methods) && methods.some((entry: unknown) =>
-        typeof entry === "object" && entry !== null && "method" in entry &&
-        ["otp", "recovery", "invite"].includes(String(entry.method)),
-      );
+      const emailProof =
+        Array.isArray(methods) &&
+        methods.some(
+          (entry: unknown) =>
+            typeof entry === "object" &&
+            entry !== null &&
+            "method" in entry &&
+            ["otp", "recovery", "invite"].includes(String(entry.method)),
+        );
       if (!emailProof) return { ok: false };
     } else if (data.currentPassword) {
       await verifySensitivePassword(verified.user.email, data.currentPassword, context.userId);
