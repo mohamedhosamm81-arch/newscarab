@@ -36,7 +36,8 @@ export function EmailRecipientSelect({
       </select>
       {href && recipient && (
         <EmailAction
-          email={recipient.email} name={recipient.name}
+          email={recipient.email}
+          name={recipient.name}
           className="btn-gold h-auto flex-col gap-1"
         >
           <span className="flex items-center gap-3">

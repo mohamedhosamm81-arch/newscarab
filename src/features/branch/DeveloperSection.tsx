@@ -26,7 +26,9 @@ export function DeveloperSection() {
           <p className="mt-1 text-xs break-all text-muted-foreground">
             {mail ? (
               <EmailAction
-                email={DEVELOPER_RECIPIENT.email} name={DEVELOPER_RECIPIENT.name} addressOnly
+                email={DEVELOPER_RECIPIENT.email}
+                name={DEVELOPER_RECIPIENT.name}
+                addressOnly
                 className="h-auto max-w-full whitespace-normal p-0 text-xs text-muted-foreground hover:text-gold"
               >
                 <Ltr>{DEVELOPER_RECIPIENT.email}</Ltr>
@@ -38,7 +40,8 @@ export function DeveloperSection() {
           {mail && (
             <div className="mt-3 grid grid-cols-[repeat(auto-fit,minmax(7rem,1fr))] gap-2">
               <EmailAction
-                email={DEVELOPER_RECIPIENT.email} name={DEVELOPER_RECIPIENT.name}
+                email={DEVELOPER_RECIPIENT.email}
+                name={DEVELOPER_RECIPIENT.name}
                 className="btn-gold btn-gold-sm"
               >
                 <BrandIcon name="mail" />

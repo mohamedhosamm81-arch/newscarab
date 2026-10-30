@@ -1,4 +1,5 @@
 # New Scarab roadmap (brief: uploaded spec)
+
 - [x] Replace inactive device-only email buttons with Gmail/Outlook/device-email choices across staff, developer and branch contacts; no sending or stored-data changes.
 - [x] Show Mohamed Hossam Developer as a "Developer" section inside the team area on branch pages (13 languages, searchable, mailto), kept out of stored staff records.
 - [x] Add Mohamed Hossam Developer as a selectable branch email recipient; opens the visitor's email app, leaves existing staff and rating delivery unchanged.
@@ -13,11 +14,13 @@
 - [ ] Verify admin end-to-end (MFA, edits, activity log) — owner account now created; password update and authenticator enrollment still pending, so admin data access stays blocked by design
 
 ## QA/release brief (uploaded)
+
 - [x] Phase 0 baseline
 - [x] Phase 2 security fixes: authenticator required in database + server, atomic one-time setup, dependency upgrades
 - [ ] Phases 1,3-7 + final report (continue in later turns)
 
 ## Release-engineer brief (uploaded, 6 phases)
+
 - [x] Three-round release follow-up: setup fails closed with owner-key authorization before privileged calls; raw HTML chart injection removed; final lint/85 tests pass three times, disposable 222 SQL assertions pass three times, UI checked three times, isolated load passes; protected files unchanged; see RELEASE_THREE_ROUNDS.md
 - [x] Release owner-key configuration: secure form confirmed ADMIN_SETUP_KEY saved encrypted; no value read or disclosed
 - [x] Database rollback repaired: migrations 0003-0010 re-applied to the live backend (feedback translation/reply columns, admin settings, authenticator-based admin checks, atomic one-time setup latch, admin access + password gate, batched public read, atomic visitor limits, visit stats, indexes, hourly cleanup schedule); TikTok link removed again with its icon rule; types regenerated; shop data intact (22 staff, 3 branches, 2 links); 0 users / 0 admins so one-time setup is open again; lint 0 errors, 90 tests pass, build OK

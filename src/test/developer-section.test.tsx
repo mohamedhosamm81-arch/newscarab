@@ -22,9 +22,18 @@ describe("developer team section", () => {
     expect(screen.getAllByText("Developer")).toHaveLength(2);
     expect(screen.getByText("mohamedhosamm81@gmail.com")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Email Mohamed Hossam Developer" }));
-    expect(screen.getByRole("link", { name: "Gmail" })).toHaveAttribute("href", "https://mail.google.com/mail/?view=cm&fs=1&to=mohamedhosamm81%40gmail.com");
-    expect(screen.getByRole("link", { name: "Outlook" })).toHaveAttribute("href", "https://outlook.live.com/mail/0/deeplink/compose?to=mohamedhosamm81%40gmail.com");
-    expect(screen.getByRole("link", { name: "Email", exact: true })).toHaveAttribute("href", "mailto:mohamedhosamm81@gmail.com");
+    expect(screen.getByRole("link", { name: "Gmail" })).toHaveAttribute(
+      "href",
+      "https://mail.google.com/mail/?view=cm&fs=1&to=mohamedhosamm81%40gmail.com",
+    );
+    expect(screen.getByRole("link", { name: "Outlook" })).toHaveAttribute(
+      "href",
+      "https://outlook.live.com/mail/0/deeplink/compose?to=mohamedhosamm81%40gmail.com",
+    );
+    expect(screen.getByRole("link", { name: "Email", exact: true })).toHaveAttribute(
+      "href",
+      "mailto:mohamedhosamm81@gmail.com",
+    );
   });
 
   it("renders in Arabic with the localised heading", () => {

@@ -35,7 +35,9 @@ export function StaffCard({ member }: { member: PublicStaff }) {
       {mail && !tel && (
         <p className="mt-1 text-xs break-all text-muted-foreground">
           <EmailAction
-            email={member.email ?? ""} name={member.name} addressOnly
+            email={member.email ?? ""}
+            name={member.name}
+            addressOnly
             className="h-auto max-w-full whitespace-normal p-0 text-xs text-muted-foreground hover:text-gold"
           >
             <Ltr>{member.email}</Ltr>
@@ -55,7 +57,8 @@ export function StaffCard({ member }: { member: PublicStaff }) {
           )}
           {mail && (
             <EmailAction
-              email={member.email ?? ""} name={member.name}
+              email={member.email ?? ""}
+              name={member.name}
               className="btn-gold btn-gold-sm"
             >
               {t("action.email")}
