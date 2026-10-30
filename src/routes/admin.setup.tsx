@@ -44,7 +44,12 @@ function SetupPage() {
         setPassword("");
         setSetupKey("");
         setDone(true);
-      } else setMsg(r.code === "closed" ? "Setup is closed." : "Could not create the account. Check your details and owner setup key.");
+      } else
+        setMsg(
+          r.code === "closed"
+            ? "Setup is closed."
+            : "Could not create the account. Check your details and owner setup key.",
+        );
     } catch {
       setMsg("Could not create the account. Please try again.");
     } finally {
@@ -64,7 +69,11 @@ function SetupPage() {
         </div>
       ) : !data?.open ? (
         <div className="panel text-center">
-          <p>{data?.locked ? "Owner setup is locked." : "Setup is closed. An admin account already exists."}</p>
+          <p>
+            {data?.locked
+              ? "Owner setup is locked."
+              : "Setup is closed. An admin account already exists."}
+          </p>
           <Link to="/admin" className="btn-gold mt-4">
             Go to sign in
           </Link>
@@ -73,8 +82,20 @@ function SetupPage() {
         <form onSubmit={submit} className="panel flex flex-col gap-4">
           <h1 className="text-center text-xl tracking-[0.2em] text-gold uppercase">Create admin</h1>
           <div>
-            <label className="label-gold" htmlFor="s-key">Owner setup key</label>
-            <input id="s-key" type="password" autoComplete="off" className="field" value={setupKey} onChange={(e) => setSetupKey(e.target.value)} minLength={32} maxLength={256} required />
+            <label className="label-gold" htmlFor="s-key">
+              Owner setup key
+            </label>
+            <input
+              id="s-key"
+              type="password"
+              autoComplete="off"
+              className="field"
+              value={setupKey}
+              onChange={(e) => setSetupKey(e.target.value)}
+              minLength={32}
+              maxLength={256}
+              required
+            />
           </div>
           <div>
             <label className="label-gold" htmlFor="s-email">
@@ -109,7 +130,9 @@ function SetupPage() {
               {msg}
             </p>
           )}
-          <Button type="submit" className="btn-gold" disabled={busy}>{busy ? "Creating…" : "Create admin account"}</Button>
+          <Button type="submit" className="btn-gold" disabled={busy}>
+            {busy ? "Creating…" : "Create admin account"}
+          </Button>
         </form>
       )}
     </div>

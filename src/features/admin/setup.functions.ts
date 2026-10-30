@@ -28,8 +28,7 @@ export const getSetupStatus = createServerFn({ method: "GET" }).handler(async ()
 });
 
 export type BootstrapResult =
-  | { ok: true }
-  | { ok: false; code: "closed" | "invalid" | "server" | "unauthorized" };
+  { ok: true } | { ok: false; code: "closed" | "invalid" | "server" | "unauthorized" };
 
 /** One-time admin creation: permanently refuses once any admin exists (checked server-side). */
 export const bootstrapAdmin = createServerFn({ method: "POST" })
