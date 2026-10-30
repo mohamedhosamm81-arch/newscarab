@@ -64,7 +64,9 @@ export async function verifyRlsMatrix(
       check(count, 0);
     }
     for (const table of [...publicTables, ...privateTables]) {
-      const fixture = (await sql.unsafe(`select to_jsonb(t) as fixture from public.${table} t limit 1`))[0]?.["fixture"];
+      const fixture = (
+        await sql.unsafe(`select to_jsonb(t) as fixture from public.${table} t limit 1`)
+      )[0]?.["fixture"];
       assert(fixture, `missing insert fixture for ${table}`);
       const fixtureJson = JSON.stringify(fixture).replaceAll("'", "''");
       let inserted = false;
