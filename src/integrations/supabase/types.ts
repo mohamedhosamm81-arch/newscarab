@@ -14,57 +14,6 @@ export type Database = {
   }
   public: {
     Tables: {
-      admin_access: {
-        Row: {
-          created_at: string
-          must_change_password: boolean
-          user_id: string
-        }
-        Insert: {
-          created_at?: string
-          must_change_password?: boolean
-          user_id: string
-        }
-        Update: {
-          created_at?: string
-          must_change_password?: boolean
-          user_id?: string
-        }
-        Relationships: []
-      }
-      admin_settings: {
-        Row: {
-          key: string
-          updated_at: string
-          value: string
-        }
-        Insert: {
-          key: string
-          updated_at?: string
-          value: string
-        }
-        Update: {
-          key?: string
-          updated_at?: string
-          value?: string
-        }
-        Relationships: []
-      }
-      admin_setup_state: {
-        Row: {
-          claimed: boolean
-          id: boolean
-        }
-        Insert: {
-          claimed?: boolean
-          id?: boolean
-        }
-        Update: {
-          claimed?: boolean
-          id?: boolean
-        }
-        Relationships: []
-      }
       audit_log: {
         Row: {
           action: string
@@ -169,11 +118,7 @@ export type Database = {
           id: string
           language: string
           message: string
-          message_en: string | null
           rating: number
-          reply_approved_at: string | null
-          reply_draft: string | null
-          reply_status: string
           staff_id: string | null
           status: Database["public"]["Enums"]["feedback_status"]
         }
@@ -185,11 +130,7 @@ export type Database = {
           id?: string
           language: string
           message: string
-          message_en?: string | null
           rating: number
-          reply_approved_at?: string | null
-          reply_draft?: string | null
-          reply_status?: string
           staff_id?: string | null
           status?: Database["public"]["Enums"]["feedback_status"]
         }
@@ -201,11 +142,7 @@ export type Database = {
           id?: string
           language?: string
           message?: string
-          message_en?: string | null
           rating?: number
-          reply_approved_at?: string | null
-          reply_draft?: string | null
-          reply_status?: string
           staff_id?: string | null
           status?: Database["public"]["Enums"]["feedback_status"]
         }
@@ -478,41 +415,11 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      admin_password_change_required: { Args: never; Returns: boolean }
-      admin_setup_is_open: { Args: never; Returns: boolean }
-      claim_first_admin: { Args: { _user_id: string }; Returns: boolean }
-      consume_visitor_limit: {
-        Args: { _action: string; _key: string; _limit: number }
-        Returns: boolean
-      }
-      get_public_snapshot: { Args: { _locale: string }; Returns: Json }
-      get_visit_stats: { Args: never; Returns: Json }
-      grant_additional_admin: {
-        Args: { _actor: string; _user_id: string }
-        Returns: boolean
-      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
           _user_id: string
         }
-        Returns: boolean
-      }
-      is_mfa_admin: { Args: never; Returns: boolean }
-      purge_expired_rate_limits: { Args: never; Returns: undefined }
-      record_public_scan: {
-        Args: {
-          _branch_slug?: string
-          _key: string
-          _language: string
-          _path: string
-          _source: Database["public"]["Enums"]["scan_source"]
-        }
-        Returns: boolean
-      }
-      remove_admin: { Args: { _user_id: string }; Returns: boolean }
-      remove_admin_as: {
-        Args: { _actor: string; _user_id: string }
         Returns: boolean
       }
     }
