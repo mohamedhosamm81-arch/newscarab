@@ -15,7 +15,7 @@ Keep the client's official website link and company email unchanged: these are b
 1. Owner confirms ownership of the desired subdomain, such as the previously proposed `welcome.newscarab.com`; this is an example, not a configured domain.
 2. Connect it in **Project Settings → Project → Domains** or **Publish → Add custom domain**. Apply exactly the DNS records shown there; do not replace unrelated mail/website records.
 3. Set the public-origin value and verify DNS/HTTPS. A connected domain serves no app until publishing.
-4. If an additional `www` host is wanted, connect and secure it too, and configure a permanent redirect at the domain/DNS provider to the chosen canonical host, preserving path and query. Adding a CNAME alone does not prove a redirect. Actual www redirects and TLS remain unverified here.
+4. If an additional `www` host is wanted, connect and secure it too. Lovable's root-domain connection offers a www redirect; a live domain can be made primary in **Domains → ⋯ → Set as primary**, and other connected domains redirect to it with HTTP 302 (not 301). A permanent 301 needs a separate redirect-capable provider, not merely a DNS record. Check that the chosen redirect preserves path and query. Actual www redirects and TLS remain unverified here.
 5. Publish only on the owner's explicit instruction after final certification, then inspect canonical, alternates, sitemap, auth links and QR destination on that host.
 
 ## Environment
