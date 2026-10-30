@@ -17,8 +17,9 @@ export default function StatsTab() {
   if (isLoading || !data) return <div className="panel h-64 animate-pulse" />;
   const now = Date.now();
   const startToday = new Date(); startToday.setHours(0, 0, 0, 0);
-  const count = (fn: (r: (typeof data)[number]) => boolean) => data.filter(fn).length;
-  const group = (key: (r: (typeof data)[number]) => string) => {
+  type Row = { branch_id: string | null; created_at: string; language: string; source: string };
+  const count = (fn: (r: Row) => boolean) => data.filter(fn).length;
+  const group = (key: (r: Row) => string) => {
     const m = new Map<string, number>();
     data.forEach((r) => m.set(key(r), (m.get(key(r)) ?? 0) + 1));
     return [...m.entries()].sort((a, b) => b[1] - a[1]);

@@ -7,7 +7,7 @@ export interface StaffRecord {
   title: string | null; email: string | null; phone: string | null; sort_order: number; is_active: boolean;
 }
 
-export function StaffRow({ member, keys, onUp, onDown }: { member: StaffRecord; keys: string[][]; onUp?: () => void; onDown?: () => void }) {
+export function StaffRow({ member, keys, onUp, onDown }: { member: StaffRecord; keys: string[][]; onUp?: (() => void) | undefined; onDown?: (() => void) | undefined }) {
   const [form, setForm] = useState({ name: member.name, title: member.title ?? "", email: member.email ?? "", phone: member.phone ?? "" });
   const [err, setErr] = useState<string | null>(null);
   const save = useAdminMutation(async () => {

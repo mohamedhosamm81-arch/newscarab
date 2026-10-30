@@ -66,7 +66,7 @@ export default function TranslationsTab() {
   );
 }
 
-function Editor({ item, locale, tr }: { item: Item; locale: LocaleCode; tr?: Tr }) {
+function Editor({ item, locale, tr }: { item: Item; locale: LocaleCode; tr?: Tr | undefined }) {
   const [vals, setVals] = useState<Record<string, string>>(Object.fromEntries(item.fields.map((f) => [f, tr?.[f] ?? ""])));
   const save = useAdminMutation(async () => {
     const v = (k: string) => (vals[k]?.trim() ? vals[k]!.trim().slice(0, 300) : null);
