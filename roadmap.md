@@ -19,6 +19,7 @@
 - [x] Phase 2: concurrency & scalability — batched public read, caching, delayed beacon, atomic visitor limits, scheduled cleanup, indexes/pagination, SQL stats, isolated 200-connection + 300-scan + 20-rating tests passed; tests/load/README.md records results and unverified hosted capacity
 - [x] Phase 3 implementation: server-side password-change gate, MFA steps, reset page, reauthenticated invitations/removal, permanent setup latch; 60 unit/UI tests + 16 disposable database assertions pass; production rows and unused setup preserved
 - [ ] Phase 3 owner-only verification: real first-login/password/MFA, delivered reset/invitation emails, lost-device recovery and published-domain return links — blocked by owner account remaining intentionally uncreated; no custom sender domain configured
-- [ ] Phase 4: production config (cleanup, .env.example, single domain config value, headers, backups doc, CHANGELOG) — preserve production data; no setup submission, cleanup writes, restore, or publish
+- [x] Phase 4 preparation: shared public-origin setting, dynamic sitemap/robots, leaf canonical/OG/hreflang, QR defaults, error/private-page headers, blank .env.example, PRODUCTION.md backup/restore/rollback, 1.0.0-rc.1 CHANGELOG; 68 tests pass, read-only browser checks pass; production rows/setup unchanged
+- [ ] Phase 4 owner-only checks: verified domain + HTTPS/www redirect, latest backup UTC timestamp/inventory, published headers/auth callbacks — blocked by no configured public domain/publication and backup inventory not accessible to agent; managed read-only .gitignore cannot be amended here
 - [ ] Phase 5: docs (README.md, CLIENT_GUIDE.md EN+AR, no credentials)
 - [ ] Phase 6: final certification report + verdict
