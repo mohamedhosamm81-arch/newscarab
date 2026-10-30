@@ -1,7 +1,8 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
-export const PASSWORD_MIN = 12;
+import { PASSWORD_MIN } from "./access-policy";
+export { PASSWORD_MIN } from "./access-policy";
 
 export const bootstrapSchema = z.object({
   email: z.string().trim().email().max(120),
@@ -10,11 +11,9 @@ export const bootstrapSchema = z.object({
 
 async function adminExists(): Promise<boolean> {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  const { count } = await supabaseAdmin
-    .from("user_roles")
-    .select("id", { count: "exact", head: true })
-    .eq("role", "admin");
-  return (count ?? 0) > 0;
+  const { data, error } = await supabaseAdmin.rpc("admin_setup_is_open");
+  if (error) throw new Error("Setup status unavailable");
+  return data !== true;
 }
 
 export const getSetupStatus = createServerFn({ method: "GET" }).handler(async () => {
