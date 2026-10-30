@@ -43,7 +43,9 @@ beforeAll(async () => {
   userId = u.user.id;
   const { error: re } = await admin.from("user_roles").insert({ user_id: userId, role: "admin" });
   if (re) throw re;
-  const { error: accessError } = await admin.from("admin_access").insert({ user_id: userId, must_change_password: false });
+  const { error: accessError } = await admin
+    .from("admin_access")
+    .insert({ user_id: userId, must_change_password: false });
   if (accessError) throw accessError;
 
   const { data: b, error: be } = await admin
