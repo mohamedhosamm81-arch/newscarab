@@ -127,6 +127,20 @@ describe("admin end-to-end", () => {
     expect(csv).toContain("E2E Edited Name");
   }, 40_000);
 
+  it("drafts a reply in the rating's language and keeps it unsent until approved", async () => {
+    const card = page.locator("li", { hasText: `E2E rating ${RUN_ID}` });
+    await card.getByRole("button", { name: "Draft a reply" }).click();
+    const box = card.getByLabel("Reply text");
+    await expect.poll(async () => (await box.count()) && (await box.inputValue()).length, { timeout: 45_000 }).toBeGreaterThan(10);
+    expect((await admin.from("feedback").select("reply_status").eq("id", feedbackId).single()).data?.reply_status).toBe("draft");
+    expect(await card.getByRole("button", { name: "Copy" }).count()).toBe(0);
+    await box.fill("Thank you for your visit! — New Scarab Jewellery");
+    await card.getByRole("button", { name: "Approve" }).click();
+    await expect.poll(async () => (await admin.from("feedback").select("reply_status, reply_draft").eq("id", feedbackId).single()).data, { timeout: 10_000 })
+      .toMatchObject({ reply_status: "approved", reply_draft: "Thank you for your visit! — New Scarab Jewellery" });
+    await card.getByRole("button", { name: "Copy" }).waitFor();
+  }, 60_000);
+
   it("records the edit in the activity log with the admin as actor", async () => {
     const { data } = await admin.from("audit_log").select("action, table_name, row_id, changed_fields, actor_id").eq("row_id", staffId).eq("action", "update");
     expect(data?.some((r) => r.actor_id === userId && r.table_name === "staff" && r.changed_fields?.includes("name"))).toBe(true);

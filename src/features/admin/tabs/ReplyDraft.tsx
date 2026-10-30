@@ -31,11 +31,11 @@ export function ReplyDraft({ id, language, contact, draft, status }: { id: strin
 
   async function save(next: Status) {
     const value = text.trim();
-    if (!value) return toast.error("The reply is empty.");
+    if (!value) { toast.error("The reply is empty."); return; }
     const { error } = await db.from("feedback").update({
       reply_draft: value.slice(0, 2000), reply_status: next, reply_approved_at: next === "approved" ? new Date().toISOString() : null,
     }).eq("id", id);
-    if (error) return toast.error("Could not save the reply.");
+    if (error) { toast.error("Could not save the reply."); return; }
     setSt(next); void refresh();
     toast.success(next === "approved" ? "Reply approved — ready to send" : "Draft saved");
   }
