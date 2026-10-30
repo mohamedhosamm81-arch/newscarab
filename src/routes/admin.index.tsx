@@ -2,6 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useAdminAuth } from "@/features/admin/useAdminAuth";
 import { LoginForm, MfaChallenge } from "@/features/admin/LoginForm";
 import { AdminPanel } from "@/features/admin/AdminPanel";
+import { PasswordChangeForm } from "@/features/admin/PasswordChangeForm";
+import { MfaSection } from "@/features/admin/tabs/SecurityTab";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/admin/")({
   head: () => ({
@@ -22,7 +25,13 @@ export const Route = createFileRoute("/admin/")({
 });
 
 function AdminHome() {
-  const { state, signOut } = useAdminAuth();
+  const { state, signOut, refresh } = useAdminAuth();
+  if (state.status === "password-required" || state.status === "mfa-enrollment") return (
+    <div className="mx-auto max-w-md">
+      {state.status === "password-required" ? <PasswordChangeForm required onDone={() => void refresh()} /> : <><h1 className="mb-4 text-xl text-gold">Step 2 · Enable your authenticator</h1><MfaSection /></>}
+      <Button variant="link" className="mt-3" onClick={signOut}>Sign out</Button>
+    </div>
+  );
   if (state.status === "loading")
     return <div className="panel mx-auto h-64 max-w-md animate-pulse" aria-busy="true" />;
   if (state.status === "signed-out")

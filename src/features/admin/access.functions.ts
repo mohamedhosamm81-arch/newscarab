@@ -21,10 +21,12 @@ export const changeAdminPassword = createServerFn({ method: "POST" })
     const url = process.env["SUPABASE_URL"];
     const header = getRequest().headers.get("authorization");
     if (!key || !url || !header?.startsWith("Bearer ")) throw new Error("Unauthorized");
-    // Auth updateUser needs its own session, unlike PostgREST's per-request bearer header.
-    const client = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false }, accessToken: async () => header.slice(7) });
-    const { error } = await client.auth.updateUser({ password: data.password, ...(!data.recovery ? { current_password: data.currentPassword } : {}) });
-    if (error) return { ok: false };
+    // Use the verified bearer directly; Auth remains the authority for recovery exemptions.
+    const response = await fetch(`${url}/auth/v1/user`, {
+      method: "PUT", headers: { apikey: key, Authorization: header, "Content-Type": "application/json" },
+      body: JSON.stringify({ password: data.password, ...(!data.recovery ? { current_password: data.currentPassword } : {}) }),
+    });
+    if (!response.ok) return { ok: false };
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { error: clearError } = await supabaseAdmin.from("admin_access").update({ must_change_password: false }).eq("user_id", context.userId);
     if (clearError) throw new Error("Password changed; sign in again and retry account setup.");

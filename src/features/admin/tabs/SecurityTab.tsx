@@ -1,9 +1,10 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { PASSWORD_MIN } from "../setup.functions";
-import { PasswordStrength } from "../PasswordStrength";
+import { PasswordChangeForm } from "../PasswordChangeForm";
+import { AdminsSection } from "./AdminsSection";
+import { Button } from "@/components/ui/button";
 
-function MfaSection() {
+export function MfaSection() {
   const [enrolled, setEnrolled] = useState<boolean | null>(null);
   const [pending, setPending] = useState<{ id: string; qr: string; secret: string } | null>(null);
   const [code, setCode] = useState("");
@@ -46,9 +47,9 @@ function MfaSection() {
         Status: {enrolled === null ? "…" : enrolled ? "Enabled ✓" : "Not enabled"}
       </p>
       {!enrolled && !pending && (
-        <button className="btn-gold btn-gold-sm mt-3 w-auto" onClick={start}>
+        <Button className="btn-gold btn-gold-sm mt-3 w-auto" onClick={start}>
           Enable authenticator
-        </button>
+        </Button>
       )}
       {pending && (
         <form onSubmit={verify} className="mt-3 flex flex-col gap-3">
@@ -72,7 +73,7 @@ function MfaSection() {
             onChange={(e) => setCode(e.target.value)}
             aria-label="6-digit code"
           />
-          <button className="btn-gold btn-gold-sm w-auto self-start">Confirm</button>
+          <Button type="submit" className="btn-gold btn-gold-sm w-auto self-start">Confirm</Button>
         </form>
       )}
       {msg && (
@@ -84,72 +85,12 @@ function MfaSection() {
   );
 }
 
-function PasswordSection() {
-  const [current, setCurrent] = useState("");
-  const [next, setNext] = useState("");
-  const [msg, setMsg] = useState<string | null>(null);
-  async function submit(e: FormEvent) {
-    e.preventDefault();
-    if (next.length < PASSWORD_MIN) return setMsg("New password must be at least 12 characters.");
-    const { error } = await supabase.auth.updateUser({
-      password: next,
-      current_password: current,
-    } as { password: string });
-    setMsg(
-      error ? "Could not change the password. Check your current password." : "Password changed.",
-    );
-    if (!error) {
-      setCurrent("");
-      setNext("");
-    }
-  }
-  return (
-    <form onSubmit={submit} className="panel flex max-w-md flex-col gap-3">
-      <h2 className="text-gold">Change password</h2>
-      <div>
-        <label className="label-gold" htmlFor="cur-pw">
-          Current password
-        </label>
-        <input
-          id="cur-pw"
-          type="password"
-          autoComplete="current-password"
-          className="field"
-          value={current}
-          onChange={(e) => setCurrent(e.target.value)}
-          required
-        />
-      </div>
-      <div>
-        <label className="label-gold" htmlFor="new-pw">
-          New password
-        </label>
-        <input
-          id="new-pw"
-          type="password"
-          autoComplete="new-password"
-          className="field"
-          value={next}
-          onChange={(e) => setNext(e.target.value)}
-          required
-        />
-        <PasswordStrength value={next} />
-      </div>
-      {msg && (
-        <p role="status" className="text-sm">
-          {msg}
-        </p>
-      )}
-      <button className="btn-gold btn-gold-sm w-auto self-start">Update password</button>
-    </form>
-  );
-}
-
 export default function SecurityTab() {
   return (
     <div className="flex flex-col gap-4">
       <MfaSection />
-      <PasswordSection />
+      <PasswordChangeForm />
+      <AdminsSection />
     </div>
   );
 }
