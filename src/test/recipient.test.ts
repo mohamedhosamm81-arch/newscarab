@@ -1,5 +1,20 @@
 import { describe, expect, it } from "vitest";
-import { resolveRatingRecipient } from "@/features/feedback/recipient";
+import { resolveRatingRecipient, selectableEmailRecipients } from "@/features/feedback/recipient";
+import { mailtoHref } from "@/lib/contact";
+
+describe("selectable developer email", () => {
+  it("includes Mohamed with the exact requested name and email destination", () => {
+    const developer = selectableEmailRecipients([]).find(
+      (recipient) => recipient.name === "Mohamed Hossam Developer",
+    );
+    expect(developer?.email).toBe("mohamedhosamm81@gmail.com");
+    expect(mailtoHref(developer?.email)).toBe("mailto:mohamedhosamm81@gmail.com");
+  });
+  it("preserves existing staff identities alongside the developer", () => {
+    const staff = { name: "Ahmed cashair", email: "ahmed.cashair@newscarab-luxor.com" };
+    expect(selectableEmailRecipients([staff])).toContainEqual(staff);
+  });
+});
 
 describe("rating notification recipient", () => {
   it("uses the selected team member's email when present", () => {

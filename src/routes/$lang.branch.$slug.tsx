@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { usePublicData } from "@/features/shared/usePublicData";
-import { Ltr, SectionHeading } from "@/components/brand";
-import { BackArrow, BrandIcon } from "@/components/icons";
+import { SectionHeading } from "@/components/brand";
+import { BackArrow } from "@/components/icons";
 import { DEPARTMENTS } from "@/data/seed";
 import { StaffCard } from "@/features/branch/StaffCard";
 import { matchesStaff, StaffSearch } from "@/features/branch/StaffSearch";
@@ -9,7 +9,7 @@ import { useState } from "react";
 import { FeedbackForm } from "@/features/feedback/FeedbackForm";
 import { useI18n } from "@/features/i18n/context";
 import { LanguageSwitcher } from "@/features/i18n/LanguageSwitcher";
-import { mailtoHref } from "@/lib/contact";
+import { EmailRecipientSelect } from "@/features/branch/EmailRecipientSelect";
 import { publicPageLinks, siteUrl } from "@/lib/site-config";
 
 export const Route = createFileRoute("/$lang/branch/$slug")({
@@ -42,7 +42,6 @@ function BranchPage() {
   const branch = data.branches.find((b) => b.slug === slug && !b.comingSoon);
   if (!branch) throw notFound();
   const staff = data.staffByBranch[slug] ?? [];
-  const mail = mailtoHref(branch.email);
   let shown = 0;
   return (
     <>
@@ -64,17 +63,7 @@ function BranchPage() {
           </p>
         )}
       </header>
-      {mail && branch.email && (
-        <a href={mail} className="btn-gold mt-6 flex-col gap-1">
-          <span className="flex items-center gap-3">
-            <BrandIcon name="mail" />
-            {t("branch.emailLabel")}
-          </span>
-          <span className="text-[0.7rem] tracking-normal normal-case opacity-80">
-            <Ltr>{branch.email}</Ltr>
-          </span>
-        </a>
-      )}
+      <EmailRecipientSelect contacts={[{ name: branch.name, email: branch.email }, ...staff]} />
       <StaffSearch value={query} onChange={setQuery} />
       {DEPARTMENTS.map((dept) => {
         const deptName = t(`dept.${dept}`);
