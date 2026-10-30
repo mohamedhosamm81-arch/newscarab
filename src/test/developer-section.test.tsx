@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import en from "@/locales/en/common.json";
 import ar from "@/locales/ar/common.json";
@@ -21,8 +21,19 @@ describe("developer team section", () => {
     expect(screen.getByRole("heading", { name: "Developer" })).toBeInTheDocument();
     expect(screen.getAllByText("Developer")).toHaveLength(2);
     expect(screen.getByText("mohamedhosamm81@gmail.com")).toBeInTheDocument();
-    const link = screen.getByRole("link", { name: "Email Mohamed Hossam Developer" });
-    expect(link).toHaveAttribute("href", "mailto:mohamedhosamm81@gmail.com");
+    fireEvent.click(screen.getByRole("button", { name: "Email Mohamed Hossam Developer" }));
+    expect(screen.getByRole("link", { name: "Gmail" })).toHaveAttribute(
+      "href",
+      "https://mail.google.com/mail/?view=cm&fs=1&to=mohamedhosamm81%40gmail.com",
+    );
+    expect(screen.getByRole("link", { name: "Outlook" })).toHaveAttribute(
+      "href",
+      "https://outlook.live.com/mail/0/deeplink/compose?to=mohamedhosamm81%40gmail.com",
+    );
+    expect(screen.getByRole("link", { name: /^Email$/ })).toHaveAttribute(
+      "href",
+      "mailto:mohamedhosamm81@gmail.com",
+    );
   });
 
   it("renders in Arabic with the localised heading", () => {

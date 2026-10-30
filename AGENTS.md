@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -7,12 +8,13 @@
 >
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
+
 <!-- LOVABLE:END -->
 
 - Public pages live under the `/$lang` route; its loader loads only the active locale JSON (src/locales/{code}/common.json) and passes it through I18nProvider, because a global i18n instance would leak language between SSR requests.
 - Adding a language = new locale JSON + one entry in src/features/i18n/registry.ts; tests enforce identical key sets.
 - Shop data in src/data/seed.ts is the bundled fallback; never alter names/emails/phones (typos like "cashair"/"karm" are intentional).
-- Branch email selection combines public contacts with the developer contact in a browser-safe recipient helper and opens mailto links; the developer also appears as its own "Developer" section in the team area, rendered from the same constant — keep both separate from rating submissions and stored staff records to preserve shop data.
+- Branch and team email actions use a shared browser-only chooser for Gmail, Outlook and mailto so missing device mail handlers do not block composing; developer contacts remain separate from rating submissions and stored staff records to preserve shop data.
 - Public data uses the anonymous security-invoker get_public_snapshot RPC, optional locale-keyed edge caching, and browser last-good public-only snapshots; the 3-second bundled fallback keeps the shop available during outages.
 - Feedback uses a server function; analytics uses the same-origin /api/public/scans beacon route after validation and service-only atomic SQL limits, so navigation never waits for tracking and public direct writes remain denied.
 - Admin lives at /admin (ssr:false); the signed-in browser client uses RLS + is_mfa_admin for data, with a server-side admin_access password-change gate. Bootstrap uses a durable setup latch so removal of accounts never reopens setup; public sign-up is disabled.

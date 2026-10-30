@@ -3,6 +3,7 @@ import { BrandIcon } from "@/components/icons";
 import { useI18n } from "@/features/i18n/context";
 import { DEVELOPER_RECIPIENT } from "@/features/feedback/recipient";
 import { mailtoHref } from "@/lib/contact";
+import { EmailAction } from "./EmailAction";
 
 /**
  * The developer contact shown inside the team area.
@@ -24,26 +25,28 @@ export function DeveloperSection() {
           </p>
           <p className="mt-1 text-xs break-all text-muted-foreground">
             {mail ? (
-              <a
-                href={mail}
-                className="hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+              <EmailAction
+                email={DEVELOPER_RECIPIENT.email}
+                name={DEVELOPER_RECIPIENT.name}
+                addressOnly
+                className="h-auto max-w-full whitespace-normal p-0 text-xs text-muted-foreground hover:text-gold"
               >
                 <Ltr>{DEVELOPER_RECIPIENT.email}</Ltr>
-              </a>
+              </EmailAction>
             ) : (
               <Ltr>{DEVELOPER_RECIPIENT.email}</Ltr>
             )}
           </p>
           {mail && (
             <div className="mt-3 grid grid-cols-[repeat(auto-fit,minmax(7rem,1fr))] gap-2">
-              <a
-                href={mail}
+              <EmailAction
+                email={DEVELOPER_RECIPIENT.email}
+                name={DEVELOPER_RECIPIENT.name}
                 className="btn-gold btn-gold-sm"
-                aria-label={t("action.emailName", { name: DEVELOPER_RECIPIENT.name })}
               >
                 <BrandIcon name="mail" />
                 {t("action.email")}
-              </a>
+              </EmailAction>
             </div>
           )}
         </li>
