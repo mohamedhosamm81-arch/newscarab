@@ -120,6 +120,9 @@ export type Database = {
           message: string
           message_en: string | null
           rating: number
+          reply_approved_at: string | null
+          reply_draft: string | null
+          reply_status: string
           staff_id: string | null
           status: Database["public"]["Enums"]["feedback_status"]
         }
@@ -133,6 +136,9 @@ export type Database = {
           message: string
           message_en?: string | null
           rating: number
+          reply_approved_at?: string | null
+          reply_draft?: string | null
+          reply_status?: string
           staff_id?: string | null
           status?: Database["public"]["Enums"]["feedback_status"]
         }
@@ -146,6 +152,9 @@ export type Database = {
           message?: string
           message_en?: string | null
           rating?: number
+          reply_approved_at?: string | null
+          reply_draft?: string | null
+          reply_status?: string
           staff_id?: string | null
           status?: Database["public"]["Enums"]["feedback_status"]
         }

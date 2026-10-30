@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { LOCALES } from "@/features/i18n/registry";
 import { downloadBlob, toCsv } from "@/lib/csv";
+import { ReplyDraft } from "./ReplyDraft";
 import { TranslatedMessage } from "./TranslatedMessage";
 import { db, useAdminMutation, useBranches } from "../api";
 
@@ -15,7 +16,7 @@ export default function InboxTab() {
   const { data, isLoading } = useQuery({
     queryKey: ["admin", "feedback", f],
     queryFn: async () => {
-      let q = db.from("feedback").select("id, rating, category, message, message_en, contact, language, status, created_at, branch_id, staff:staff_id(name)").order("created_at", { ascending: false }).limit(500);
+      let q = db.from("feedback").select("id, rating, category, message, message_en, reply_draft, reply_status, contact, language, status, created_at, branch_id, staff:staff_id(name)").order("created_at", { ascending: false }).limit(500);
       if (f.branch) q = q.eq("branch_id", f.branch);
       if (f.rating) q = q.eq("rating", Number(f.rating));
       if (f.status) q = q.eq("status", f.status as Status);
@@ -77,6 +78,7 @@ export default function InboxTab() {
                 {r.contact && <>Contact: <bdi dir="ltr">{r.contact}</bdi> </>}{r.staff?.name && <>· Staff: {r.staff.name}</>}
               </p>
             )}
+            <ReplyDraft id={r.id} language={r.language} contact={r.contact} draft={r.reply_draft} status={r.reply_status as "none" | "draft" | "approved"} />
             <div className="mt-3 flex gap-2">
               {STATUSES.map((s) => (
                 <button key={s} className={`btn-gold btn-gold-sm w-auto ${r.status === s ? "bg-gold text-primary-foreground" : ""}`} onClick={() => setStatus.mutate({ id: r.id, status: s })}>{s}</button>
