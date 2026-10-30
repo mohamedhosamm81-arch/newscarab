@@ -1,0 +1,1 @@
+ALTER TABLE public.feedback ADD COLUMN message_en text;
