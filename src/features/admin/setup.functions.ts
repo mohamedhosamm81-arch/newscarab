@@ -1,0 +1,49 @@
+import { createServerFn } from "@tanstack/react-start";
+import { z } from "zod";
+
+export const PASSWORD_MIN = 12;
+
+export const bootstrapSchema = z.object({
+  email: z.string().trim().email().max(120),
+  password: z.string().min(PASSWORD_MIN).max(128),
+});
+
+async function adminExists(): Promise<boolean> {
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const { count } = await supabaseAdmin.from("user_roles").select("id", { count: "exact", head: true }).eq("role", "admin");
+  return (count ?? 0) > 0;
+}
+
+export const getSetupStatus = createServerFn({ method: "GET" }).handler(async () => {
+  try {
+    return { open: !(await adminExists()) };
+  } catch {
+    return { open: false };
+  }
+});
+
+export type BootstrapResult = { ok: true } | { ok: false; code: "closed" | "invalid" | "server" };
+
+/** One-time admin creation: permanently refuses once any admin exists (checked server-side). */
+export const bootstrapAdmin = createServerFn({ method: "POST" })
+  .inputValidator((input: unknown) => input)
+  .handler(async ({ data }): Promise<BootstrapResult> => {
+    const parsed = bootstrapSchema.safeParse(data);
+    if (!parsed.success) return { ok: false, code: "invalid" };
+    try {
+      if (await adminExists()) return { ok: false, code: "closed" };
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+      const { data: created, error } = await supabaseAdmin.auth.admin.createUser({
+        email: parsed.data.email,
+        password: parsed.data.password,
+        email_confirm: true,
+      });
+      if (error || !created.user) return { ok: false, code: "invalid" };
+      const { error: roleErr } = await supabaseAdmin.from("user_roles").insert({ user_id: created.user.id, role: "admin" });
+      if (roleErr) return { ok: false, code: "server" };
+      return { ok: true };
+    } catch {
+      console.error("bootstrap failed");
+      return { ok: false, code: "server" };
+    }
+  });
