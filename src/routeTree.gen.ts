@@ -10,33 +10,70 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as LangRouteImport } from './routes/$lang'
+import { Route as LuxorRouteImport } from './routes/luxor'
+import { Route as LangIndexRouteImport } from './routes/$lang.index'
+import { Route as LangBranchSlugRouteImport } from './routes/$lang.branch.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LangRoute = LangRouteImport.update({
+  id: '/$lang',
+  path: '/$lang',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LuxorRoute = LuxorRouteImport.update({
+  id: '/luxor',
+  path: '/luxor',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LangIndexRoute = LangIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => LangRoute,
+} as any)
+const LangBranchSlugRoute = LangBranchSlugRouteImport.update({
+  id: '/branch/$slug',
+  path: '/branch/$slug',
+  getParentRoute: () => LangRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/$lang': typeof LangRouteWithChildren
+  '/luxor': typeof LuxorRoute
+  '/$lang/': typeof LangIndexRoute
+  '/$lang/branch/$slug': typeof LangBranchSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/luxor': typeof LuxorRoute
+  '/$lang': typeof LangIndexRoute
+  '/$lang/branch/$slug': typeof LangBranchSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/$lang': typeof LangRouteWithChildren
+  '/luxor': typeof LuxorRoute
+  '/$lang/': typeof LangIndexRoute
+  '/$lang/branch/$slug': typeof LangBranchSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/$lang' | '/luxor' | '/$lang/' | '/$lang/branch/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/luxor' | '/$lang' | '/$lang/branch/$slug'
+  id: '__root__' | '/' | '/$lang' | '/luxor' | '/$lang/' | '/$lang/branch/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  LangRoute: typeof LangRouteWithChildren
+  LuxorRoute: typeof LuxorRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +85,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/$lang': {
+      id: '/$lang'
+      path: '/$lang'
+      fullPath: '/$lang'
+      preLoaderRoute: typeof LangRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/luxor': {
+      id: '/luxor'
+      path: '/luxor'
+      fullPath: '/luxor'
+      preLoaderRoute: typeof LuxorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$lang/': {
+      id: '/$lang/'
+      path: '/'
+      fullPath: '/$lang/'
+      preLoaderRoute: typeof LangIndexRouteImport
+      parentRoute: typeof LangRoute
+    }
+    '/$lang/branch/$slug': {
+      id: '/$lang/branch/$slug'
+      path: '/branch/$slug'
+      fullPath: '/$lang/branch/$slug'
+      preLoaderRoute: typeof LangBranchSlugRouteImport
+      parentRoute: typeof LangRoute
+    }
   }
 }
 
+interface LangRouteChildren {
+  LangIndexRoute: typeof LangIndexRoute
+  LangBranchSlugRoute: typeof LangBranchSlugRoute
+}
+
+const LangRouteChildren: LangRouteChildren = {
+  LangIndexRoute: LangIndexRoute,
+  LangBranchSlugRoute: LangBranchSlugRoute,
+}
+
+const LangRouteWithChildren = LangRoute._addFileChildren(LangRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  LangRoute: LangRouteWithChildren,
+  LuxorRoute: LuxorRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
