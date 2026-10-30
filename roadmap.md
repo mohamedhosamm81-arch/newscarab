@@ -1,4 +1,5 @@
 # New Scarab roadmap (brief: uploaded spec)
+- [x] Show Mohamed Hossam Developer as a "Developer" section inside the team area on branch pages (13 languages, searchable, mailto), kept out of stored staff records.
 - [x] Add Mohamed Hossam Developer as a selectable branch email recipient; opens the visitor's email app, leaves existing staff and rating delivery unchanged.
 - [x] Stage 1: design system, Home, Luxor page, 13 languages, RTL, redirects, tests
 - [x] Stage 2: Lovable Cloud database with bundled fallback
