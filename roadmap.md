@@ -1,4 +1,5 @@
 # New Scarab roadmap (brief: uploaded spec)
+- [x] Add Mohamed Hossam Developer as a selectable branch email recipient; opens the visitor's email app, leaves existing staff and rating delivery unchanged.
 - [x] Stage 1: design system, Home, Luxor page, 13 languages, RTL, redirects, tests
 - [x] Stage 2: Lovable Cloud database with bundled fallback
 - [x] Stage 3: Rate-our-service form + scan counting
