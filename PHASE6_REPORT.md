@@ -107,7 +107,7 @@ Current plan database connections, hosting invocation/concurrency quotas, Auth r
 | Unit/UI | 45 initially; 72 before this follow-up | 85 pass, 0 fail (79 at formatting-gate resolution; 6 setup-boundary tests added after) |
 | Disposable handover            | 16 Phase 3                                                           | 16 pass, 0 fail                                                                                                |
 | Disposable RLS matrix          | No comparable matrix count                                           | 206 pass, 0 fail                                                                                               |
-| Total counted assertions/tests | 294 before this follow-up | 301 = 79 + 16 + 206; only the 79 local tests rerun in this follow-up; prior isolated evidence retained |
+| Total counted assertions/tests | 294 before this follow-up | 307 = 85 + 16 + 206; the 85 local tests rerun at 23:00 UTC; prior isolated evidence retained |
 | Full lint | 478 errors / 11 warnings before authorized exemption | 0 errors / 11 warnings; protected formatting only exempted, maintained formatting and semantic checks retained |
 | Types/build                    | Prior reported clean                                                 | Latest automated build OK; no independent fresh deployment build certificate                                   |
 | Production vulnerabilities     | Prior reported 0 after upgrades                                      | 0 in 55 production dependencies                                                                                |
