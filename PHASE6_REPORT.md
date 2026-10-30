@@ -6,6 +6,14 @@ Date: 2026-10-30 UTC. Candidate: **1.0.0-rc.1**.
 
 The safe executable checks pass, but this candidate cannot be certified ready to publish. Full lint still fails in integration-managed generated files; the current optimized deployment bundle has not been freshly measured; the completed deep security scan retains critical first-admin takeover findings; and owner-only admin/MFA/email, domain, backup and published-host checks remain unfinished. No publishing was attempted. Phase 4 remains explicitly open.
 
+### Generated-file repair follow-up — 2026-10-30 UTC
+
+The requested repair remains **BLOCKED**, not fixed. `bun run lint` was rerun and exits 1 with the same **478 errors and 11 warnings**. A focused ESLint JSON run confirms every error is `prettier/prettier`: **29** in `src/integrations/supabase/previewAuthStorage.ts` and **449** in `src/integrations/supabase/types.ts`. The generator's output does not conform to the project's formatting configuration; the preview storage also contains layouts that Prettier would restructure, so matching quote/semicolon options alone is not a complete repair.
+
+These generated files are explicitly protected from direct edits. No available supported generator-formatting or regeneration control was found in the tool/documentation lookup. Hand-formatting them, excluding them, disabling formatting rules, or normalizing their text before checks would not be an authorized resolution. The remaining action is correction of the managed generator's formatting output; an agent cannot perform that action with the available controls.
+
+Affected local validation: **72 tests / 8 files pass**, zero failures, at 22:52 UTC. Generated-file SHA-256 hashes were recorded locally and checked unchanged. The latest available automated build result is recorded separately; no manual build/typecheck or full verify command was run (full verify would stop at lint). No database calls, hosted tests, sessions, setup, migration, email, export, restore, or publication occurred. Production records and unused setup were not touched. Unresolved Phase 4 backup/domain/published checks remain open; the earlier inspected source candidate is not invalidated by a runtime change because no runtime file changed.
+
 ## 1. Certification matrix
 
 | ID  | Area       | Check                                             | Result                         | Evidence or change                                                                                                                                                                                                                                                                                                                  | Severity if wrong |
