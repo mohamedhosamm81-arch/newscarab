@@ -12,4 +12,6 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  // Pre-bundle at startup so a late discovery doesn't re-optimize mid-session and load two React copies.
+  vite: { optimizeDeps: { include: ["sonner", "qrcode", "@hookform/resolvers/zod", "react-hook-form", "zod"] } },
 });
