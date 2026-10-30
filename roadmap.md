@@ -15,8 +15,8 @@
 - [ ] Phases 1,3-7 + final report (continue in later turns)
 
 ## Release-engineer brief (uploaded, 6 phases)
-- [x] Phase 1: full re-audit (build health PASS, data match PASS, security/RLS PASS, product PASS; deep scan running; known OPEN items from health check folded into Phases 2-4)
-- [ ] Phase 2: concurrency & scalability — in progress: batched public read, caching, fire-and-forget analytics, rate-limit retune, indexes/pagination, isolated load tests, capacity limits
+- [x] Phase 1: full re-audit (deep scan complete: unclaimed admin setup still flagged; owner handover remains open)
+- [x] Phase 2: concurrency & scalability — batched public read, caching, delayed beacon, atomic visitor limits, scheduled cleanup, indexes/pagination, SQL stats, isolated 200-connection + 300-scan + 20-rating tests passed; tests/load/README.md records results and unverified hosted capacity
 - [ ] Phase 3: admin handover auth (must-change-password, MFA enforcement, reset email, multi-admin invite, setup lockout test)
 - [ ] Phase 4: production config (cleanup, .env.example, single domain config value, headers, backups doc, CHANGELOG)
 - [ ] Phase 5: docs (README.md, CLIENT_GUIDE.md EN+AR, no credentials)

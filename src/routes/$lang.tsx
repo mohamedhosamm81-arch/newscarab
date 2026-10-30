@@ -5,7 +5,7 @@ import { readLastPublicData, saveLastPublicData } from "@/features/shared/public
 import { I18nProvider } from "@/features/i18n/context";
 import { loadDictionary } from "@/features/i18n/dictionary";
 import { LOCALES, fontHref, getLocale, isLocale } from "@/features/i18n/registry";
-import { loadWithFallback } from "@/features/shared/public-data";
+import { buildFallback, loadWithFallback, type PublicData } from "@/features/shared/public-data";
 import { getPublicData } from "@/features/shared/public.functions";
 import { LIMITS } from "@/features/shared/schemas";
 import { useScanTracking } from "@/features/shared/useScanTracking";
@@ -36,14 +36,14 @@ export const Route = createFileRoute("/$lang")({
         })
         .catch(() => undefined);
     }
-    const data =
+    const data: PublicData =
       last?.data ??
       (await context.queryClient.fetchQuery({
         queryKey: ["public-data", locale],
         queryFn: () =>
           loadWithFallback(() => getPublicData({ data: { locale } }), dict, LIMITS.dataTimeoutMs),
         staleTime: 60_000,
-      }));
+      })) ?? buildFallback(dict);
     if (
       locale !== "en" &&
       data.enabledLocales.length > 0 &&
