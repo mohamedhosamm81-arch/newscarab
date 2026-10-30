@@ -33,7 +33,9 @@ export function StaffCard({ member }: { member: PublicStaff }) {
       )}
       {mail && !tel && (
         <p className="mt-1 text-xs break-all text-muted-foreground">
-          <Ltr>{member.email}</Ltr>
+          <a href={mail} className="hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold">
+            <Ltr>{member.email}</Ltr>
+          </a>
         </p>
       )}
       {(mail || tel) && (

@@ -23,7 +23,13 @@ export function DeveloperSection() {
             {t("title.developer")}
           </p>
           <p className="mt-1 text-xs break-all text-muted-foreground">
-            <Ltr>{DEVELOPER_RECIPIENT.email}</Ltr>
+            {mail ? (
+              <a href={mail} className="hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold">
+                <Ltr>{DEVELOPER_RECIPIENT.email}</Ltr>
+              </a>
+            ) : (
+              <Ltr>{DEVELOPER_RECIPIENT.email}</Ltr>
+            )}
           </p>
           {mail && (
             <div className="mt-3 grid grid-cols-[repeat(auto-fit,minmax(7rem,1fr))] gap-2">
