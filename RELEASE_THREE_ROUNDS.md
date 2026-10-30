@@ -4,6 +4,8 @@
 
 No publication was attempted. Repeated local checks pass, but owner handover, backup evidence, domain/published-host validation and final deployment artifact remain incomplete. Repetition is regression evidence, not a guarantee of zero defects.
 
+After the three-round checks, the secure form confirmed `ADMIN_SETUP_KEY` saved encrypted. Its value was never shown or inspected. Earlier locked-setup screenshots describe the pre-configuration state; no account creation or valid-key setup submission was performed afterward. Private key configuration is complete, but successful owner handover remains open.
+
 ## Fixes
 
 - First-admin creation now verifies a server-only owner setup key before privileged imports, Auth creation or database calls. Missing/short configuration fails closed. Digest comparison uses Web Crypto; no key is returned, stored in browser storage or logged. Existing permanent latch, password-change gate, MFA and role policies are unchanged. Six new tests cover exact-match authorization, malformed keys and zero privileged calls on rejection. The hosted key was not configured and setup remains unused/locked.
