@@ -1,6 +1,6 @@
 export function passwordScore(pw: string): number {
-  let s = 0;
-  if (pw.length >= 12) s++;
+  if (pw.length < 12) return 0;
+  let s = 1;
   if (pw.length >= 16) s++;
   if (/[A-Z]/.test(pw) && /[a-z]/.test(pw)) s++;
   if (/\d/.test(pw)) s++;
