@@ -17,6 +17,7 @@ import { Route as LangIndexRouteImport } from './routes/$lang.index'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminSetupRouteImport } from './routes/admin.setup'
 import { Route as LangBranchSlugRouteImport } from './routes/$lang.branch.$slug'
+import { Route as ApiPublicDataRouteImport } from './routes/api/public/data'
 import { Route as ApiPublicScansRouteImport } from './routes/api/public/scans'
 
 const IndexRoute = IndexRouteImport.update({
@@ -59,6 +60,11 @@ const LangBranchSlugRoute = LangBranchSlugRouteImport.update({
   path: '/branch/$slug',
   getParentRoute: () => LangRoute,
 } as any)
+const ApiPublicDataRoute = ApiPublicDataRouteImport.update({
+  id: '/api/public/data',
+  path: '/api/public/data',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicScansRoute = ApiPublicScansRouteImport.update({
   id: '/api/public/scans',
   path: '/api/public/scans',
@@ -74,6 +80,7 @@ export interface FileRoutesByFullPath {
   '/$lang/': typeof LangIndexRoute
   '/admin/': typeof AdminIndexRoute
   '/$lang/branch/$slug': typeof LangBranchSlugRoute
+  '/api/public/data': typeof ApiPublicDataRoute
   '/api/public/scans': typeof ApiPublicScansRoute
 }
 export interface FileRoutesByTo {
@@ -83,6 +90,7 @@ export interface FileRoutesByTo {
   '/$lang': typeof LangIndexRoute
   '/admin': typeof AdminIndexRoute
   '/$lang/branch/$slug': typeof LangBranchSlugRoute
+  '/api/public/data': typeof ApiPublicDataRoute
   '/api/public/scans': typeof ApiPublicScansRoute
 }
 export interface FileRoutesById {
@@ -95,6 +103,7 @@ export interface FileRoutesById {
   '/$lang/': typeof LangIndexRoute
   '/admin/': typeof AdminIndexRoute
   '/$lang/branch/$slug': typeof LangBranchSlugRoute
+  '/api/public/data': typeof ApiPublicDataRoute
   '/api/public/scans': typeof ApiPublicScansRoute
 }
 export interface FileRouteTypes {
@@ -108,6 +117,7 @@ export interface FileRouteTypes {
     | '/$lang/'
     | '/admin/'
     | '/$lang/branch/$slug'
+    | '/api/public/data'
     | '/api/public/scans'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -117,6 +127,7 @@ export interface FileRouteTypes {
     | '/$lang'
     | '/admin'
     | '/$lang/branch/$slug'
+    | '/api/public/data'
     | '/api/public/scans'
   id:
     | '__root__'
@@ -128,6 +139,7 @@ export interface FileRouteTypes {
     | '/$lang/'
     | '/admin/'
     | '/$lang/branch/$slug'
+    | '/api/public/data'
     | '/api/public/scans'
   fileRoutesById: FileRoutesById
 }
@@ -136,6 +148,7 @@ export interface RootRouteChildren {
   LangRoute: typeof LangRouteWithChildren
   AdminRoute: typeof AdminRouteWithChildren
   LuxorRoute: typeof LuxorRoute
+  ApiPublicDataRoute: typeof ApiPublicDataRoute
   ApiPublicScansRoute: typeof ApiPublicScansRoute
 }
 
@@ -197,6 +210,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LangBranchSlugRouteImport
       parentRoute: typeof LangRoute
     }
+    '/api/public/data': {
+      id: '/api/public/data'
+      path: '/api/public/data'
+      fullPath: '/api/public/data'
+      preLoaderRoute: typeof ApiPublicDataRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/scans': {
       id: '/api/public/scans'
       path: '/api/public/scans'
@@ -236,6 +256,7 @@ const rootRouteChildren: RootRouteChildren = {
   LangRoute: LangRouteWithChildren,
   AdminRoute: AdminRouteWithChildren,
   LuxorRoute: LuxorRoute,
+  ApiPublicDataRoute: ApiPublicDataRoute,
   ApiPublicScansRoute: ApiPublicScansRoute,
 }
 export const routeTree = rootRouteImport
