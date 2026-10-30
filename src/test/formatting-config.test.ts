@@ -18,9 +18,7 @@ describe("protected generated-file formatting boundary", () => {
   it.each(protectedFiles)("exempts only formatting in %s", async (filePath) => {
     const [result] = await eslint.lintText(badlyFormatted, { filePath });
     expect(result).toBeDefined();
-    expect(result?.messages.some((message) => message.ruleId === "prettier/prettier")).toBe(
-      false,
-    );
+    expect(result?.messages.some((message) => message.ruleId === "prettier/prettier")).toBe(false);
     expect((await getFileInfo(filePath, { ignorePath: ".prettierignore" })).ignored).toBe(true);
   });
 
