@@ -6,6 +6,7 @@ import { FallbackRecipient } from "./FallbackRecipient";
 import { ReplyDraft } from "./ReplyDraft";
 import { TranslatedMessage } from "./TranslatedMessage";
 import { db, useAdminMutation, useBranches } from "../api";
+import { Pagination, PAGE_SIZE } from "@/components/admin/Pagination";
 
 const STATUSES = ["new", "read", "resolved"] as const;
 type Status = (typeof STATUSES)[number];
@@ -14,8 +15,9 @@ const KEYS = [["admin", "feedback"]];
 export default function InboxTab() {
   const { data: branches } = useBranches();
   const [f, setF] = useState({ branch: "", rating: "", status: "", language: "" });
+  const [page, setPage] = useState(0);
   const { data, isLoading } = useQuery({
-    queryKey: ["admin", "feedback", f],
+    queryKey: ["admin", "feedback", f, page],
     queryFn: async () => {
       let q = db
         .from("feedback")
@@ -23,7 +25,8 @@ export default function InboxTab() {
           "id, rating, category, message, message_en, reply_draft, reply_status, contact, language, status, created_at, branch_id, staff:staff_id(name)",
         )
         .order("created_at", { ascending: false })
-        .limit(500);
+        .order("id", { ascending: false })
+        .range(page * PAGE_SIZE, (page + 1) * PAGE_SIZE);
       if (f.branch) q = q.eq("branch_id", f.branch);
       if (f.rating) q = q.eq("rating", Number(f.rating));
       if (f.status) q = q.eq("status", f.status as Status);
@@ -52,7 +55,7 @@ export default function InboxTab() {
   const branchName = (id: string) => branches?.find((b) => b.id === id)?.name ?? "";
 
   function exportCsv() {
-    const rows = (data ?? []).map((r) => [
+    const rows = (data ?? []).slice(0, PAGE_SIZE).map((r) => [
       r.created_at,
       branchName(r.branch_id),
       r.rating,
@@ -94,7 +97,7 @@ export default function InboxTab() {
         id={`fb-${k}`}
         className="field"
         value={f[k]}
-        onChange={(e) => setF({ ...f, [k]: e.target.value })}
+        onChange={(e) => { setF({ ...f, [k]: e.target.value }); setPage(0); }}
       >
         <option value="">All</option>
         {opts.map(([v, l]) => (
@@ -144,11 +147,12 @@ export default function InboxTab() {
         </button>
       </div>
       {isLoading && <div className="panel h-40 animate-pulse" />}
+      <Pagination page={page} hasNext={(data?.length ?? 0) > PAGE_SIZE} onChange={setPage} />
       {data?.length === 0 && (
         <p className="panel text-center text-muted-foreground">No ratings yet.</p>
       )}
       <ul className="flex flex-col gap-3">
-        {data?.map((r) => (
+        {data?.slice(0, PAGE_SIZE).map((r) => (
           <li key={r.id} className={`panel ${r.status === "new" ? "border-gold" : ""}`}>
             <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
               <span className="text-gold">
