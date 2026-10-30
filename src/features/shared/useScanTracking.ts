@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { recordScan } from "./public.functions";
+import { getVisitorId } from "./visitor";
 
 const SESSION_KEY = "ns.scan";
 
@@ -14,13 +14,19 @@ export function useScanTracking(locale: string) {
     }
     const params = new URLSearchParams(window.location.search);
     const slug = /\/branch\/([a-z0-9-]+)/.exec(window.location.pathname)?.[1];
-    void recordScan({
-      data: {
+    const timer = setTimeout(() => {
+      const body = JSON.stringify({
+        visitorId: getVisitorId(),
         path: window.location.pathname.slice(0, 200),
         source: params.get("src") === "qr" ? "qr" : "direct",
         language: locale,
         branchSlug: slug,
-      },
-    }).catch(() => undefined);
+      });
+      const url = "/api/public/scans";
+      if (!navigator.sendBeacon?.(url, new Blob([body], { type: "application/json" }))) {
+        void fetch(url, { method: "POST", body, headers: { "Content-Type": "application/json" }, keepalive: true }).catch(() => undefined);
+      }
+    }, 1000);
+    return () => clearTimeout(timer);
   }, [locale]);
 }

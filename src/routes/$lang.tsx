@@ -1,5 +1,7 @@
 import { createFileRoute, notFound, Outlet, redirect } from "@tanstack/react-router";
 import { useEffect } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { readLastPublicData, saveLastPublicData } from "@/features/shared/public-cache";
 import { I18nProvider } from "@/features/i18n/context";
 import { loadDictionary } from "@/features/i18n/dictionary";
 import { LOCALES, fontHref, getLocale, isLocale } from "@/features/i18n/registry";
@@ -59,7 +61,20 @@ export const Route = createFileRoute("/$lang")({
 });
 
 function LangLayout() {
-  const { locale, dict } = Route.useLoaderData();
+  const { locale, dict, data: loadedData } = Route.useLoaderData();
+  const queryClient = useQueryClient();
+  useQuery({
+    queryKey: ["public-data", locale],
+    queryFn: () => loadWithFallback(() => getPublicData({ data: { locale } }), dict, LIMITS.dataTimeoutMs),
+    staleTime: LIMITS.publicCacheMs,
+    refetchOnWindowFocus: false,
+    refetchOnReconnect: false,
+  });
+  useEffect(() => {
+    const last = readLastPublicData(locale);
+    if (loadedData.source === "fallback" && last) queryClient.setQueryData(["public-data", locale], last.data);
+    else saveLastPublicData(locale, loadedData);
+  }, [locale, loadedData, queryClient]);
   const dir = getLocale(locale).dir;
   useEffect(() => {
     document.documentElement.lang = locale;
