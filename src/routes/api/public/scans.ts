@@ -1,5 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { recordScan } from "@/features/shared/public.functions";
 
 export const Route = createFileRoute("/api/public/scans")({
   server: { handlers: { POST: async ({ request }) => {

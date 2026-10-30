@@ -104,7 +104,7 @@ export const recordScan = createServerFn({ method: "POST" })
       const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
       const { data: recorded, error } = await supabaseAdmin.rpc("record_public_scan", {
         _key: await visitorKey(data.visitorId), _path: data.path,
-        _source: data.source, _language: data.language, _branch_slug: data.branchSlug,
+        _source: data.source, _language: data.language, ...(data.branchSlug ? { _branch_slug: data.branchSlug } : {}),
       });
       return { ok: !error && recorded === true };
     } catch {

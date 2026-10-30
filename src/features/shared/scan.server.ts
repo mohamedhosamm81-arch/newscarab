@@ -10,6 +10,6 @@ export async function writeScan(input: unknown, request: Request) {
   const signature = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(`${ip}|${ua}|${data.visitorId ?? "legacy"}`));
   const hash = [...new Uint8Array(signature)].map(b => b.toString(16).padStart(2, "0")).join("");
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  await supabaseAdmin.rpc("record_public_scan", { _key: hash, _path: data.path, _source: data.source, _language: data.language, _branch_slug: data.branchSlug })
+  await supabaseAdmin.rpc("record_public_scan", { _key: hash, _path: data.path, _source: data.source, _language: data.language, ...(data.branchSlug ? { _branch_slug: data.branchSlug } : {}) })
     .abortSignal(AbortSignal.timeout(3000));
 }
