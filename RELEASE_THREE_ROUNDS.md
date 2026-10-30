@@ -4,11 +4,11 @@
 
 No publication was attempted. Repeated local checks pass, but owner handover, backup evidence, domain/published-host validation and final deployment artifact remain incomplete. Repetition is regression evidence, not a guarantee of zero defects.
 
-After the three-round checks, the secure form confirmed `ADMIN_SETUP_KEY` saved encrypted. Its value was never shown or inspected. Earlier locked-setup screenshots describe the pre-configuration state; no account creation or valid-key setup submission was performed afterward. Private key configuration is complete, but successful owner handover remains open.
+After the three-round checks, the secure form confirmed `ADMIN_SETUP_KEY` saved encrypted. Its value was never shown or inspected. Earlier locked-setup screenshots describe the pre-configuration state. Private key configuration is complete, and the owner has since created the admin account and consumed setup; the password update and authenticator enrollment remain open.
 
 ## Fixes
 
-- First-admin creation now verifies a server-only owner setup key before privileged imports, Auth creation or database calls. Missing/short configuration fails closed. Digest comparison uses Web Crypto; no key is returned, stored in browser storage or logged. Existing permanent latch, password-change gate, MFA and role policies are unchanged. Six new tests cover exact-match authorization, malformed keys and zero privileged calls on rejection. The hosted key was not configured and setup remains unused/locked.
+- First-admin creation now verifies a server-only owner setup key before privileged imports, Auth creation or database calls. Missing/short configuration fails closed. Digest comparison uses Web Crypto; no key is returned, stored in browser storage or logged. Existing permanent latch, password-change gate, MFA and role policies are unchanged. Six new tests cover exact-match authorization, malformed keys and zero privileged calls on rejection. The hosted key was later configured through the secure form, and the owner has since consumed setup; the account's password update and authenticator enrollment remain pending.
 - Setup submission catches failures, prevents duplicate submissions while pending, clears sensitive fields after success, and uses the shared Button.
 - Replaced the unused chart helper's raw HTML style injection with React text content, preserving chart support. No raw HTML rendering occurrences remain in source.
 - Corrected an indexed-array TypeScript error detected by the automated checks; newest observed automated result is **build OK at 22:58:32Z**.
@@ -35,7 +35,7 @@ Quick scan completed with two informational notices about intentionally public s
 
 ## Owner-only / unavailable evidence remains open
 
-- Configure the owner setup key privately, then complete real account, password/MFA and email handover when ready. No first account created by tests.
+- Owner setup key configured and the owner's real admin account created; password/MFA and email handover remain open. No first account was created by tests.
 - Actual backup inventory/newest UTC timestamp requires **More → Database → Manage → Backups**; no export/restore attempted.
 - Domain/HTTPS/redirects, final origin, published headers/search/Auth returns; no publishing authorization inferred.
 - Fresh optimized deployment artifact, final authenticated feedback/QR read-back, real devices/accessibility/native-language acceptance.
