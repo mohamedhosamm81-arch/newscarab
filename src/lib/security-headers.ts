@@ -1,9 +1,13 @@
 export const CONTENT_SECURITY_POLICY = [
-  "default-src 'self'", "script-src 'self' 'unsafe-inline'",
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline'",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-  "font-src 'self' https://fonts.gstatic.com", "img-src 'self' data: blob:",
+  "font-src 'self' https://fonts.gstatic.com",
+  "img-src 'self' data: blob:",
   "connect-src 'self' https://*.supabase.co https://*.lovable.cloud wss://*.supabase.co",
-  "object-src 'none'", "base-uri 'self'", "form-action 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
   "frame-ancestors 'self' https://lovable.dev https://*.lovable.dev https://*.lovable.app",
 ].join("; ");
 export function withSecurityHeaders(response: Response, pathname = ""): Response {

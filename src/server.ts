@@ -52,7 +52,10 @@ export default {
     try {
       if (url.pathname === "/robots.txt" || url.pathname === "/sitemap.xml") {
         if (request.method !== "GET" && request.method !== "HEAD")
-          return withSecurityHeaders(new Response(null, { status: 405, headers: { Allow: "GET, HEAD" } }), url.pathname);
+          return withSecurityHeaders(
+            new Response(null, { status: 405, headers: { Allow: "GET, HEAD" } }),
+            url.pathname,
+          );
         let body: string;
         if (url.pathname === "/robots.txt") body = robotsText(url.origin);
         else {
@@ -60,16 +63,30 @@ export default {
           const { loadWithFallback } = await import("./features/shared/public-data");
           const { default: dict } = await import("./locales/en/common.json");
           const data = await loadWithFallback(() => readPublicSnapshot("en"), dict, 3000);
-          body = sitemapXml(url.origin, data.branches.filter(b => !b.comingSoon).map(b => b.slug), data.enabledLocales);
+          body = sitemapXml(
+            url.origin,
+            data.branches.filter((b) => !b.comingSoon).map((b) => b.slug),
+            data.enabledLocales,
+          );
         }
-        return withSecurityHeaders(new Response(request.method === "HEAD" ? null : body, { headers: {
-          "Content-Type": url.pathname.endsWith(".xml") ? "application/xml; charset=utf-8" : "text/plain; charset=utf-8",
-          "Cache-Control": "public, max-age=60, s-maxage=60",
-        } }), url.pathname);
+        return withSecurityHeaders(
+          new Response(request.method === "HEAD" ? null : body, {
+            headers: {
+              "Content-Type": url.pathname.endsWith(".xml")
+                ? "application/xml; charset=utf-8"
+                : "text/plain; charset=utf-8",
+              "Cache-Control": "public, max-age=60, s-maxage=60",
+            },
+          }),
+          url.pathname,
+        );
       }
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
-      const secured = withSecurityHeaders(await normalizeCatastrophicSsrResponse(response), url.pathname);
+      const secured = withSecurityHeaders(
+        await normalizeCatastrophicSsrResponse(response),
+        url.pathname,
+      );
       if (
         /^\/assets\/[^/]+-[a-zA-Z0-9_-]{8,}\./.test(new URL(request.url).pathname) &&
         secured.ok
@@ -79,10 +96,13 @@ export default {
       return secured;
     } catch (error) {
       console.error(error);
-      return withSecurityHeaders(new Response(renderErrorPage(), {
-        status: 500,
-        headers: { "content-type": "text/html; charset=utf-8" },
-      }), url.pathname);
+      return withSecurityHeaders(
+        new Response(renderErrorPage(), {
+          status: 500,
+          headers: { "content-type": "text/html; charset=utf-8" },
+        }),
+        url.pathname,
+      );
     }
   },
 };

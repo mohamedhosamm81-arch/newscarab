@@ -5,11 +5,18 @@ import { qrTarget, SITE_ORIGIN } from "@/lib/site-config";
 import { Button } from "@/components/ui/button";
 
 export { qrTarget } from "@/lib/site-config";
-const QR_OPTIONS = { margin: 2, width: 1024, color: { dark: "#030303", light: "#FFFFFF" }, errorCorrectionLevel: "H" as const };
+const QR_OPTIONS = {
+  margin: 2,
+  width: 1024,
+  color: { dark: "#030303", light: "#FFFFFF" },
+  errorCorrectionLevel: "H" as const,
+};
 
 export default function QrTab() {
   const [base, setBase] = useState(SITE_ORIGIN);
-  useEffect(() => { if (!SITE_ORIGIN) setBase(window.location.origin); }, []);
+  useEffect(() => {
+    if (!SITE_ORIGIN) setBase(window.location.origin);
+  }, []);
   const [path, setPath] = useState("/luxor");
   const [png, setPng] = useState("");
   const target = (() => {
@@ -22,8 +29,17 @@ export default function QrTab() {
   useEffect(() => {
     let active = true;
     setPng("");
-    if (target) void QRCode.toDataURL(target, QR_OPTIONS).then(value => { if (active) setPng(value); }).catch(() => { if (active) setPng(""); });
-    return () => { active = false; };
+    if (target)
+      void QRCode.toDataURL(target, QR_OPTIONS)
+        .then((value) => {
+          if (active) setPng(value);
+        })
+        .catch(() => {
+          if (active) setPng("");
+        });
+    return () => {
+      active = false;
+    };
   }, [target]);
 
   async function downloadSvg() {
