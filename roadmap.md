@@ -21,5 +21,5 @@
 - [ ] Phase 3 owner-only verification: real first-login/password/MFA, delivered reset/invitation emails, lost-device recovery and published-domain return links — blocked by owner account remaining intentionally uncreated; no custom sender domain configured
 - [x] Phase 4 preparation: shared public-origin setting, dynamic sitemap/robots, leaf canonical/OG/hreflang, QR defaults, error/private-page headers, blank .env.example, PRODUCTION.md backup/restore/rollback, 1.0.0-rc.1 CHANGELOG; 68 tests pass, read-only browser checks pass; production rows/setup unchanged
 - [ ] Phase 4 owner-only checks: verified domain + HTTPS/www redirect, latest backup UTC timestamp/inventory, published headers/auth callbacks — blocked by no configured public domain/publication and backup inventory not accessible to agent; managed read-only .gitignore cannot be amended here
-- [ ] Phase 5: docs (README.md, CLIENT_GUIDE.md EN+AR, no credentials)
+- [x] Phase 5: owner README + full English/Arabic CLIENT_GUIDE with screenshot placeholders, source-matched commands/labels, local verify command and credentials policy; 68 tests pass; production counts/setup unchanged; PHASE5_REPORT.md records evidence; Phase 4 open checks remain open
 - [ ] Phase 6: final certification report + verdict
