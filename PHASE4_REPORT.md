@@ -25,11 +25,11 @@
 | Admin setup | PASS, read-only | Create admin screen remains available; no submission |
 | Production data preservation | PASS, count comparison | Users/admins/access/setup-latch 0; feedback 0; scans/rate limits 16; branches 3; staff 22; links 2; activity 162, unchanged before/after. Browser analytics intercepted locally so verification adds no visits |
 | Full repository historical secret audit | NOT VERIFIABLE | No private value read, printed or added; working `.env` presence does not prove it is committed |
-| Ignore-file amendment | OPEN | Managed `.gitignore` rejected edits as read-only; export exclusions documented |
+| Source-handover exclusions | PASS for inspected local candidate | Pre-publication follow-up stages an explicit source allowlist with blank `.env.example`, excluding private configuration, repository/platform metadata, dependencies and output; see PHASE4_PREPUBLICATION_CHECKS.md. Raw exports/history are not certified; managed `.gitignore` remains unchanged |
 | Public domain/HTTPS/www | OPEN | No domain configured or publishing requested; no invented domain set |
 | Backup inventory/restore drill | NOT VERIFIABLE | No tool reads inventory; owner must inspect latest UTC snapshot in Cloud Backups; no restore attempted |
 | Published headers/auth links | NOT VERIFIABLE | App not published; hosting/TLS/CDN checks require final host |
 
 ## Remaining boundary
 
-Phase 4 preparation is complete. Owner-only domain, backup evidence and published checks remain open; Phase 3 hosted email/MFA handover remains unverified. Phase 5 documentation and Phase 6 certification are not completed by this report. Do not treat this release candidate as ready-to-publish certification.
+Phase 4 preparation is complete. The 2026-10-30 pre-publication follow-up verifies source-candidate exclusions only. Owner-only domain, backup evidence and published checks remain open; Phase 3 hosted email/MFA handover remains unverified. Later Phase 5/6 reports record their own outcomes; the Phase 6 NOT READY verdict remains unchanged. Do not treat this release candidate as ready-to-publish certification.

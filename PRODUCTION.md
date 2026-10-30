@@ -22,7 +22,7 @@ Keep the client's official website link and company email unchanged: these are b
 
 `.env.example` lists public, server and optional local-test names with blank values. Cloud injects its managed backend configuration and private credentials; do not retrieve private service credentials or copy them into source, documents or chat. Never use `VITE_` for privileged credentials. Do not edit generated `.env` or integration clients.
 
-The template's `.gitignore` is managed read-only here; it could not be changed. Before any independent repository export, exclude `.env`, `.env.*` except `.env.example`, `.dev.vars`, dependencies, generated output and repository metadata. A local working `.env` is not evidence that it is committed. Repository-wide historical secret absence is NOT VERIFIABLE in this phase; no private credential was read, printed or added.
+The template's `.gitignore` is managed read-only here; it could not be changed. Before any independent repository export, exclude `.env`, `.env.*` except `.env.example`, `.dev.vars`, dependencies, generated output and repository metadata. A local working `.env` is not evidence that it is committed. Repository-wide historical secret absence is NOT VERIFIABLE in this phase; no private credential was read, printed or added. The pre-publication follow-up verifies these exclusions in a temporary allowlisted source candidate and supplies a candidate-only ignore file; it does not certify raw platform exports. See PHASE4_PREPUBLICATION_CHECKS.md and reinspect any final delivery.
 
 ## Security headers and limitations
 
