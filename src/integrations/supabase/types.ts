@@ -14,16 +14,421 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      audit_log: {
+        Row: {
+          action: string
+          actor_id: string | null
+          changed_fields: string[] | null
+          created_at: string
+          id: number
+          row_id: string | null
+          table_name: string
+        }
+        Insert: {
+          action: string
+          actor_id?: string | null
+          changed_fields?: string[] | null
+          created_at?: string
+          id?: never
+          row_id?: string | null
+          table_name: string
+        }
+        Update: {
+          action?: string
+          actor_id?: string | null
+          changed_fields?: string[] | null
+          created_at?: string
+          id?: never
+          row_id?: string | null
+          table_name?: string
+        }
+        Relationships: []
+      }
+      branch_translations: {
+        Row: {
+          address: string | null
+          branch_id: string
+          id: string
+          locale: string
+          name: string | null
+        }
+        Insert: {
+          address?: string | null
+          branch_id: string
+          id?: string
+          locale: string
+          name?: string | null
+        }
+        Update: {
+          address?: string | null
+          branch_id?: string
+          id?: string
+          locale?: string
+          name?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "branch_translations_branch_id_fkey"
+            columns: ["branch_id"]
+            isOneToOne: false
+            referencedRelation: "branches"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      branches: {
+        Row: {
+          address: string | null
+          coming_soon: boolean
+          email: string | null
+          id: string
+          is_active: boolean
+          name: string
+          slug: string
+          sort_order: number
+        }
+        Insert: {
+          address?: string | null
+          coming_soon?: boolean
+          email?: string | null
+          id?: string
+          is_active?: boolean
+          name: string
+          slug: string
+          sort_order?: number
+        }
+        Update: {
+          address?: string | null
+          coming_soon?: boolean
+          email?: string | null
+          id?: string
+          is_active?: boolean
+          name?: string
+          slug?: string
+          sort_order?: number
+        }
+        Relationships: []
+      }
+      feedback: {
+        Row: {
+          branch_id: string
+          category: Database["public"]["Enums"]["feedback_category"]
+          contact: string | null
+          created_at: string
+          id: string
+          language: string
+          message: string
+          rating: number
+          staff_id: string | null
+          status: Database["public"]["Enums"]["feedback_status"]
+        }
+        Insert: {
+          branch_id: string
+          category: Database["public"]["Enums"]["feedback_category"]
+          contact?: string | null
+          created_at?: string
+          id?: string
+          language: string
+          message: string
+          rating: number
+          staff_id?: string | null
+          status?: Database["public"]["Enums"]["feedback_status"]
+        }
+        Update: {
+          branch_id?: string
+          category?: Database["public"]["Enums"]["feedback_category"]
+          contact?: string | null
+          created_at?: string
+          id?: string
+          language?: string
+          message?: string
+          rating?: number
+          staff_id?: string | null
+          status?: Database["public"]["Enums"]["feedback_status"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "feedback_branch_id_fkey"
+            columns: ["branch_id"]
+            isOneToOne: false
+            referencedRelation: "branches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "feedback_staff_id_fkey"
+            columns: ["staff_id"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      link_translations: {
+        Row: {
+          id: string
+          label: string
+          link_id: string
+          locale: string
+        }
+        Insert: {
+          id?: string
+          label: string
+          link_id: string
+          locale: string
+        }
+        Update: {
+          id?: string
+          label?: string
+          link_id?: string
+          locale?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "link_translations_link_id_fkey"
+            columns: ["link_id"]
+            isOneToOne: false
+            referencedRelation: "links"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      links: {
+        Row: {
+          icon: string
+          id: string
+          is_active: boolean
+          label: string
+          sort_order: number
+          url: string
+        }
+        Insert: {
+          icon: string
+          id?: string
+          is_active?: boolean
+          label: string
+          sort_order?: number
+          url: string
+        }
+        Update: {
+          icon?: string
+          id?: string
+          is_active?: boolean
+          label?: string
+          sort_order?: number
+          url?: string
+        }
+        Relationships: []
+      }
+      rate_limits: {
+        Row: {
+          action: string
+          created_at: string
+          id: number
+          key_hash: string
+        }
+        Insert: {
+          action: string
+          created_at?: string
+          id?: never
+          key_hash: string
+        }
+        Update: {
+          action?: string
+          created_at?: string
+          id?: never
+          key_hash?: string
+        }
+        Relationships: []
+      }
+      scan_events: {
+        Row: {
+          branch_id: string | null
+          created_at: string
+          id: string
+          language: string
+          path: string
+          source: Database["public"]["Enums"]["scan_source"]
+        }
+        Insert: {
+          branch_id?: string | null
+          created_at?: string
+          id?: string
+          language: string
+          path: string
+          source: Database["public"]["Enums"]["scan_source"]
+        }
+        Update: {
+          branch_id?: string | null
+          created_at?: string
+          id?: string
+          language?: string
+          path?: string
+          source?: Database["public"]["Enums"]["scan_source"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "scan_events_branch_id_fkey"
+            columns: ["branch_id"]
+            isOneToOne: false
+            referencedRelation: "branches"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      site_settings: {
+        Row: {
+          key: string
+          value: Json
+        }
+        Insert: {
+          key: string
+          value: Json
+        }
+        Update: {
+          key?: string
+          value?: Json
+        }
+        Relationships: []
+      }
+      site_settings_translations: {
+        Row: {
+          key: string
+          locale: string
+          value: string
+        }
+        Insert: {
+          key: string
+          locale: string
+          value: string
+        }
+        Update: {
+          key?: string
+          locale?: string
+          value?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "site_settings_translations_key_fkey"
+            columns: ["key"]
+            isOneToOne: false
+            referencedRelation: "site_settings"
+            referencedColumns: ["key"]
+          },
+        ]
+      }
+      staff: {
+        Row: {
+          branch_id: string
+          department: Database["public"]["Enums"]["department"]
+          email: string | null
+          id: string
+          is_active: boolean
+          name: string
+          phone: string | null
+          sort_order: number
+          title: string | null
+        }
+        Insert: {
+          branch_id: string
+          department: Database["public"]["Enums"]["department"]
+          email?: string | null
+          id?: string
+          is_active?: boolean
+          name: string
+          phone?: string | null
+          sort_order?: number
+          title?: string | null
+        }
+        Update: {
+          branch_id?: string
+          department?: Database["public"]["Enums"]["department"]
+          email?: string | null
+          id?: string
+          is_active?: boolean
+          name?: string
+          phone?: string | null
+          sort_order?: number
+          title?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "staff_branch_id_fkey"
+            columns: ["branch_id"]
+            isOneToOne: false
+            referencedRelation: "branches"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      staff_translations: {
+        Row: {
+          id: string
+          locale: string
+          name: string | null
+          staff_id: string
+          title: string | null
+        }
+        Insert: {
+          id?: string
+          locale: string
+          name?: string | null
+          staff_id: string
+          title?: string | null
+        }
+        Update: {
+          id?: string
+          locale?: string
+          name?: string | null
+          staff_id?: string
+          title?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "staff_translations_staff_id_fkey"
+            columns: ["staff_id"]
+            isOneToOne: false
+            referencedRelation: "staff"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin"
+      department: "management" | "accounting" | "cashier" | "sales" | "delivery"
+      feedback_category: "praise" | "feedback" | "complaint"
+      feedback_status: "new" | "read" | "resolved"
+      scan_source: "qr" | "direct"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +555,12 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin"],
+      department: ["management", "accounting", "cashier", "sales", "delivery"],
+      feedback_category: ["praise", "feedback", "complaint"],
+      feedback_status: ["new", "read", "resolved"],
+      scan_source: ["qr", "direct"],
+    },
   },
 } as const
