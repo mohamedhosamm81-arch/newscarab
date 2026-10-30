@@ -19,8 +19,16 @@ export function LoginForm() {
     e.preventDefault();
     if (resetMode) {
       setBusy(true);
-      try { await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}/reset-password` }); }
-      finally { setBusy(false); setResetMessage("If this address has an account, a password-reset email will arrive shortly."); }
+      try {
+        await supabase.auth.resetPasswordForEmail(email, {
+          redirectTo: `${window.location.origin}/reset-password`,
+        });
+      } finally {
+        setBusy(false);
+        setResetMessage(
+          "If this address has an account, a password-reset email will arrive shortly.",
+        );
+      }
       return;
     }
     if (Date.now() < lockedUntil) return setError("Too many attempts. Please wait a minute.");
@@ -40,7 +48,9 @@ export function LoginForm() {
 
   return (
     <form onSubmit={submit} className="panel flex flex-col gap-4">
-      <h1 className="text-center text-xl tracking-[0.2em] text-gold uppercase">{resetMode ? "Reset password" : "Admin sign in"}</h1>
+      <h1 className="text-center text-xl tracking-[0.2em] text-gold uppercase">
+        {resetMode ? "Reset password" : "Admin sign in"}
+      </h1>
       <div>
         <label className="label-gold" htmlFor="a-email">
           Email
@@ -55,30 +65,47 @@ export function LoginForm() {
           required
         />
       </div>
-      {!resetMode && <div>
-        <label className="label-gold" htmlFor="a-pass">
-          Password
-        </label>
-        <input
-          id="a-pass"
-          type="password"
-          autoComplete="current-password"
-          className="field"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          required
-        />
-      </div>}
+      {!resetMode && (
+        <div>
+          <label className="label-gold" htmlFor="a-pass">
+            Password
+          </label>
+          <input
+            id="a-pass"
+            type="password"
+            autoComplete="current-password"
+            className="field"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
+        </div>
+      )}
       {error && (
         <p role="alert" className="text-sm text-destructive">
           {error}
         </p>
       )}
-      {resetMessage && <p role="status" className="text-sm">{resetMessage}</p>}
+      {resetMessage && (
+        <p role="status" className="text-sm">
+          {resetMessage}
+        </p>
+      )}
       <Button type="submit" className="btn-gold" disabled={busy}>
         {busy ? "Please wait…" : resetMode ? "Send reset email" : "Sign in"}
       </Button>
-      <Button type="button" variant="link" onClick={() => { setResetMode(!resetMode); setError(null); setResetMessage(""); setPassword(""); }}>{resetMode ? "Back to sign in" : "Forgot password?"}</Button>
+      <Button
+        type="button"
+        variant="link"
+        onClick={() => {
+          setResetMode(!resetMode);
+          setError(null);
+          setResetMessage("");
+          setPassword("");
+        }}
+      >
+        {resetMode ? "Back to sign in" : "Forgot password?"}
+      </Button>
     </form>
   );
 }

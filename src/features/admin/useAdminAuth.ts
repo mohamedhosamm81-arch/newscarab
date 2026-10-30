@@ -29,7 +29,12 @@ export function useAdminAuth() {
       _role: "admin",
     });
     const { data: mustChange, error } = await supabase.rpc("admin_password_change_required");
-    const step = adminAccessStep(isAdmin === true, error ? true : mustChange !== false, aal?.currentLevel, aal?.nextLevel);
+    const step = adminAccessStep(
+      isAdmin === true,
+      error ? true : mustChange !== false,
+      aal?.currentLevel,
+      aal?.nextLevel,
+    );
     if (step !== "admin") return setState({ status: step });
     setState({ status: "admin", session: sess.session, mfaEnrolled: aal?.nextLevel === "aal2" });
   }, []);

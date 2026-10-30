@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as LangRouteImport } from './routes/$lang'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as LuxorRouteImport } from './routes/luxor'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as LangIndexRouteImport } from './routes/$lang.index'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminSetupRouteImport } from './routes/admin.setup'
@@ -38,6 +39,11 @@ const AdminRoute = AdminRouteImport.update({
 const LuxorRoute = LuxorRouteImport.update({
   id: '/luxor',
   path: '/luxor',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LangIndexRoute = LangIndexRouteImport.update({
@@ -76,6 +82,7 @@ export interface FileRoutesByFullPath {
   '/$lang': typeof LangRouteWithChildren
   '/admin': typeof AdminRouteWithChildren
   '/luxor': typeof LuxorRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/admin/setup': typeof AdminSetupRoute
   '/$lang/': typeof LangIndexRoute
   '/admin/': typeof AdminIndexRoute
@@ -86,6 +93,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/luxor': typeof LuxorRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/admin/setup': typeof AdminSetupRoute
   '/$lang': typeof LangIndexRoute
   '/admin': typeof AdminIndexRoute
@@ -99,6 +107,7 @@ export interface FileRoutesById {
   '/$lang': typeof LangRouteWithChildren
   '/admin': typeof AdminRouteWithChildren
   '/luxor': typeof LuxorRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/admin/setup': typeof AdminSetupRoute
   '/$lang/': typeof LangIndexRoute
   '/admin/': typeof AdminIndexRoute
@@ -113,6 +122,7 @@ export interface FileRouteTypes {
     | '/$lang'
     | '/admin'
     | '/luxor'
+    | '/reset-password'
     | '/admin/setup'
     | '/$lang/'
     | '/admin/'
@@ -123,6 +133,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/luxor'
+    | '/reset-password'
     | '/admin/setup'
     | '/$lang'
     | '/admin'
@@ -135,6 +146,7 @@ export interface FileRouteTypes {
     | '/$lang'
     | '/admin'
     | '/luxor'
+    | '/reset-password'
     | '/admin/setup'
     | '/$lang/'
     | '/admin/'
@@ -148,6 +160,7 @@ export interface RootRouteChildren {
   LangRoute: typeof LangRouteWithChildren
   AdminRoute: typeof AdminRouteWithChildren
   LuxorRoute: typeof LuxorRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   ApiPublicDataRoute: typeof ApiPublicDataRoute
   ApiPublicScansRoute: typeof ApiPublicScansRoute
 }
@@ -180,6 +193,13 @@ declare module '@tanstack/react-router' {
       path: '/luxor'
       fullPath: '/luxor'
       preLoaderRoute: typeof LuxorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/$lang/': {
@@ -256,6 +276,7 @@ const rootRouteChildren: RootRouteChildren = {
   LangRoute: LangRouteWithChildren,
   AdminRoute: AdminRouteWithChildren,
   LuxorRoute: LuxorRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   ApiPublicDataRoute: ApiPublicDataRoute,
   ApiPublicScansRoute: ApiPublicScansRoute,
 }

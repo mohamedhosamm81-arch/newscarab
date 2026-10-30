@@ -73,7 +73,9 @@ export function MfaSection() {
             onChange={(e) => setCode(e.target.value)}
             aria-label="6-digit code"
           />
-          <Button type="submit" className="btn-gold btn-gold-sm w-auto self-start">Confirm</Button>
+          <Button type="submit" className="btn-gold btn-gold-sm w-auto self-start">
+            Confirm
+          </Button>
         </form>
       )}
       {msg && (

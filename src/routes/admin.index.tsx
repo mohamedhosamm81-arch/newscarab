@@ -26,12 +26,22 @@ export const Route = createFileRoute("/admin/")({
 
 function AdminHome() {
   const { state, signOut, refresh } = useAdminAuth();
-  if (state.status === "password-required" || state.status === "mfa-enrollment") return (
-    <div className="mx-auto max-w-md">
-      {state.status === "password-required" ? <PasswordChangeForm required onDone={() => void refresh()} /> : <><h1 className="mb-4 text-xl text-gold">Step 2 · Enable your authenticator</h1><MfaSection /></>}
-      <Button variant="link" className="mt-3" onClick={signOut}>Sign out</Button>
-    </div>
-  );
+  if (state.status === "password-required" || state.status === "mfa-enrollment")
+    return (
+      <div className="mx-auto max-w-md">
+        {state.status === "password-required" ? (
+          <PasswordChangeForm required onDone={() => void refresh()} />
+        ) : (
+          <>
+            <h1 className="mb-4 text-xl text-gold">Step 2 · Enable your authenticator</h1>
+            <MfaSection />
+          </>
+        )}
+        <Button variant="link" className="mt-3" onClick={signOut}>
+          Sign out
+        </Button>
+      </div>
+    );
   if (state.status === "loading")
     return <div className="panel mx-auto h-64 max-w-md animate-pulse" aria-busy="true" />;
   if (state.status === "signed-out")
