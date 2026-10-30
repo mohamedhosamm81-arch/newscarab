@@ -5,9 +5,10 @@ import { BrandIcon } from "@/components/icons";
 import { useI18n } from "@/features/i18n/context";
 import { LanguageSwitcher } from "@/features/i18n/LanguageSwitcher";
 import { mailtoHref, safeExternalUrl } from "@/lib/contact";
+import { publicPageLinks, siteUrl } from "@/lib/site-config";
 
 export const Route = createFileRoute("/$lang/")({
-  head: () => ({
+  head: ({ params }) => ({
     meta: [
       { title: "New Scarab Jewellery | Branches & Contacts" },
       { name: "description", content: "Find New Scarab Jewellery branches and contact our team." },
@@ -18,7 +19,9 @@ export const Route = createFileRoute("/$lang/")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
+      { property: "og:url", content: siteUrl(`/${params.lang}`) },
     ],
+    links: publicPageLinks(params.lang),
   }),
   component: Home,
 });

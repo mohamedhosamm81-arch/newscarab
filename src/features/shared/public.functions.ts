@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { getRequestHeader } from "@tanstack/react-start/server";
-import { feedbackSchema, LIMITS, localeSchema, scanSchema } from "./schemas";
+import { feedbackSchema, LIMITS, localeSchema } from "./schemas";
 import type { PublicData } from "./public-data";
 
 export const getPublicData = createServerFn({ method: "GET" })
@@ -103,20 +103,3 @@ export const submitFeedback = createServerFn({ method: "POST" })
     }
   });
 
-export const recordScan = createServerFn({ method: "POST" })
-  .inputValidator((input: unknown) => scanSchema.parse(input))
-  .handler(async ({ data }) => {
-    try {
-      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-      const { data: recorded, error } = await supabaseAdmin.rpc("record_public_scan", {
-        _key: await visitorKey(data.visitorId),
-        _path: data.path,
-        _source: data.source,
-        _language: data.language,
-        ...(data.branchSlug ? { _branch_slug: data.branchSlug } : {}),
-      });
-      return { ok: !error && recorded === true };
-    } catch {
-      return { ok: false };
-    }
-  });

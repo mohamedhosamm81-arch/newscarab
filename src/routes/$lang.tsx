@@ -4,13 +4,11 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { readLastPublicData, saveLastPublicData } from "@/features/shared/public-cache";
 import { I18nProvider } from "@/features/i18n/context";
 import { loadDictionary } from "@/features/i18n/dictionary";
-import { LOCALES, fontHref, getLocale, isLocale } from "@/features/i18n/registry";
+import { fontHref, getLocale, isLocale } from "@/features/i18n/registry";
 import { buildFallback, loadWithFallback, type PublicData } from "@/features/shared/public-data";
 import { getPublicData } from "@/features/shared/public.functions";
 import { LIMITS } from "@/features/shared/schemas";
 import { useScanTracking } from "@/features/shared/useScanTracking";
-
-const SITE = "https://www.newscarab.com";
 
 export const Route = createFileRoute("/$lang")({
   loader: async ({ params, context, location }) => {
@@ -54,7 +52,7 @@ export const Route = createFileRoute("/$lang")({
     }
     return { locale, dict, data };
   },
-  head: ({ loaderData, params }) => {
+  head: ({ loaderData }) => {
     if (!loaderData)
       return { meta: [{ title: "New Scarab" }, { name: "robots", content: "noindex" }] };
     const { dict, locale } = loaderData;
@@ -64,7 +62,6 @@ export const Route = createFileRoute("/$lang")({
         { name: "description", content: dict["meta.description"] },
         { property: "og:title", content: dict["meta.title"] },
         { property: "og:description", content: dict["meta.description"] },
-        { property: "og:url", content: SITE },
         { property: "og:type", content: "website" },
         { property: "og:locale", content: locale },
         { name: "twitter:card", content: "summary" },
@@ -73,9 +70,6 @@ export const Route = createFileRoute("/$lang")({
         { rel: "preconnect", href: "https://fonts.googleapis.com" },
         { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
         { rel: "stylesheet", href: fontHref(locale) },
-        { rel: "canonical", href: `${SITE}/${params.lang}` },
-        ...LOCALES.map((l) => ({ rel: "alternate", hrefLang: l.code, href: `${SITE}/${l.code}` })),
-        { rel: "alternate", hrefLang: "x-default", href: SITE },
       ],
     };
   },

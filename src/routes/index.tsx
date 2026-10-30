@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { LocaleRedirect } from "@/features/i18n/LocaleRedirect";
+import { siteUrl } from "@/lib/site-config";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -18,7 +19,9 @@ export const Route = createFileRoute("/")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
+      { property: "og:url", content: siteUrl("/") },
     ],
+    links: [{ rel: "canonical", href: siteUrl("/") }],
   }),
   component: () => <LocaleRedirect suffix="" />,
 });
