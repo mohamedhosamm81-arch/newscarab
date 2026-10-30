@@ -37,4 +37,13 @@ export default tseslint.config(
     },
   },
   eslintPluginPrettier,
+  // Formatting is generator-owned for these protected files only.
+  // Keep all semantic lint rules active; never ignore the integrations directory.
+  {
+    files: [
+      "src/integrations/supabase/previewAuthStorage.ts",
+      "src/integrations/supabase/types.ts",
+    ],
+    rules: { "prettier/prettier": "off" },
+  },
 );
