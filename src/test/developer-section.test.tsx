@@ -18,7 +18,8 @@ describe("developer team section", () => {
   it("shows the developer with the exact name, title and email", () => {
     renderIn("en", en);
     expect(screen.getByText("Mohamed Hossam Developer")).toBeInTheDocument();
-    expect(screen.getByText("Developer")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Developer" })).toBeInTheDocument();
+    expect(screen.getAllByText("Developer")).toHaveLength(2);
     expect(screen.getByText("mohamedhosamm81@gmail.com")).toBeInTheDocument();
     const link = screen.getByRole("link", { name: "Email Mohamed Hossam Developer" });
     expect(link).toHaveAttribute("href", "mailto:mohamedhosamm81@gmail.com");
