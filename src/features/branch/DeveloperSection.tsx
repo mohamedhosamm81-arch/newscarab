@@ -24,7 +24,10 @@ export function DeveloperSection() {
           </p>
           <p className="mt-1 text-xs break-all text-muted-foreground">
             {mail ? (
-              <a href={mail} className="hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold">
+              <a
+                href={mail}
+                className="hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+              >
                 <Ltr>{DEVELOPER_RECIPIENT.email}</Ltr>
               </a>
             ) : (
