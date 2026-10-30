@@ -43,7 +43,8 @@ export const Route = createFileRoute("/$lang")({
         queryFn: () =>
           loadWithFallback(() => getPublicData({ data: { locale } }), dict, LIMITS.dataTimeoutMs),
         staleTime: 60_000,
-      })) ?? buildFallback(dict);
+      })) ??
+      buildFallback(dict);
     if (
       locale !== "en" &&
       data.enabledLocales.length > 0 &&

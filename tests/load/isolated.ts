@@ -155,7 +155,8 @@ async function run() {
   await sql`insert into public.rate_limits(key_hash,action) select ${scanKey},'scan' from generate_series(1,299)`;
   const scan300 = await sql`select public.consume_visitor_limit(${scanKey},'scan',300) ok`;
   const scan301 = await sql`select public.consume_visitor_limit(${scanKey},'scan',300) ok`;
-  if (scan300[0]?.["ok"] !== true || scan301[0]?.["ok"] !== false) throw new Error("300/hour scan boundary regression");
+  if (scan300[0]?.["ok"] !== true || scan301[0]?.["ok"] !== false)
+    throw new Error("300/hour scan boundary regression");
   results.push({
     scenario: "atomic-limit",
     concurrent: 40,
