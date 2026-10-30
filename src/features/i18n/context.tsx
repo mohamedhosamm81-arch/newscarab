@@ -10,8 +10,19 @@ interface I18nValue {
 
 const I18nContext = createContext<I18nValue>({ locale: "en", t: (k, v) => translate(en, k, v) });
 
-export function I18nProvider({ locale, dict, children }: { locale: LocaleCode; dict: Dict; children: ReactNode }) {
-  const value = useMemo<I18nValue>(() => ({ locale, t: (k, v) => translate(dict, k, v) }), [locale, dict]);
+export function I18nProvider({
+  locale,
+  dict,
+  children,
+}: {
+  locale: LocaleCode;
+  dict: Dict;
+  children: ReactNode;
+}) {
+  const value = useMemo<I18nValue>(
+    () => ({ locale, t: (k, v) => translate(dict, k, v) }),
+    [locale, dict],
+  );
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
 }
 

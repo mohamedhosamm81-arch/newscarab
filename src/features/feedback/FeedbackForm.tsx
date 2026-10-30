@@ -7,11 +7,17 @@ import { SectionHeading } from "@/components/brand";
 import { useI18n } from "@/features/i18n/context";
 import type { TKey } from "@/features/i18n/registry";
 import { submitFeedback } from "@/features/shared/public.functions";
-import { FEEDBACK_CATEGORIES, feedbackSchema, LIMITS, type FeedbackInput } from "@/features/shared/schemas";
+import {
+  FEEDBACK_CATEGORIES,
+  feedbackSchema,
+  LIMITS,
+  type FeedbackInput,
+} from "@/features/shared/schemas";
 import type { PublicStaff } from "@/features/shared/public-data";
 import { StarRating } from "./StarRating";
 
-const field = "w-full border border-border bg-background/60 px-3 py-3 text-base text-foreground placeholder:text-muted-foreground/70 focus:border-gold focus:outline-none";
+const field =
+  "w-full border border-border bg-background/60 px-3 py-3 text-base text-foreground placeholder:text-muted-foreground/70 focus:border-gold focus:outline-none";
 
 export function FeedbackForm({ branchSlug, staff }: { branchSlug: string; staff: PublicStaff[] }) {
   const { t, locale } = useI18n();
@@ -19,7 +25,15 @@ export function FeedbackForm({ branchSlug, staff }: { branchSlug: string; staff:
   const [done, setDone] = useState(false);
   const form = useForm<FeedbackInput>({
     resolver: zodResolver(feedbackSchema),
-    defaultValues: { branchSlug, language: locale, rating: 0, message: "", contact: "", staffId: "", website: "" },
+    defaultValues: {
+      branchSlug,
+      language: locale,
+      rating: 0,
+      message: "",
+      contact: "",
+      staffId: "",
+      website: "",
+    },
   });
   const mutation = useMutation({
     mutationFn: (data: FeedbackInput) => send({ data }),
@@ -27,9 +41,20 @@ export function FeedbackForm({ branchSlug, staff }: { branchSlug: string; staff:
   });
   const err = (k: keyof FeedbackInput) => {
     const m = form.formState.errors[k]?.message;
-    return m ? <p className="mt-1 text-sm text-destructive">{t(m.startsWith("error.") ? (m as TKey) : "error.invalid")}</p> : null;
+    return m ? (
+      <p className="mt-1 text-sm text-destructive">
+        {t(m.startsWith("error.") ? (m as TKey) : "error.invalid")}
+      </p>
+    ) : null;
   };
-  const serverError = mutation.data && !mutation.data.ok ? (mutation.data.code === "rate_limited" ? "feedback.error.rate" : "feedback.error.server") : mutation.isError ? "feedback.error.server" : null;
+  const serverError =
+    mutation.data && !mutation.data.ok
+      ? mutation.data.code === "rate_limited"
+        ? "feedback.error.rate"
+        : "feedback.error.server"
+      : mutation.isError
+        ? "feedback.error.server"
+        : null;
   const withIds = staff.filter((s) => s.id);
 
   return (
@@ -40,24 +65,52 @@ export function FeedbackForm({ branchSlug, staff }: { branchSlug: string; staff:
           <div className="fade-up border border-border bg-card/60 p-6 text-center">
             <p className="font-display text-xl text-gold">{t("feedback.thanks")}</p>
             <p className="mt-2 text-sm text-muted-foreground">{t("feedback.thanksBody")}</p>
-            <button type="button" className="btn-gold btn-gold-sm mt-5" onClick={() => { form.reset(); mutation.reset(); setDone(false); }}>
+            <button
+              type="button"
+              className="btn-gold btn-gold-sm mt-5"
+              onClick={() => {
+                form.reset();
+                mutation.reset();
+                setDone(false);
+              }}
+            >
               {t("feedback.again")}
             </button>
           </div>
         ) : (
-          <form noValidate className="flex flex-col gap-5" onSubmit={form.handleSubmit((d) => mutation.mutate(d))}>
+          <form
+            noValidate
+            className="flex flex-col gap-5"
+            onSubmit={form.handleSubmit((d) => mutation.mutate(d))}
+          >
             <p className="text-center text-sm text-muted-foreground">{t("feedback.intro")}</p>
             <fieldset>
-              <legend className="mb-2 text-xs tracking-[0.2em] text-gold uppercase">{t("feedback.rating")}</legend>
-              <Controller control={form.control} name="rating" render={({ field: f }) => <StarRating value={f.value} onChange={f.onChange} />} />
+              <legend className="mb-2 text-xs tracking-[0.2em] text-gold uppercase">
+                {t("feedback.rating")}
+              </legend>
+              <Controller
+                control={form.control}
+                name="rating"
+                render={({ field: f }) => <StarRating value={f.value} onChange={f.onChange} />}
+              />
               {err("rating")}
             </fieldset>
             <fieldset>
-              <legend className="mb-2 text-xs tracking-[0.2em] text-gold uppercase">{t("feedback.category")}</legend>
+              <legend className="mb-2 text-xs tracking-[0.2em] text-gold uppercase">
+                {t("feedback.category")}
+              </legend>
               <div className="grid grid-cols-[repeat(auto-fit,minmax(6.5rem,1fr))] gap-2">
                 {FEEDBACK_CATEGORIES.map((c) => (
-                  <label key={c} className="btn-gold btn-gold-sm cursor-pointer has-[:checked]:bg-gold has-[:checked]:text-primary-foreground has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-gold">
-                    <input type="radio" value={c} className="sr-only" {...form.register("category")} />
+                  <label
+                    key={c}
+                    className="btn-gold btn-gold-sm cursor-pointer has-[:checked]:bg-gold has-[:checked]:text-primary-foreground has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-gold"
+                  >
+                    <input
+                      type="radio"
+                      value={c}
+                      className="sr-only"
+                      {...form.register("category")}
+                    />
                     {t(`feedback.cat.${c}`)}
                   </label>
                 ))}
@@ -65,33 +118,73 @@ export function FeedbackForm({ branchSlug, staff }: { branchSlug: string; staff:
               {err("category")}
             </fieldset>
             <div>
-              <label htmlFor="fb-message" className="mb-2 block text-xs tracking-[0.2em] text-gold uppercase">{t("feedback.message")}</label>
-              <textarea id="fb-message" rows={4} maxLength={LIMITS.messageMax} placeholder={t("feedback.messagePlaceholder")} className={field} {...form.register("message")} />
+              <label
+                htmlFor="fb-message"
+                className="mb-2 block text-xs tracking-[0.2em] text-gold uppercase"
+              >
+                {t("feedback.message")}
+              </label>
+              <textarea
+                id="fb-message"
+                rows={4}
+                maxLength={LIMITS.messageMax}
+                placeholder={t("feedback.messagePlaceholder")}
+                className={field}
+                {...form.register("message")}
+              />
               {err("message")}
             </div>
             {withIds.length > 0 && (
               <div>
-                <label htmlFor="fb-staff" className="mb-2 block text-xs tracking-[0.2em] text-gold uppercase">
-                  {t("feedback.staff")} <span className="normal-case tracking-normal text-muted-foreground">({t("common.optional")})</span>
+                <label
+                  htmlFor="fb-staff"
+                  className="mb-2 block text-xs tracking-[0.2em] text-gold uppercase"
+                >
+                  {t("feedback.staff")}{" "}
+                  <span className="normal-case tracking-normal text-muted-foreground">
+                    ({t("common.optional")})
+                  </span>
                 </label>
                 <select id="fb-staff" className={field} {...form.register("staffId")}>
                   <option value="">{t("feedback.staffNone")}</option>
-                  {withIds.map((s) => <option key={s.id} value={s.id ?? ""}>{s.name}</option>)}
+                  {withIds.map((s) => (
+                    <option key={s.id} value={s.id ?? ""}>
+                      {s.name}
+                    </option>
+                  ))}
                 </select>
               </div>
             )}
             <div>
-              <label htmlFor="fb-contact" className="mb-2 block text-xs tracking-[0.2em] text-gold uppercase">
-                {t("feedback.contact")} <span className="normal-case tracking-normal text-muted-foreground">({t("common.optional")})</span>
+              <label
+                htmlFor="fb-contact"
+                className="mb-2 block text-xs tracking-[0.2em] text-gold uppercase"
+              >
+                {t("feedback.contact")}{" "}
+                <span className="normal-case tracking-normal text-muted-foreground">
+                  ({t("common.optional")})
+                </span>
               </label>
-              <input id="fb-contact" dir="ltr" autoComplete="email" maxLength={LIMITS.contactMax} placeholder={t("feedback.contactPlaceholder")} className={field} {...form.register("contact")} />
+              <input
+                id="fb-contact"
+                dir="ltr"
+                autoComplete="email"
+                maxLength={LIMITS.contactMax}
+                placeholder={t("feedback.contactPlaceholder")}
+                className={field}
+                {...form.register("contact")}
+              />
               {err("contact")}
             </div>
             <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
               <input tabIndex={-1} autoComplete="off" {...form.register("website")} />
             </div>
             <p className="text-xs leading-relaxed text-muted-foreground">{t("feedback.privacy")}</p>
-            {serverError && <p role="alert" className="text-sm text-destructive">{t(serverError)}</p>}
+            {serverError && (
+              <p role="alert" className="text-sm text-destructive">
+                {t(serverError)}
+              </p>
+            )}
             <button type="submit" className="btn-gold" disabled={mutation.isPending}>
               {mutation.isPending ? t("feedback.sending") : t("feedback.submit")}
             </button>

@@ -15,7 +15,11 @@ export function useBranches() {
   });
 }
 
-export function useAdminMutation<T>(fn: (v: T) => Promise<{ error: { message: string } | null }>, keys: string[][], okMsg = "Saved") {
+export function useAdminMutation<T>(
+  fn: (v: T) => Promise<{ error: { message: string } | null }>,
+  keys: string[][],
+  okMsg = "Saved",
+) {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: async (v: T) => {

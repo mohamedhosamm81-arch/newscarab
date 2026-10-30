@@ -4,7 +4,10 @@ export function Wordmark({ subtitle }: { subtitle: string }) {
   return (
     <header className="fade-up flex flex-col items-center gap-3 pt-6 pb-8 text-center">
       <Monogram className="h-14 w-14" />
-      <p className="text-gold-gradient font-display text-4xl font-semibold tracking-[0.18em]" lang="en">
+      <p
+        className="text-gold-gradient font-display text-4xl font-semibold tracking-[0.18em]"
+        lang="en"
+      >
         NEW SCARAB
       </p>
       <div className="hairline w-24" />
@@ -17,7 +20,14 @@ export function Monogram({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
       <circle cx="32" cy="32" r="30" fill="none" stroke="var(--gold)" strokeWidth="1.2" />
-      <text x="32" y="40" textAnchor="middle" fontFamily="Cinzel, serif" fontSize="22" fill="var(--gold)">
+      <text
+        x="32"
+        y="40"
+        textAnchor="middle"
+        fontFamily="Cinzel, serif"
+        fontSize="22"
+        fill="var(--gold)"
+      >
         NS
       </text>
     </svg>

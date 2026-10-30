@@ -13,7 +13,10 @@ export function LanguageSwitcher() {
   const navigate = useNavigate();
   const location = useLocation();
   const { data } = langRoute.useLoaderData();
-  const visible = LOCALES.filter((l) => l.code === "en" || data.enabledLocales.length === 0 || data.enabledLocales.includes(l.code));
+  const visible = LOCALES.filter(
+    (l) =>
+      l.code === "en" || data.enabledLocales.length === 0 || data.enabledLocales.includes(l.code),
+  );
 
   useEffect(() => {
     if (!open) return;
@@ -27,7 +30,10 @@ export function LanguageSwitcher() {
     saveLocale(code);
     setOpen(false);
     const rest = location.pathname.split("/").slice(2).join("/");
-    void navigate({ href: `/${code}${rest ? `/${rest}` : ""}${location.searchStr}`, replace: true });
+    void navigate({
+      href: `/${code}${rest ? `/${rest}` : ""}${location.searchStr}`,
+      replace: true,
+    });
   }
 
   const current = getLocale(locale).nativeName;
@@ -45,7 +51,10 @@ export function LanguageSwitcher() {
         <span>{current}</span>
       </button>
       {open && (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-background/80 sm:items-center" onClick={() => setOpen(false)}>
+        <div
+          className="fixed inset-0 z-50 flex items-end justify-center bg-background/80 sm:items-center"
+          onClick={() => setOpen(false)}
+        >
           <div
             ref={panelRef}
             role="dialog"
@@ -54,7 +63,9 @@ export function LanguageSwitcher() {
             className="fade-up w-full max-w-sm border border-border bg-popover p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]"
             onClick={(e) => e.stopPropagation()}
           >
-            <h2 className="mb-4 text-center text-sm tracking-[0.2em] text-gold uppercase">{t("lang.choose")}</h2>
+            <h2 className="mb-4 text-center text-sm tracking-[0.2em] text-gold uppercase">
+              {t("lang.choose")}
+            </h2>
             <ul className="grid grid-cols-2 gap-2">
               {visible.map((l) => (
                 <li key={l.code}>
@@ -71,7 +82,11 @@ export function LanguageSwitcher() {
                 </li>
               ))}
             </ul>
-            <button type="button" className="mt-4 w-full py-3 text-xs tracking-[0.2em] text-muted-foreground uppercase" onClick={() => setOpen(false)}>
+            <button
+              type="button"
+              className="mt-4 w-full py-3 text-xs tracking-[0.2em] text-muted-foreground uppercase"
+              onClick={() => setOpen(false)}
+            >
               {t("lang.close")}
             </button>
           </div>

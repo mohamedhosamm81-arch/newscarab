@@ -12,7 +12,11 @@ export const translateFeedback = createServerFn({ method: "POST" })
     const { data: isAdmin } = await supabase.rpc("is_mfa_admin");
     if (!isAdmin) throw new Error("Forbidden");
 
-    const { data: row, error } = await supabase.from("feedback").select("message, language, message_en").eq("id", data.id).single();
+    const { data: row, error } = await supabase
+      .from("feedback")
+      .select("message, language, message_en")
+      .eq("id", data.id)
+      .single();
     if (error || !row) throw new Error("Rating not found");
     if (row.message_en) return { messageEn: row.message_en };
 

@@ -28,7 +28,12 @@ function BranchPage() {
   let shown = 0;
   return (
     <>
-      <Link to="/$lang" params={{ lang: locale }} search={(s) => s} className="btn-gold btn-gold-sm">
+      <Link
+        to="/$lang"
+        params={{ lang: locale }}
+        search={(s) => s}
+        className="btn-gold btn-gold-sm"
+      >
         <BackArrow />
         {t("branch.back")}
       </Link>
@@ -55,7 +60,11 @@ function BranchPage() {
       <StaffSearch value={query} onChange={setQuery} />
       {DEPARTMENTS.map((dept) => {
         const deptName = t(`dept.${dept}`);
-        const members = staff.filter((m) => m.department === dept && matchesStaff(query, [m.name, m.email, m.phone, m.title, deptName]));
+        const members = staff.filter(
+          (m) =>
+            m.department === dept &&
+            matchesStaff(query, [m.name, m.email, m.phone, m.title, deptName]),
+        );
         shown += members.length;
         if (members.length === 0) return null;
         return (
@@ -69,7 +78,11 @@ function BranchPage() {
           </section>
         );
       })}
-      {shown === 0 && <p role="status" className="mt-8 text-center text-sm text-muted-foreground">{t("search.empty")}</p>}
+      {shown === 0 && (
+        <p role="status" className="mt-8 text-center text-sm text-muted-foreground">
+          {t("search.empty")}
+        </p>
+      )}
       <FeedbackForm branchSlug={slug} staff={staff} />
       <LanguageSwitcher />
     </>

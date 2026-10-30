@@ -15,7 +15,12 @@ export function useScanTracking(locale: string) {
     const params = new URLSearchParams(window.location.search);
     const slug = /\/branch\/([a-z0-9-]+)/.exec(window.location.pathname)?.[1];
     void recordScan({
-      data: { path: window.location.pathname.slice(0, 200), source: params.get("src") === "qr" ? "qr" : "direct", language: locale, branchSlug: slug },
+      data: {
+        path: window.location.pathname.slice(0, 200),
+        source: params.get("src") === "qr" ? "qr" : "direct",
+        language: locale,
+        branchSlug: slug,
+      },
     }).catch(() => undefined);
   }, [locale]);
 }

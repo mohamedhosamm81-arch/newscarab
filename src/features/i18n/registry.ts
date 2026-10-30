@@ -21,11 +21,26 @@ export const LOCALES = [
   { code: "pt", nativeName: "Português", dir: "ltr", fonts: LATIN },
   { code: "es", nativeName: "Español", dir: "ltr", fonts: LATIN },
   { code: "it", nativeName: "Italiano", dir: "ltr", fonts: LATIN },
-  { code: "ru", nativeName: "Русский", dir: "ltr", fonts: "family=Cormorant+Garamond:wght@500;600&family=Montserrat:wght@300;400;500;600" },
+  {
+    code: "ru",
+    nativeName: "Русский",
+    dir: "ltr",
+    fonts: "family=Cormorant+Garamond:wght@500;600&family=Montserrat:wght@300;400;500;600",
+  },
   { code: "tr", nativeName: "Türkçe", dir: "ltr", fonts: LATIN },
   { code: "nl", nativeName: "Nederlands", dir: "ltr", fonts: LATIN },
-  { code: "zh", nativeName: "中文", dir: "ltr", fonts: "family=Noto+Serif+SC:wght@500&family=Noto+Sans+SC:wght@400;500" },
-  { code: "ja", nativeName: "日本語", dir: "ltr", fonts: "family=Noto+Serif+JP:wght@500&family=Noto+Sans+JP:wght@400;500" },
+  {
+    code: "zh",
+    nativeName: "中文",
+    dir: "ltr",
+    fonts: "family=Noto+Serif+SC:wght@500&family=Noto+Sans+SC:wght@400;500",
+  },
+  {
+    code: "ja",
+    nativeName: "日本語",
+    dir: "ltr",
+    fonts: "family=Noto+Serif+JP:wght@500&family=Noto+Sans+JP:wght@400;500",
+  },
   { code: "ar", nativeName: "العربية", dir: "rtl", fonts: "family=Cairo:wght@400;500;600;700" },
 ] as const satisfies readonly LocaleConfig[];
 
@@ -51,7 +66,10 @@ export function matchLocale(tag: string): LocaleCode | null {
   return isLocale(base) ? base : null;
 }
 
-export function detectLocale(saved: string | null, browserLanguages: readonly string[]): LocaleCode {
+export function detectLocale(
+  saved: string | null,
+  browserLanguages: readonly string[],
+): LocaleCode {
   if (saved && isLocale(saved)) return saved;
   for (const tag of browserLanguages) {
     const match = matchLocale(tag);

@@ -17,16 +17,22 @@ export const Route = createFileRoute("/$lang")({
     const dict = await loadDictionary(locale);
     const data = await context.queryClient.fetchQuery({
       queryKey: ["public-data", locale],
-      queryFn: () => loadWithFallback(() => getPublicData({ data: { locale } }), dict, LIMITS.dataTimeoutMs),
+      queryFn: () =>
+        loadWithFallback(() => getPublicData({ data: { locale } }), dict, LIMITS.dataTimeoutMs),
       staleTime: 60_000,
     });
-    if (locale !== "en" && data.enabledLocales.length > 0 && !data.enabledLocales.includes(locale)) {
+    if (
+      locale !== "en" &&
+      data.enabledLocales.length > 0 &&
+      !data.enabledLocales.includes(locale)
+    ) {
       throw redirect({ href: location.href.replace(`/${locale}`, "/en"), replace: true });
     }
     return { locale, dict, data };
   },
   head: ({ loaderData, params }) => {
-    if (!loaderData) return { meta: [{ title: "New Scarab" }, { name: "robots", content: "noindex" }] };
+    if (!loaderData)
+      return { meta: [{ title: "New Scarab" }, { name: "robots", content: "noindex" }] };
     const { dict, locale } = loaderData;
     return {
       meta: [

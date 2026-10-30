@@ -13,3 +13,11 @@
 - [x] Phase 0 baseline
 - [x] Phase 2 security fixes: authenticator required in database + server, atomic one-time setup, dependency upgrades
 - [ ] Phases 1,3-7 + final report (continue in later turns)
+
+## Release-engineer brief (uploaded, 6 phases)
+- [ ] Phase 1: full re-audit + fixes (build health, data match, security/RLS, product, a11y/SEO)
+- [ ] Phase 2: concurrency & scalability (batched public read, caching, fire-and-forget analytics, rate-limit retune, indexes/pagination, load test script, capacity limits)
+- [ ] Phase 3: admin handover auth (must-change-password, MFA enforcement, reset email, multi-admin invite, setup lockout test)
+- [ ] Phase 4: production config (cleanup, .env.example, single domain config value, headers, backups doc, CHANGELOG)
+- [ ] Phase 5: docs (README.md, CLIENT_GUIDE.md EN+AR, no credentials)
+- [ ] Phase 6: final certification report + verdict

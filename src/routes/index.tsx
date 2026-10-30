@@ -5,9 +5,17 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "New Scarab | Luxury Egyptian Jewellery" },
-      { name: "description", content: "Official links, branches and direct contacts of New Scarab, luxury Egyptian jewellery in Luxor." },
+      {
+        name: "description",
+        content:
+          "Official links, branches and direct contacts of New Scarab, luxury Egyptian jewellery in Luxor.",
+      },
       { property: "og:title", content: "New Scarab | Luxury Egyptian Jewellery" },
-      { property: "og:description", content: "Official links, branches and direct contacts of New Scarab, luxury Egyptian jewellery in Luxor." },
+      {
+        property: "og:description",
+        content:
+          "Official links, branches and direct contacts of New Scarab, luxury Egyptian jewellery in Luxor.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

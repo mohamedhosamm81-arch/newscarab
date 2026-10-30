@@ -30,18 +30,46 @@ export interface StaffMember {
 export const COMPANY_EMAIL = "Newscarabjewelery@newscarab.com";
 
 export const LINKS: readonly SiteLink[] = [
-  { id: "instagram", label: "Instagram", labelKey: null, url: "https://www.instagram.com/newscarab", icon: "instagram" },
-  { id: "website", label: "Website", labelKey: "links.website", url: "https://www.newscarab.com", icon: "website" },
+  {
+    id: "instagram",
+    label: "Instagram",
+    labelKey: null,
+    url: "https://www.instagram.com/newscarab",
+    icon: "instagram",
+  },
+  {
+    id: "website",
+    label: "Website",
+    labelKey: "links.website",
+    url: "https://www.newscarab.com",
+    icon: "website",
+  },
 ];
 
 export const BRANCHES: readonly Branch[] = [
-  { slug: "luxor", nameKey: "branches.luxor", email: "newscarab@newscarab-luxor.com", isActive: true, comingSoon: false },
+  {
+    slug: "luxor",
+    nameKey: "branches.luxor",
+    email: "newscarab@newscarab-luxor.com",
+    isActive: true,
+    comingSoon: false,
+  },
   { slug: "giza", nameKey: "branches.giza", email: null, isActive: true, comingSoon: true },
   { slug: "aswan", nameKey: "branches.aswan", email: null, isActive: true, comingSoon: true },
 ];
 
-const m = (name: string, phone: string, email: string): StaffMember => ({ name, department: "management", phone, email });
-const s = (department: Department, name: string, email: string | null): StaffMember => ({ name, department, email, phone: null });
+const m = (name: string, phone: string, email: string): StaffMember => ({
+  name,
+  department: "management",
+  phone,
+  email,
+});
+const s = (department: Department, name: string, email: string | null): StaffMember => ({
+  name,
+  department,
+  email,
+  phone: null,
+});
 
 export const LUXOR_STAFF: readonly StaffMember[] = [
   m("Mr. Medhat Basry", "01003546917", "medhat.manager@newscarab-luxor.com"),
@@ -69,7 +97,10 @@ export const LUXOR_STAFF: readonly StaffMember[] = [
 ];
 
 export function groupStaff(staff: readonly StaffMember[]): Record<Department, StaffMember[]> {
-  const groups = Object.fromEntries(DEPARTMENTS.map((d) => [d, [] as StaffMember[]])) as Record<Department, StaffMember[]>;
+  const groups = Object.fromEntries(DEPARTMENTS.map((d) => [d, [] as StaffMember[]])) as Record<
+    Department,
+    StaffMember[]
+  >;
   for (const member of staff) groups[member.department].push(member);
   return groups;
 }

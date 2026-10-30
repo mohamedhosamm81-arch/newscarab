@@ -23,7 +23,9 @@ export function StaffCard({ member }: { member: PublicStaff }) {
       <p className="font-display text-base tracking-wider text-foreground" lang="en">
         {member.name}
       </p>
-      {title && <p className="mt-1 text-xs tracking-[0.2em] text-muted-foreground uppercase">{title}</p>}
+      {title && (
+        <p className="mt-1 text-xs tracking-[0.2em] text-muted-foreground uppercase">{title}</p>
+      )}
       {member.phone && (
         <p className="mt-2 text-sm text-gold-soft">
           <Ltr>{member.phone}</Ltr>
@@ -37,12 +39,20 @@ export function StaffCard({ member }: { member: PublicStaff }) {
       {(mail || tel) && (
         <div className="mt-3 grid grid-cols-[repeat(auto-fit,minmax(7rem,1fr))] gap-2">
           {tel && (
-            <a href={tel} className="btn-gold btn-gold-sm" aria-label={t("action.callName", { name: member.name })}>
+            <a
+              href={tel}
+              className="btn-gold btn-gold-sm"
+              aria-label={t("action.callName", { name: member.name })}
+            >
               {t("action.call")}
             </a>
           )}
           {mail && (
-            <a href={mail} className="btn-gold btn-gold-sm" aria-label={t("action.emailName", { name: member.name })}>
+            <a
+              href={mail}
+              className="btn-gold btn-gold-sm"
+              aria-label={t("action.emailName", { name: member.name })}
+            >
               {t("action.email")}
             </a>
           )}
