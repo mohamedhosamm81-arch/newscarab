@@ -7,6 +7,7 @@ import { ReplyDraft } from "./ReplyDraft";
 import { TranslatedMessage } from "./TranslatedMessage";
 import { db, useAdminMutation, useBranches } from "../api";
 import { Pagination, PAGE_SIZE } from "@/components/admin/Pagination";
+import { toast } from "sonner";
 
 const STATUSES = ["new", "read", "resolved"] as const;
 type Status = (typeof STATUSES)[number];
@@ -16,6 +17,7 @@ export default function InboxTab() {
   const { data: branches } = useBranches();
   const [f, setF] = useState({ branch: "", rating: "", status: "", language: "" });
   const [page, setPage] = useState(0);
+  const [exporting, setExporting] = useState(false);
   const { data, isLoading } = useQuery({
     queryKey: ["admin", "feedback", f, page],
     queryFn: async () => {
@@ -54,8 +56,23 @@ export default function InboxTab() {
   const fmt = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeStyle: "short" });
   const branchName = (id: string) => branches?.find((b) => b.id === id)?.name ?? "";
 
-  function exportCsv() {
-    const rows = (data ?? []).slice(0, PAGE_SIZE).map((r) => [
+  async function exportCsv() {
+    setExporting(true);
+    try {
+    const all: NonNullable<typeof data> = [];
+    for (let offset = 0; ; offset += 500) {
+      let q = db.from("feedback").select("id, rating, category, message, message_en, reply_draft, reply_status, contact, language, status, created_at, branch_id, staff:staff_id(name)")
+        .order("created_at", { ascending: false }).order("id", { ascending: false }).range(offset, offset + 499);
+      if (f.branch) q = q.eq("branch_id", f.branch);
+      if (f.rating) q = q.eq("rating", Number(f.rating));
+      if (f.status) q = q.eq("status", f.status as Status);
+      if (f.language) q = q.eq("language", f.language);
+      const result = await q;
+      if (result.error) throw result.error;
+      all.push(...result.data);
+      if (result.data.length < 500) break;
+    }
+    const rows = all.map((r) => [
       r.created_at,
       branchName(r.branch_id),
       r.rating,
@@ -86,6 +103,8 @@ export default function InboxTab() {
       "ratings.csv",
       "text/csv;charset=utf-8",
     );
+    } catch { toast.error("Could not export ratings. Please try again."); }
+    finally { setExporting(false); }
   }
 
   const sel = (k: keyof typeof f, label: string, opts: [string, string][]) => (
@@ -138,7 +157,7 @@ export default function InboxTab() {
         <button
           className="btn-gold btn-gold-sm w-auto"
           onClick={exportCsv}
-          disabled={!data?.length}
+          disabled={!data?.length || exporting}
         >
           Export CSV
         </button>

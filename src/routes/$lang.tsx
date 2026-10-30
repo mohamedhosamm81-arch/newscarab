@@ -17,7 +17,21 @@ export const Route = createFileRoute("/$lang")({
     if (!isLocale(params.lang)) throw notFound();
     const locale = params.lang;
     const dict = await loadDictionary(locale);
-    const data = await context.queryClient.fetchQuery({
+    const last = typeof window === "undefined" ? null : readLastPublicData(locale);
+    if (last) context.queryClient.setQueryData(["public-data", locale], last.data, { updatedAt: last.updatedAt });
+    if (last) {
+      void context.queryClient.fetchQuery({
+        queryKey: ["public-data", locale],
+        queryFn: async () => {
+          const fresh = await getPublicData({ data: { locale } });
+          if (!fresh) return last.data;
+          saveLastPublicData(locale, fresh);
+          return fresh;
+        },
+        staleTime: LIMITS.publicCacheMs,
+      }).catch(() => undefined);
+    }
+    const data = last?.data ?? await context.queryClient.fetchQuery({
       queryKey: ["public-data", locale],
       queryFn: () =>
         loadWithFallback(() => getPublicData({ data: { locale } }), dict, LIMITS.dataTimeoutMs),
