@@ -109,7 +109,13 @@ describe("i18n", () => {
 });
 
 import { buildFallback, loadWithFallback } from "@/features/shared/public-data";
-import { feedbackSchema, isRateLimited, linkSchema, staffSchema, LIMITS } from "@/features/shared/schemas";
+import {
+  feedbackSchema,
+  isRateLimited,
+  linkSchema,
+  staffSchema,
+  LIMITS,
+} from "@/features/shared/schemas";
 import enDict from "@/locales/en/common.json";
 
 describe("fallback + schemas", () => {

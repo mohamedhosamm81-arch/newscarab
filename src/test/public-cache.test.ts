@@ -17,7 +17,13 @@ describe("last good public data", () => {
     expect(readLastPublicData("en")?.data.source).toBe("db");
   });
   it("expires cached data after 24 hours", () => {
-    localStorage.setItem("ns.public.v1.en", JSON.stringify({ data: { ...buildFallback(en), source: "db" }, updatedAt: Date.now()-86400001 }));
+    localStorage.setItem(
+      "ns.public.v1.en",
+      JSON.stringify({
+        data: { ...buildFallback(en), source: "db" },
+        updatedAt: Date.now() - 86400001,
+      }),
+    );
     expect(readLastPublicData("en")).toBeNull();
   });
 });

@@ -8,7 +8,8 @@ export function usePublicData() {
   const { locale, dict, data } = getRouteApi("/$lang").useLoaderData();
   return useQuery({
     queryKey: ["public-data", locale],
-    queryFn: () => loadWithFallback(() => getPublicData({ data: { locale } }), dict, LIMITS.dataTimeoutMs),
+    queryFn: () =>
+      loadWithFallback(() => getPublicData({ data: { locale } }), dict, LIMITS.dataTimeoutMs),
     initialData: data,
     staleTime: LIMITS.publicCacheMs,
     refetchOnWindowFocus: false,

@@ -9,17 +9,23 @@ export default function StatsTab() {
     queryFn: async () => {
       const { data, error } = await db.rpc("get_visit_stats");
       if (error) throw error;
-      return data as unknown as { today: number; week: number; month: number; qr: number;
-        days: { d: string; n: number }[]; branches: [string, number][];
-        sources: [string, number][]; languages: [string, number][] };
-
+      return data as unknown as {
+        today: number;
+        week: number;
+        month: number;
+        qr: number;
+        days: { d: string; n: number }[];
+        branches: [string, number][];
+        sources: [string, number][];
+        languages: [string, number][];
+      };
     },
   });
   if (isLoading || !data) return <div className="panel h-64 animate-pulse" />;
   const now = Date.now();
   const days = Array.from({ length: 30 }, (_, i) => {
     const d = new Date(now - (29 - i) * DAY).toISOString().slice(0, 10);
-    return { d, n: data.days.find(x => x.d === d)?.n ?? 0 };
+    return { d, n: data.days.find((x) => x.d === d)?.n ?? 0 };
   });
   const max = Math.max(1, ...days.map((x) => x.n));
   const nf = new Intl.NumberFormat("en");

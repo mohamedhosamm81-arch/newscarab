@@ -18,25 +18,32 @@ export const Route = createFileRoute("/$lang")({
     const locale = params.lang;
     const dict = await loadDictionary(locale);
     const last = typeof window === "undefined" ? null : readLastPublicData(locale);
-    if (last) context.queryClient.setQueryData(["public-data", locale], last.data, { updatedAt: last.updatedAt });
+    if (last)
+      context.queryClient.setQueryData(["public-data", locale], last.data, {
+        updatedAt: last.updatedAt,
+      });
     if (last) {
-      void context.queryClient.fetchQuery({
-        queryKey: ["public-data", locale],
-        queryFn: async () => {
-          const fresh = await getPublicData({ data: { locale } });
-          if (!fresh) return last.data;
-          saveLastPublicData(locale, fresh);
-          return fresh;
-        },
-        staleTime: LIMITS.publicCacheMs,
-      }).catch(() => undefined);
+      void context.queryClient
+        .fetchQuery({
+          queryKey: ["public-data", locale],
+          queryFn: async () => {
+            const fresh = await getPublicData({ data: { locale } });
+            if (!fresh) return last.data;
+            saveLastPublicData(locale, fresh);
+            return fresh;
+          },
+          staleTime: LIMITS.publicCacheMs,
+        })
+        .catch(() => undefined);
     }
-    const data = last?.data ?? await context.queryClient.fetchQuery({
-      queryKey: ["public-data", locale],
-      queryFn: () =>
-        loadWithFallback(() => getPublicData({ data: { locale } }), dict, LIMITS.dataTimeoutMs),
-      staleTime: 60_000,
-    });
+    const data =
+      last?.data ??
+      (await context.queryClient.fetchQuery({
+        queryKey: ["public-data", locale],
+        queryFn: () =>
+          loadWithFallback(() => getPublicData({ data: { locale } }), dict, LIMITS.dataTimeoutMs),
+        staleTime: 60_000,
+      }));
     if (
       locale !== "en" &&
       data.enabledLocales.length > 0 &&
@@ -79,14 +86,16 @@ function LangLayout() {
   const queryClient = useQueryClient();
   useQuery({
     queryKey: ["public-data", locale],
-    queryFn: () => loadWithFallback(() => getPublicData({ data: { locale } }), dict, LIMITS.dataTimeoutMs),
+    queryFn: () =>
+      loadWithFallback(() => getPublicData({ data: { locale } }), dict, LIMITS.dataTimeoutMs),
     staleTime: LIMITS.publicCacheMs,
     refetchOnWindowFocus: false,
     refetchOnReconnect: false,
   });
   useEffect(() => {
     const last = readLastPublicData(locale);
-    if (loadedData.source === "fallback" && last) queryClient.setQueryData(["public-data", locale], last.data);
+    if (loadedData.source === "fallback" && last)
+      queryClient.setQueryData(["public-data", locale], last.data);
     else saveLastPublicData(locale, loadedData);
   }, [locale, loadedData, queryClient]);
   const dir = getLocale(locale).dir;

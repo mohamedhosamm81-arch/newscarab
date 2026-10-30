@@ -59,52 +59,61 @@ export default function InboxTab() {
   async function exportCsv() {
     setExporting(true);
     try {
-    const all: NonNullable<typeof data> = [];
-    for (let offset = 0; ; offset += 500) {
-      let q = db.from("feedback").select("id, rating, category, message, message_en, reply_draft, reply_status, contact, language, status, created_at, branch_id, staff:staff_id(name)")
-        .order("created_at", { ascending: false }).order("id", { ascending: false }).range(offset, offset + 499);
-      if (f.branch) q = q.eq("branch_id", f.branch);
-      if (f.rating) q = q.eq("rating", Number(f.rating));
-      if (f.status) q = q.eq("status", f.status as Status);
-      if (f.language) q = q.eq("language", f.language);
-      const result = await q;
-      if (result.error) throw result.error;
-      all.push(...result.data);
-      if (result.data.length < 500) break;
+      const all: NonNullable<typeof data> = [];
+      for (let offset = 0; ; offset += 500) {
+        let q = db
+          .from("feedback")
+          .select(
+            "id, rating, category, message, message_en, reply_draft, reply_status, contact, language, status, created_at, branch_id, staff:staff_id(name)",
+          )
+          .order("created_at", { ascending: false })
+          .order("id", { ascending: false })
+          .range(offset, offset + 499);
+        if (f.branch) q = q.eq("branch_id", f.branch);
+        if (f.rating) q = q.eq("rating", Number(f.rating));
+        if (f.status) q = q.eq("status", f.status as Status);
+        if (f.language) q = q.eq("language", f.language);
+        const result = await q;
+        if (result.error) throw result.error;
+        all.push(...result.data);
+        if (result.data.length < 500) break;
+      }
+      const rows = all.map((r) => [
+        r.created_at,
+        branchName(r.branch_id),
+        r.rating,
+        r.category,
+        r.message,
+        r.message_en ?? "",
+        r.contact ?? "",
+        r.language,
+        r.status,
+        r.staff?.name ?? "",
+      ]);
+      downloadBlob(
+        toCsv(
+          [
+            "date",
+            "branch",
+            "rating",
+            "category",
+            "message",
+            "message_english",
+            "contact",
+            "language",
+            "status",
+            "staff",
+          ],
+          rows,
+        ),
+        "ratings.csv",
+        "text/csv;charset=utf-8",
+      );
+    } catch {
+      toast.error("Could not export ratings. Please try again.");
+    } finally {
+      setExporting(false);
     }
-    const rows = all.map((r) => [
-      r.created_at,
-      branchName(r.branch_id),
-      r.rating,
-      r.category,
-      r.message,
-      r.message_en ?? "",
-      r.contact ?? "",
-      r.language,
-      r.status,
-      r.staff?.name ?? "",
-    ]);
-    downloadBlob(
-      toCsv(
-        [
-          "date",
-          "branch",
-          "rating",
-          "category",
-          "message",
-          "message_english",
-          "contact",
-          "language",
-          "status",
-          "staff",
-        ],
-        rows,
-      ),
-      "ratings.csv",
-      "text/csv;charset=utf-8",
-    );
-    } catch { toast.error("Could not export ratings. Please try again."); }
-    finally { setExporting(false); }
   }
 
   const sel = (k: keyof typeof f, label: string, opts: [string, string][]) => (
@@ -116,7 +125,10 @@ export default function InboxTab() {
         id={`fb-${k}`}
         className="field"
         value={f[k]}
-        onChange={(e) => { setF({ ...f, [k]: e.target.value }); setPage(0); }}
+        onChange={(e) => {
+          setF({ ...f, [k]: e.target.value });
+          setPage(0);
+        }}
       >
         <option value="">All</option>
         {opts.map(([v, l]) => (

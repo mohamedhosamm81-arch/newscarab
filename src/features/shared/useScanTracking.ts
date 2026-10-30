@@ -24,7 +24,12 @@ export function useScanTracking(locale: string) {
       });
       const url = "/api/public/scans";
       if (!navigator.sendBeacon?.(url, new Blob([body], { type: "application/json" }))) {
-        void fetch(url, { method: "POST", body, headers: { "Content-Type": "application/json" }, keepalive: true }).catch(() => undefined);
+        void fetch(url, {
+          method: "POST",
+          body,
+          headers: { "Content-Type": "application/json" },
+          keepalive: true,
+        }).catch(() => undefined);
       }
     }, 1000);
     return () => clearTimeout(timer);

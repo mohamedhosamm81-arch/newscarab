@@ -24,7 +24,11 @@ async function visitorKey(visitorId?: string): Promise<string> {
     false,
     ["sign"],
   );
-  const sig = await crypto.subtle.sign("HMAC", k, new TextEncoder().encode(`${ip}|${ua}|${visitorId ?? "legacy"}`));
+  const sig = await crypto.subtle.sign(
+    "HMAC",
+    k,
+    new TextEncoder().encode(`${ip}|${ua}|${visitorId ?? "legacy"}`),
+  );
   return [...new Uint8Array(sig)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
@@ -33,7 +37,9 @@ type Admin = Awaited<typeof import("@/integrations/supabase/client.server")>["su
 /** The database lock serializes requests for this visitor, not other customers. */
 async function consumeRateLimit(admin: Admin, visitorId?: string): Promise<boolean> {
   const { data, error } = await admin.rpc("consume_visitor_limit", {
-    _key: await visitorKey(visitorId), _action: "feedback", _limit: LIMITS.feedbackPerHour,
+    _key: await visitorKey(visitorId),
+    _action: "feedback",
+    _limit: LIMITS.feedbackPerHour,
   });
   if (error) throw new Error("rate limit unavailable");
   return data !== true;
@@ -103,8 +109,11 @@ export const recordScan = createServerFn({ method: "POST" })
     try {
       const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
       const { data: recorded, error } = await supabaseAdmin.rpc("record_public_scan", {
-        _key: await visitorKey(data.visitorId), _path: data.path,
-        _source: data.source, _language: data.language, ...(data.branchSlug ? { _branch_slug: data.branchSlug } : {}),
+        _key: await visitorKey(data.visitorId),
+        _path: data.path,
+        _source: data.source,
+        _language: data.language,
+        ...(data.branchSlug ? { _branch_slug: data.branchSlug } : {}),
       });
       return { ok: !error && recorded === true };
     } catch {

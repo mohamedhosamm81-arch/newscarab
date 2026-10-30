@@ -12,13 +12,22 @@ import { LanguageSwitcher } from "@/features/i18n/LanguageSwitcher";
 import { mailtoHref } from "@/lib/contact";
 
 export const Route = createFileRoute("/$lang/branch/$slug")({
-  head: ({ params }) => ({ meta: [
-    { title: `New Scarab Jewellery | ${params.slug} Team` },
-    { name: "description", content: `Contact the New Scarab ${params.slug} team and share your rating.` },
-    { property: "og:title", content: `New Scarab Jewellery | ${params.slug} Team` },
-    { property: "og:description", content: `Contact the New Scarab ${params.slug} team and share your rating.` },
-    { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
-  ] }),
+  head: ({ params }) => ({
+    meta: [
+      { title: `New Scarab Jewellery | ${params.slug} Team` },
+      {
+        name: "description",
+        content: `Contact the New Scarab ${params.slug} team and share your rating.`,
+      },
+      { property: "og:title", content: `New Scarab Jewellery | ${params.slug} Team` },
+      {
+        property: "og:description",
+        content: `Contact the New Scarab ${params.slug} team and share your rating.`,
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   component: BranchPage,
 });
 

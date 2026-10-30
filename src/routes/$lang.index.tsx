@@ -7,13 +7,19 @@ import { LanguageSwitcher } from "@/features/i18n/LanguageSwitcher";
 import { mailtoHref, safeExternalUrl } from "@/lib/contact";
 
 export const Route = createFileRoute("/$lang/")({
-  head: () => ({ meta: [
-    { title: "New Scarab Jewellery | Branches & Contacts" },
-    { name: "description", content: "Find New Scarab Jewellery branches and contact our team." },
-    { property: "og:title", content: "New Scarab Jewellery | Branches & Contacts" },
-    { property: "og:description", content: "Find New Scarab Jewellery branches and contact our team." },
-    { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
-  ] }),
+  head: () => ({
+    meta: [
+      { title: "New Scarab Jewellery | Branches & Contacts" },
+      { name: "description", content: "Find New Scarab Jewellery branches and contact our team." },
+      { property: "og:title", content: "New Scarab Jewellery | Branches & Contacts" },
+      {
+        property: "og:description",
+        content: "Find New Scarab Jewellery branches and contact our team.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   component: Home,
 });
 

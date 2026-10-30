@@ -74,7 +74,10 @@ export default {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       const secured = withSecurityHeaders(await normalizeCatastrophicSsrResponse(response));
-      if (/^\/assets\/[^/]+-[a-zA-Z0-9_-]{8,}\./.test(new URL(request.url).pathname) && secured.ok) {
+      if (
+        /^\/assets\/[^/]+-[a-zA-Z0-9_-]{8,}\./.test(new URL(request.url).pathname) &&
+        secured.ok
+      ) {
         secured.headers.set("Cache-Control", "public, max-age=31536000, immutable");
       }
       return secured;
