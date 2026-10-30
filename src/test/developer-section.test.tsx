@@ -30,7 +30,7 @@ describe("developer team section", () => {
       "href",
       "https://outlook.live.com/mail/0/deeplink/compose?to=mohamedhosamm81%40gmail.com",
     );
-    expect(screen.getByRole("link", { name: "Email", exact: true })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /^Email$/ })).toHaveAttribute(
       "href",
       "mailto:mohamedhosamm81@gmail.com",
     );
