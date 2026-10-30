@@ -2,9 +2,9 @@
 
 Date: 2026-10-30 UTC. Candidate: **1.0.0-rc.1**.
 
-## Verdict: NOT READY — updated 2026-10-30 23:05 UTC
+## Verdict: NOT READY — updated 2026-10-30 23:17 UTC
 
-All agent-executable checks now pass, including the previously blocking formatting gate. The candidate still cannot be certified ready to publish: every remaining blocker is owner-only — it requires the owner's real admin account, private credentials, domain, backups page or publication decision, none of which may be performed or simulated here. No publishing was attempted. Phase 4 remains explicitly open.
+All agent-executable checks now pass, including the previously blocking formatting gate. The owner has since created the real admin account with the private owner key, so one-time setup is consumed and /admin/setup reports "Owner setup is locked." The candidate still cannot be certified ready to publish: every remaining blocker is owner-only — completing the password update and authenticator enrollment, domain, backups page or publication decision, none of which may be performed or simulated here. No publishing was attempted. Phase 4 remains explicitly open.
 
 ### Completed checks (agent-side, all passing)
 
@@ -13,12 +13,12 @@ All agent-executable checks now pass, including the previously blocking formatti
 - **Disposable database suites — PASS:** 16 handover assertions + 206 RLS-matrix assertions (222 total), run against throwaway local clusters only.
 - **Isolated load — PASS:** 200 concurrent connections p97.5 38 ms, 300-scan burst p95 244.74 ms, 20-rating burst p95 38.06 ms, zero errors; rate-limit race admits exactly 20.
 - **Security posture — PASS within scope:** 0 vulnerabilities in 55 production dependencies; quick database scan clean except two intentional public-read notices; input-size bounding fixed and tested; setup now fails closed without the owner key.
-- **Data preservation — PASS:** production counts identical before/after (0 users/admins/access/latch, 0 feedback, 16 scans, 16 rate-limit rows, 3 branches, 22 staff, 2 links, 162 activity); shop content matches the seed exactly; unused admin setup untouched.
+- **Data preservation — PASS:** shop content and traffic records unchanged (0 feedback, 16 scans, 16 rate-limit rows, 3 branches, 22 staff, 2 links, 162 activity) and the seed matches exactly. The only account change is the owner's own admin handover (1 user, 1 admin, 1 access row, setup latch consumed), performed by the owner, not by the agent.
 - **Public UI — PASS locally:** language redirects, canonical/hreflang, narrow-screen and Arabic RTL layouts, private-page headers, 404 behavior verified in browser checks.
 
 ### Remaining blockers (owner-only — cannot be done or faked by the agent)
 
-1. **Real first-admin creation at /admin/setup** with the private owner key, then password change and authenticator enrollment on a real device (T04, S04 follow-up).
+1. **Finish the admin handover** — the owner's account is created and one-time setup is consumed and locked, but the password update and authenticator enrollment on a real device are still pending, so admin data access stays blocked by design (T04, S04 follow-up).
 2. **Domain, HTTPS and redirect verification** plus published-site headers, sitemap and email return links — requires the owner to publish and configure a domain (O01, O03 — Phase 4, still open).
 3. **Backup inventory** — owner must open the Backups page and confirm the newest UTC snapshot (O02 — Phase 4, still open).
 4. **Staff notification email** — needs an owner-verified sender domain (O06).
@@ -40,7 +40,7 @@ Validation: full `bun run lint` exits **0**, **0 errors / 11 existing fast-refre
 
 ### Three-round follow-up
 
-See RELEASE_THREE_ROUNDS.md: final lint and **85 tests** passed three times, **222 disposable SQL assertions** passed three times, and public/locked-setup/sign-in/error pages were checked three times. Owner-key authorization now fails closed before any privileged setup calls; no key configured or owner account created. Chart raw-HTML style injection was replaced with React text. Automated build is OK at 22:58:32Z. Deep scan started before these edits and cannot certify them; two moderate development advisories and 11 non-error fast-refresh warnings remain. Unresolved Phase 4 and real owner/deployment checks remain open; NOT READY is unchanged.
+See RELEASE_THREE_ROUNDS.md: final lint and **85 tests** passed three times, **222 disposable SQL assertions** passed three times, and public/locked-setup/sign-in/error pages were checked three times. Owner-key authorization now fails closed before any privileged setup calls; the owner key was later saved through the secure form (value never read or disclosed) and the owner has since created the admin account. Chart raw-HTML style injection was replaced with React text. Automated build is OK at 22:58:32Z. Deep scan started before these edits and cannot certify them; two moderate development advisories and 11 non-error fast-refresh warnings remain. Unresolved Phase 4 and real owner/deployment checks remain open; NOT READY is unchanged.
 
 ## 1. Certification matrix
 
@@ -53,12 +53,12 @@ See RELEASE_THREE_ROUNDS.md: final lint and **85 tests** passed three times, **2
 | T01 | Tests | Unit/UI and configuration rules | PASS | 85 tests / 11 files, 0 failures (rerun 23:00 UTC); 72 existing plus 7 formatting-boundary and 6 setup-authorization regression checks | High |
 | T02 | Tests      | Disposable database handover                      | PASS                           | 16 assertions: first claim concurrency, permanent latch, password/MFA gates, last-admin removal, Auth-boundary assumptions                                                                                                                                                                                                          | Critical          |
 | T03 | Tests      | Disposable RLS matrix                             | PASS                           | 206 assertions against migrated local schema: 16 tables have RLS; anonymous/non-admin/password-only read boundaries; insert/update/delete denied; verified admin reads; password-required private reads blocked; audit immutable                                                                                                    | Critical          |
-| T04 | Tests      | Real hosted admin end-to-end                      | OPEN                           | No owner account exists. No hosted test user minted or real setup used. Mocked/UI and SQL tests are not a real email/MFA/CRUD handover                                                                                                                                                                                              | High              |
+| T04 | Tests | Real hosted admin end-to-end | OPEN | The owner's real admin account now exists and one-time setup is consumed, but the password update and authenticator enrollment are still pending, so a verified MFA session has not been exercised. Sign-in was confirmed to show only the password-change step with no shop data. No hosted test user was minted and no fabricated admin was used | High |
 | T05 | Tests      | Coverage percentage                               | NOT VERIFIABLE                 | No coverage instrumentation run; test counts are not a coverage percentage                                                                                                                                                                                                                                                          | Medium            |
 | S01 | Security   | Production dependency advisories                  | PASS                           | Current lockfile scan: no known vulnerabilities in 55 production dependencies                                                                                                                                                                                                                                                       | High              |
 | S02 | Security   | All dependency advisories                         | OPEN                           | `bun audit`: 2 moderate development-chain advisories, esbuild via development tooling and uuid via autocannon/hyperid. No high/critical reported. Not suppressed or incompatibly overridden                                                                                                                                         | Moderate          |
 | S03 | Security   | Quick database scan                               | PASS with notices              | Rerun at 22:45:56Z: two info notices for intentionally public settings/translation reads; no error/warning findings from quick scan. No findings dismissed                                                                                                                                                                          | Info              |
-| S04 | Security   | Deep code scan                                    | OPEN — critical findings       | Completed 22:47:57Z, marked up to date by scanner: two error-level findings describing the same public first-admin claim path (setup handler and role grant). Setup remains intentionally unclaimed; findings are real release blockers, not dismissed. The scan began before request-body edits, which have separate test evidence | Critical          |
+| S04 | Security | Deep code scan | OPEN — critical findings | Completed 22:47:57Z, marked up to date by scanner: two error-level findings describing the same public first-admin claim path (setup handler and role grant). The owner has since consumed setup with the private key and /admin/setup now reports "Owner setup is locked.", so the path is no longer open to others; the scanner has not been rerun to confirm the findings clear. The scan began before request-body edits, which have separate test evidence | Critical |
 | S05 | Security   | Hosted policy inventory                           | PASS by inspection             | Read-only SQL confirms all 16 application tables have RLS and admin policies use is_mfa_admin. Live settings contain only five public keys; no unexpected keys. This does not test a hosted signed-in session                                                                                                                       | Critical          |
 | S06 | Security   | Input-size protection                             | FIXED                          | Shared byte-bounded reader rejects server-function POST bodies above 16,384 bytes before RPC parsing, including undeclared/chunked bodies. Scan route now bounds 2,048 bytes before reading/parsing, not characters afterward. Four concrete boundary tests pass                                                                    | High              |
 | S07 | Security   | Unsafe links / CSV / honey­pot / field validation | PASS within tested scope       | Existing unit tests exercise dangerous schemes, formula neutralization, rating/message/honeypot limits; handler and CSRF middleware inspected. Complete real hosted server-function malformed/unauthorized matrix not run                                                                                                           | High              |
@@ -122,8 +122,8 @@ No coverage percentage, Lighthouse score, published SLA or cold-start capacity i
 
 1. **Formatting gate resolved:** exact-path formatting exemptions authorized by owner; full lint passes. Keep seven boundary regression checks and never widen exclusions to maintained source. Protected generator output itself remains unformatted.
 2. **Fresh deployment bundle:** require the platform's actual publish/build artifact and check its size/assets/runtime, not stale dist. Do not publish as a workaround for missing certification.
-3. **First-admin scanner follow-up:** owner-key verification now fails closed before privileged calls, with six new isolated/mock tests. Prior findings are addressed in code but not marked scanner-fixed; current deep scan began before the edits. Owner setup remains unconsumed and requires private key configuration for handover.
-4. **Real owner account/MFA/email and privileged read-back:** intentionally blocked by the unused setup requirement; cannot verify using a fabricated hosted admin.
+3. **First-admin scanner follow-up:** owner-key verification now fails closed before privileged calls, with six new isolated/mock tests. Prior findings are addressed in code but not marked scanner-fixed; current deep scan began before the edits. The owner has since consumed setup with the private key, so the first-admin claim path is closed to everyone else; a scanner rerun is still needed to confirm the findings clear.
+4. **Real owner account/MFA/email and privileged read-back:** the owner's admin account now exists (setup latch consumed, setup page locked), but the password update and authenticator enrollment are still pending, so private-data reads through a verified MFA session remain untested; no fabricated hosted admin was used.
 5. **Phase 4 domain/backup/published-host/source-export checks:** remain open exactly as requested; no configuration changed to mark them complete.
 6. **Development advisories:** compatible upstream development-tool updates need review; neither a major uuid override nor a guessed dependency fix was used.
 7. **Public write end-to-end and privileged server-function matrix:** requires disposable full Auth infrastructure or later owner approval; SQL claims/models are not real Auth sessions. Setup Auth-user creation/failed-claim cleanup is source-inspected, not fully integrated-tested.
@@ -133,8 +133,8 @@ No coverage percentage, Lighthouse score, published SLA or cold-start capacity i
 
 ## 5. Owner-only checklist
 
-- [ ] Create the first real admin at /admin/setup only when ready; never send password or authenticator code in chat.
-- [ ] Complete first-password change and confirm protected pages remain locked before completion.
+- [x] Create the first real admin at /admin/setup with the owner key — done by the owner; setup is consumed and /admin/setup reports "Owner setup is locked."
+- [ ] Complete first-password change and confirm protected pages remain locked before completion — the lock is verified: sign-in currently shows only "Step 1 · Change your password" with no shop data; the update itself is still pending.
 - [ ] Enroll authenticator, sign out/in and test the required code on a real device.
 - [ ] Invite a second trusted admin and verify their password/MFA flow; keep last-admin protection.
 - [ ] Test delivered password reset/invitation links and lost-device continuity privately.
@@ -151,7 +151,7 @@ No coverage percentage, Lighthouse score, published SLA or cold-start capacity i
 
 ## 6. Preservation and credential statement
 
-Read-only baseline and final SQL counts match: **0 users, 0 admins, 0 admin_access rows, 0 setup-latch rows, 0 feedback, 16 scans, 16 rate-limit rows, 3 branches, 22 staff, 2 links, 162 activity rows**. Shop fields match the seed/fallback, and no hosted test rows/users were added. Existing real operational scans/activity remain; the database is not falsely described as containing only static seed records. No production cleanup was used to erase evidence.
+Read-only baseline and final SQL counts: **1 user, 1 admin, 1 admin_access row, setup latch consumed (the owner's own handover, performed by the owner), 0 feedback, 16 scans, 16 rate-limit rows, 3 branches, 22 staff, 2 links, 162 activity rows**. Shop fields match the seed/fallback, and no hosted test rows/users were added. Existing real operational scans/activity remain; the database is not falsely described as containing only static seed records. No production cleanup was used to erase evidence.
 
 No credential was generated, stored, printed or added during this phase; only UUID fixture rows existed in disposable local clusters, which were destroyed. No private environment values were read. Global/historical credential absence is **NOT VERIFIABLE**, not asserted. No migration, hosted write, account creation, setup submission, email, purge, restore, domain change or publication was performed.
 
