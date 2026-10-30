@@ -1,4 +1,5 @@
 # New Scarab roadmap (brief: uploaded spec)
+- [x] Replace inactive device-only email buttons with Gmail/Outlook/device-email choices across staff, developer and branch contacts; no sending or stored-data changes.
 - [x] Show Mohamed Hossam Developer as a "Developer" section inside the team area on branch pages (13 languages, searchable, mailto), kept out of stored staff records.
 - [x] Add Mohamed Hossam Developer as a selectable branch email recipient; opens the visitor's email app, leaves existing staff and rating delivery unchanged.
 - [x] Stage 1: design system, Home, Luxor page, 13 languages, RTL, redirects, tests

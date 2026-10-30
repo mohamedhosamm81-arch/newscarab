@@ -3,6 +3,7 @@ import type { Department } from "@/data/seed";
 import type { PublicStaff } from "@/features/shared/public-data";
 import { useI18n } from "@/features/i18n/context";
 import { mailtoHref, telHref } from "@/lib/contact";
+import { EmailAction } from "./EmailAction";
 
 const TITLE_KEY = {
   management: null,
@@ -33,12 +34,12 @@ export function StaffCard({ member }: { member: PublicStaff }) {
       )}
       {mail && !tel && (
         <p className="mt-1 text-xs break-all text-muted-foreground">
-          <a
-            href={mail}
-            className="hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+          <EmailAction
+            email={member.email ?? ""} name={member.name} addressOnly
+            className="h-auto max-w-full whitespace-normal p-0 text-xs text-muted-foreground hover:text-gold"
           >
             <Ltr>{member.email}</Ltr>
-          </a>
+          </EmailAction>
         </p>
       )}
       {(mail || tel) && (
@@ -53,13 +54,12 @@ export function StaffCard({ member }: { member: PublicStaff }) {
             </a>
           )}
           {mail && (
-            <a
-              href={mail}
+            <EmailAction
+              email={member.email ?? ""} name={member.name}
               className="btn-gold btn-gold-sm"
-              aria-label={t("action.emailName", { name: member.name })}
             >
               {t("action.email")}
-            </a>
+            </EmailAction>
           )}
         </div>
       )}

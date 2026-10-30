@@ -4,6 +4,7 @@ import { BrandIcon } from "@/components/icons";
 import { useI18n } from "@/features/i18n/context";
 import { selectableEmailRecipients } from "@/features/feedback/recipient";
 import { mailtoHref } from "@/lib/contact";
+import { EmailAction } from "./EmailAction";
 
 export function EmailRecipientSelect({
   contacts,
@@ -34,10 +35,9 @@ export function EmailRecipientSelect({
         ))}
       </select>
       {href && recipient && (
-        <a
-          href={href}
-          className="btn-gold flex-col gap-1"
-          aria-label={t("action.emailName", { name: recipient.name })}
+        <EmailAction
+          email={recipient.email} name={recipient.name}
+          className="btn-gold h-auto flex-col gap-1"
         >
           <span className="flex items-center gap-3">
             <BrandIcon name="mail" />
@@ -46,7 +46,7 @@ export function EmailRecipientSelect({
           <span className="max-w-full text-xs break-all tracking-normal normal-case opacity-80">
             <Ltr>{recipient.email}</Ltr>
           </span>
-        </a>
+        </EmailAction>
       )}
     </div>
   );
