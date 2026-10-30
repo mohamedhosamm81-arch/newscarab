@@ -113,7 +113,7 @@ Detailed checks and cautions: [PRODUCTION.md](PRODUCTION.md). Domain/backup/publ
 
 These steps are **owner-only**, not test instructions:
 
-1. Open `[SITE ORIGIN]/admin/setup` when ready to secure the shop account. Enter your own real email and a password of at least 12 characters, then **Create admin account**. Setup closes permanently after the first successful claim, including if accounts are later removed.
+1. Configure a private `ADMIN_SETUP_KEY` of at least 32 characters through the secure secrets form and keep it privately; absence locks setup. Open `[SITE ORIGIN]/admin/setup` when ready to secure the shop account. Enter the **Owner setup key**, your own real email and a password of at least 12 characters, then **Create admin account**. Never paste the key here. Setup closes permanently after the first successful claim, including if accounts are later removed; remove the key afterward without resetting the latch.
 2. Open `[ADMIN URL]` (the complete address ending in `/admin`) and **Sign in**. Complete **Step 1 · Change your password** using a different password of at least 12 characters. Data remains locked until the change succeeds.
 3. Complete **Step 2 · Enable your authenticator**: **Enable authenticator**, scan the code privately in an authenticator app, enter its six-digit code and **Confirm**. Never photograph/share the enrollment QR, password or codes in chat or these documents.
 4. Sign out and back in, confirming the authenticator prompt. Sessions end after 30 minutes of inactivity and sign-out clears private cached data.
