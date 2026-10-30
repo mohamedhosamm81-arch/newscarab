@@ -45,6 +45,12 @@ function BranchPage() {
   if (!branch) throw notFound();
   const staff = data.staffByBranch[slug] ?? [];
   let shown = 0;
+  const developerVisible = matchesStaff(query, [
+    DEVELOPER_RECIPIENT.name,
+    DEVELOPER_RECIPIENT.email,
+    t("dept.developer"),
+    t("title.developer"),
+  ]);
   return (
     <>
       <Link
