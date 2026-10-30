@@ -4,7 +4,7 @@ Date: 2026-10-30 UTC. Candidate: **1.0.0-rc.1**.
 
 ## Verdict: NOT READY
 
-The safe executable checks pass, but this candidate cannot be certified ready to publish. Full lint still fails in integration-managed generated files; the current optimized deployment bundle has not been freshly measured; a newly requested deep security scan is still running; and owner-only admin/MFA/email, domain, backup and published-host checks remain unfinished. No publishing was attempted. Phase 4 remains explicitly open.
+The safe executable checks pass, but this candidate cannot be certified ready to publish. Full lint still fails in integration-managed generated files; the current optimized deployment bundle has not been freshly measured; the completed deep security scan retains critical first-admin takeover findings; and owner-only admin/MFA/email, domain, backup and published-host checks remain unfinished. No publishing was attempted. Phase 4 remains explicitly open.
 
 ## 1. Certification matrix
 
@@ -22,7 +22,7 @@ The safe executable checks pass, but this candidate cannot be certified ready to
 | S01 | Security | Production dependency advisories | PASS | Current lockfile scan: no known vulnerabilities in 55 production dependencies | High |
 | S02 | Security | All dependency advisories | OPEN | `bun audit`: 2 moderate development-chain advisories, esbuild via development tooling and uuid via autocannon/hyperid. No high/critical reported. Not suppressed or incompatibly overridden | Moderate |
 | S03 | Security | Quick database scan | PASS with notices | Rerun at 22:45:56Z: two info notices for intentionally public settings/translation reads; no error/warning findings from quick scan. No findings dismissed | Info |
-| S04 | Security | Deep code scan | OPEN | Started before edits; background result pending. It scans the pre-edit snapshot; new request-body fix must be considered separately, not represented as covered by this scan | High |
+| S04 | Security | Deep code scan | OPEN — critical findings | Completed 22:47:57Z, marked up to date by scanner: two error-level findings describing the same public first-admin claim path (setup handler and role grant). Setup remains intentionally unclaimed; findings are real release blockers, not dismissed. The scan began before request-body edits, which have separate test evidence | Critical |
 | S05 | Security | Hosted policy inventory | PASS by inspection | Read-only SQL confirms all 16 application tables have RLS and admin policies use is_mfa_admin. Live settings contain only five public keys; no unexpected keys. This does not test a hosted signed-in session | Critical |
 | S06 | Security | Input-size protection | FIXED | Shared byte-bounded reader rejects server-function POST bodies above 16,384 bytes before RPC parsing, including undeclared/chunked bodies. Scan route now bounds 2,048 bytes before reading/parsing, not characters afterward. Four concrete boundary tests pass | High |
 | S07 | Security | Unsafe links / CSV / honey­pot / field validation | PASS within tested scope | Existing unit tests exercise dangerous schemes, formula neutralization, rating/message/honeypot limits; handler and CSRF middleware inspected. Complete real hosted server-function malformed/unauthorized matrix not run | High |
@@ -86,7 +86,7 @@ No coverage percentage, Lighthouse score, published SLA or cold-start capacity i
 
 1. **Generated-file lint gate:** managed integration generator needs compatible formatting; editing forbidden files or disabling rules would conceal the problem. Full verify remains failing until the generated output is corrected through its owner.
 2. **Fresh deployment bundle:** require the platform's actual publish/build artifact and check its size/assets/runtime, not stale dist. Do not publish as a workaround for missing certification.
-3. **Deep security scan:** await the notification; review findings without suppressing them. The current report remains NOT READY while it is pending.
+3. **First-admin takeover exposure:** completed deep scan reports two critical findings for the public first-admin setup/grant path. Atomicity prevents two winners but does not identify the rightful owner. Preserve the unused setup as requested; do not publish until the owner completes handover or authorizes a separate owner-verification restriction. No finding suppressed or marked fixed.
 4. **Real owner account/MFA/email and privileged read-back:** intentionally blocked by the unused setup requirement; cannot verify using a fabricated hosted admin.
 5. **Phase 4 domain/backup/published-host/source-export checks:** remain open exactly as requested; no configuration changed to mark them complete.
 6. **Development advisories:** compatible upstream development-tool updates need review; neither a major uuid override nor a guessed dependency fix was used.
