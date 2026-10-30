@@ -2,9 +2,30 @@
 
 Date: 2026-10-30 UTC. Candidate: **1.0.0-rc.1**.
 
-## Verdict: NOT READY
+## Verdict: NOT READY — updated 2026-10-30 23:05 UTC
 
-The safe executable checks pass, but this candidate cannot be certified ready to publish. The formatting-check gate now passes with user-authorized, exact-path protected-file exemptions; the current optimized deployment bundle has not been freshly measured; the completed deep security scan retains critical first-admin takeover findings; and owner-only admin/MFA/email, domain, backup and published-host checks remain unfinished. No publishing was attempted. Phase 4 remains explicitly open.
+All agent-executable checks now pass, including the previously blocking formatting gate. The candidate still cannot be certified ready to publish: every remaining blocker is owner-only — it requires the owner's real admin account, private credentials, domain, backups page or publication decision, none of which may be performed or simulated here. No publishing was attempted. Phase 4 remains explicitly open.
+
+### Completed checks (agent-side, all passing)
+
+- **Formatting gate — RESOLVED:** full lint exits 0 with 0 errors / 11 existing fast-refresh warnings; only the two exact protected generated paths are exempted from formatting (owner-authorized), with 7 regression tests proving maintained source keeps full enforcement. 79 tests passed at gate resolution.
+- **Local test suite — PASS:** **85 tests / 11 files, 0 failures** (rerun 23:00 UTC; 72 original + 7 formatting-boundary + 6 setup-authorization boundary tests).
+- **Disposable database suites — PASS:** 16 handover assertions + 206 RLS-matrix assertions (222 total), run against throwaway local clusters only.
+- **Isolated load — PASS:** 200 concurrent connections p97.5 38 ms, 300-scan burst p95 244.74 ms, 20-rating burst p95 38.06 ms, zero errors; rate-limit race admits exactly 20.
+- **Security posture — PASS within scope:** 0 vulnerabilities in 55 production dependencies; quick database scan clean except two intentional public-read notices; input-size bounding fixed and tested; setup now fails closed without the owner key.
+- **Data preservation — PASS:** production counts identical before/after (0 users/admins/access/latch, 0 feedback, 16 scans, 16 rate-limit rows, 3 branches, 22 staff, 2 links, 162 activity); shop content matches the seed exactly; unused admin setup untouched.
+- **Public UI — PASS locally:** language redirects, canonical/hreflang, narrow-screen and Arabic RTL layouts, private-page headers, 404 behavior verified in browser checks.
+
+### Remaining blockers (owner-only — cannot be done or faked by the agent)
+
+1. **Real first-admin creation at /admin/setup** with the private owner key, then password change and authenticator enrollment on a real device (T04, S04 follow-up).
+2. **Domain, HTTPS and redirect verification** plus published-site headers, sitemap and email return links — requires the owner to publish and configure a domain (O01, O03 — Phase 4, still open).
+3. **Backup inventory** — owner must open the Backups page and confirm the newest UTC snapshot (O02 — Phase 4, still open).
+4. **Staff notification email** — needs an owner-verified sender domain (O06).
+5. **Final acceptance checks** — native-speaker language review, real-phone/keyboard/Lighthouse audit, printed QR scan test, real feedback-to-inbox read-back (P04–P06).
+6. **Fresh deployment bundle measurement** — only the platform's actual publish/build artifact can certify size and runtime (B04).
+
+Two moderate development-chain dependency advisories (S02) and 11 non-error fast-refresh warnings remain as low-severity follow-ups; neither blocks publication.
 
 ### Formatting-check configuration resolved — 2026-10-30 UTC
 
@@ -29,7 +50,7 @@ See RELEASE_THREE_ROUNDS.md: final lint and **85 tests** passed three times, **2
 | B02 | Build | Full repository lint | PASS with warnings | Full lint exits 0: 0 errors / 11 existing warnings; only formatting in two exact protected paths exempted with owner approval; generated contents unchanged | Low warnings |
 | B03 | Build | Maintained-source lint / exemption boundary | PASS | Full lint includes maintained source; 7 regression tests prove formatting enforcement outside the two exact paths and semantic lint within protected files | High |
 | B04 | Build      | Fresh optimized bundle / size comparison          | NOT VERIFIABLE                 | No manual builds permitted here; existing dist dated 22:09 predates Phase 4–6 and contains stale search files. Do not deploy or certify that artifact                                                                                                                                                                               | High              |
-| T01 | Tests | Unit/UI and configuration rules | PASS | 79 tests / 9 files, 0 failures; 72 existing plus 7 formatting-boundary regression checks | High |
+| T01 | Tests | Unit/UI and configuration rules | PASS | 85 tests / 11 files, 0 failures (rerun 23:00 UTC); 72 existing plus 7 formatting-boundary and 6 setup-authorization regression checks | High |
 | T02 | Tests      | Disposable database handover                      | PASS                           | 16 assertions: first claim concurrency, permanent latch, password/MFA gates, last-admin removal, Auth-boundary assumptions                                                                                                                                                                                                          | Critical          |
 | T03 | Tests      | Disposable RLS matrix                             | PASS                           | 206 assertions against migrated local schema: 16 tables have RLS; anonymous/non-admin/password-only read boundaries; insert/update/delete denied; verified admin reads; password-required private reads blocked; audit immutable                                                                                                    | Critical          |
 | T04 | Tests      | Real hosted admin end-to-end                      | OPEN                           | No owner account exists. No hosted test user minted or real setup used. Mocked/UI and SQL tests are not a real email/MFA/CRUD handover                                                                                                                                                                                              | High              |
@@ -83,10 +104,10 @@ Current plan database connections, hosting invocation/concurrency quotas, Auth r
 
 | Measure                        | Earlier documented baseline                                          | Current final evidence                                                                                         |
 | ------------------------------ | -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| Unit/UI | 45 initially; 72 before this follow-up | 79 pass, 0 fail |
+| Unit/UI | 45 initially; 72 before this follow-up | 85 pass, 0 fail (79 at formatting-gate resolution; 6 setup-boundary tests added after) |
 | Disposable handover            | 16 Phase 3                                                           | 16 pass, 0 fail                                                                                                |
 | Disposable RLS matrix          | No comparable matrix count                                           | 206 pass, 0 fail                                                                                               |
-| Total counted assertions/tests | 294 before this follow-up | 301 = 79 + 16 + 206; only the 79 local tests rerun in this follow-up; prior isolated evidence retained |
+| Total counted assertions/tests | 294 before this follow-up | 307 = 85 + 16 + 206; the 85 local tests rerun at 23:00 UTC; prior isolated evidence retained |
 | Full lint | 478 errors / 11 warnings before authorized exemption | 0 errors / 11 warnings; protected formatting only exempted, maintained formatting and semantic checks retained |
 | Types/build                    | Prior reported clean                                                 | Latest automated build OK; no independent fresh deployment build certificate                                   |
 | Production vulnerabilities     | Prior reported 0 after upgrades                                      | 0 in 55 production dependencies                                                                                |
