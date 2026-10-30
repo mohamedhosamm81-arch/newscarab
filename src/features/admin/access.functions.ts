@@ -25,6 +25,16 @@ export const changeAdminPassword = createServerFn({ method: "POST" })
     if (verifyError || !verified.user) throw new Error("Unauthorized");
     if (!data.recovery && (!data.currentPassword || data.password === data.currentPassword))
       return { ok: false };
+    if (data.recovery) {
+      const methods = context.claims.amr;
+      const emailProof = Array.isArray(methods) && methods.some((entry: unknown) =>
+        typeof entry === "object" && entry !== null && "method" in entry &&
+        ["otp", "recovery", "invite"].includes(String(entry.method)),
+      );
+      if (!emailProof) return { ok: false };
+    } else if (data.currentPassword) {
+      await verifySensitivePassword(verified.user.email, data.currentPassword, context.userId);
+    }
     const key = process.env["SUPABASE_PUBLISHABLE_KEY"];
     const url = process.env["SUPABASE_URL"];
     const header = getRequest().headers.get("authorization");
