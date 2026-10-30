@@ -3,6 +3,7 @@ import { localeSchema } from "@/features/shared/schemas";
 import { loadDictionary } from "@/features/i18n/dictionary";
 import { loadWithFallback } from "@/features/shared/public-data";
 import { LIMITS } from "@/features/shared/schemas";
+import { isLocale } from "@/features/i18n/registry";
 
 export const Route = createFileRoute("/api/public/data")({
   server: {
@@ -11,7 +12,7 @@ export const Route = createFileRoute("/api/public/data")({
         const locale = localeSchema.safeParse(
           new URL(request.url).searchParams.get("locale") ?? "en",
         );
-        if (!locale.success) return Response.json({ error: "invalid locale" }, { status: 400 });
+        if (!locale.success || !isLocale(locale.data)) return Response.json({ error: "invalid locale" }, { status: 400 });
         const { readPublicSnapshot } = await import("@/features/shared/traffic.server");
         const dict = await loadDictionary(locale.data);
         const data = await loadWithFallback(
