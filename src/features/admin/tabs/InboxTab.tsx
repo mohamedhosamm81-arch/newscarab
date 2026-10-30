@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { LOCALES } from "@/features/i18n/registry";
 import { downloadBlob, toCsv } from "@/lib/csv";
+import { FallbackRecipient } from "./FallbackRecipient";
 import { ReplyDraft } from "./ReplyDraft";
 import { TranslatedMessage } from "./TranslatedMessage";
 import { db, useAdminMutation, useBranches } from "../api";
@@ -52,6 +53,7 @@ export default function InboxTab() {
 
   return (
     <div className="flex flex-col gap-4">
+      <FallbackRecipient />
       <div className="flex flex-wrap gap-3">
         {sel("branch", "Branch", (branches ?? []).map((b) => [b.id, b.name]))}
         {sel("rating", "Rating", ["1", "2", "3", "4", "5"].map((r) => [r, `${r} ★`]))}
