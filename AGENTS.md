@@ -12,3 +12,5 @@
 - Public pages live under the `/$lang` route; its loader loads only the active locale JSON (src/locales/{code}/common.json) and passes it through I18nProvider, because a global i18n instance would leak language between SSR requests.
 - Adding a language = new locale JSON + one entry in src/features/i18n/registry.ts; tests enforce identical key sets.
 - Shop data in src/data/seed.ts is the bundled fallback; never alter names/emails/phones (typos like "cashair"/"karm" are intentional).
+- Public page data is read once in the `/$lang` loader via `getPublicData` (publishable key, RLS) wrapped in `loadWithFallback` (3s timeout → bundled seed), so the shop page is never blank.
+- Feedback and scan events are written only by server functions using the service-role client after zod validation, honeypot and hashed rate limits; the public has no insert policies.
