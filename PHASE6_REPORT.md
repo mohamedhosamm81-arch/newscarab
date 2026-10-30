@@ -17,6 +17,10 @@ Neither file was edited or regenerated; SHA-256 checks confirm both unchanged. N
 
 Validation: full `bun run lint` exits **0**, **0 errors / 11 existing fast-refresh warnings**; **79 local tests / 9 files pass** (72 existing plus 7 new boundary tests). This does not mean the protected files conform to Prettier or that warnings are fixed. No manual build/typecheck/full-verify command was run; automated build evidence is checked separately. No hosted calls, account/session creation, setup, migration, email, export, restore or publication occurred. Production records and unused setup were not touched. Unresolved Phase 4 backup/domain/published checks remain open. Rebuild/reinspect any eventual source delivery after these configuration changes; the earlier candidate was point-in-time evidence, not a current deliverable.
 
+### Three-round follow-up
+
+See RELEASE_THREE_ROUNDS.md: final lint and **85 tests** passed three times, **222 disposable SQL assertions** passed three times, and public/locked-setup/sign-in/error pages were checked three times. Owner-key authorization now fails closed before any privileged setup calls; no key configured or owner account created. Chart raw-HTML style injection was replaced with React text. Automated build is OK at 22:58:32Z. Deep scan started before these edits and cannot certify them; two moderate development advisories and 11 non-error fast-refresh warnings remain. Unresolved Phase 4 and real owner/deployment checks remain open; NOT READY is unchanged.
+
 ## 1. Certification matrix
 
 | ID  | Area       | Check                                             | Result                         | Evidence or change                                                                                                                                                                                                                                                                                                                  | Severity if wrong |
@@ -97,7 +101,7 @@ No coverage percentage, Lighthouse score, published SLA or cold-start capacity i
 
 1. **Formatting gate resolved:** exact-path formatting exemptions authorized by owner; full lint passes. Keep seven boundary regression checks and never widen exclusions to maintained source. Protected generator output itself remains unformatted.
 2. **Fresh deployment bundle:** require the platform's actual publish/build artifact and check its size/assets/runtime, not stale dist. Do not publish as a workaround for missing certification.
-3. **First-admin takeover exposure:** completed deep scan reports two critical findings for the public first-admin setup/grant path. Atomicity prevents two winners but does not identify the rightful owner. Preserve the unused setup as requested; do not publish until the owner completes handover or authorizes a separate owner-verification restriction. No finding suppressed or marked fixed.
+3. **First-admin scanner follow-up:** owner-key verification now fails closed before privileged calls, with six new isolated/mock tests. Prior findings are addressed in code but not marked scanner-fixed; current deep scan began before the edits. Owner setup remains unconsumed and requires private key configuration for handover.
 4. **Real owner account/MFA/email and privileged read-back:** intentionally blocked by the unused setup requirement; cannot verify using a fabricated hosted admin.
 5. **Phase 4 domain/backup/published-host/source-export checks:** remain open exactly as requested; no configuration changed to mark them complete.
 6. **Development advisories:** compatible upstream development-tool updates need review; neither a major uuid override nor a guessed dependency fix was used.

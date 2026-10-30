@@ -7,6 +7,7 @@ export { PASSWORD_MIN } from "./access-policy";
 export const bootstrapSchema = z.object({
   email: z.string().trim().email().max(120),
   password: z.string().min(PASSWORD_MIN).max(128),
+  setupKey: z.string().min(32).max(256),
 });
 
 async function adminExists(): Promise<boolean> {
@@ -18,13 +19,16 @@ async function adminExists(): Promise<boolean> {
 
 export const getSetupStatus = createServerFn({ method: "GET" }).handler(async () => {
   try {
-    return { open: !(await adminExists()) };
+    const configured = process.env["ADMIN_SETUP_KEY"];
+    if (!configured || configured.length < 32) return { open: false, locked: true };
+    return { open: !(await adminExists()), locked: false };
   } catch {
-    return { open: false };
+    return { open: false, locked: true };
   }
 });
 
-export type BootstrapResult = { ok: true } | { ok: false; code: "closed" | "invalid" | "server" };
+export type BootstrapResult =
+  { ok: true } | { ok: false; code: "closed" | "invalid" | "server" | "unauthorized" };
 
 /** One-time admin creation: permanently refuses once any admin exists (checked server-side). */
 export const bootstrapAdmin = createServerFn({ method: "POST" })
@@ -33,6 +37,9 @@ export const bootstrapAdmin = createServerFn({ method: "POST" })
     const parsed = bootstrapSchema.safeParse(data);
     if (!parsed.success) return { ok: false, code: "invalid" };
     try {
+      const { authorizeSetupKey } = await import("./setup-authorization");
+      if (!(await authorizeSetupKey(parsed.data.setupKey, process.env["ADMIN_SETUP_KEY"])))
+        return { ok: false, code: "unauthorized" };
       if (await adminExists()) return { ok: false, code: "closed" };
       const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
       const { data: created, error } = await supabaseAdmin.auth.admin.createUser({

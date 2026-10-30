@@ -25,3 +25,4 @@
 - Security headers use one shared wrapper on successful and failed Worker responses, with no-store/noindex on admin and recovery pages; preserve operational error telemetry rather than suppressing failures during cleanup.
 - Incoming server-function POST bodies are byte-bounded before RPC parsing and scan bodies before JSON parsing through the shared request-body helper, so chunked or multibyte input cannot bypass size limits.
 - Formatting checks exempt only protected previewAuthStorage.ts and types.ts via exact paths; semantic ESLint/type checks still include them and maintained integration source keeps formatting enforcement, because generator-owned formatting must not require forbidden edits.
+- First-admin setup fails closed without a server-only owner setup key and verifies its digest before privileged imports or Auth/SQL calls; the permanent database latch still governs one-time use, because atomicity alone does not establish owner identity.

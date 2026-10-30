@@ -54,4 +54,6 @@ Before publishing, note the known-good Lovable version and its schema compatibil
 
 ## Safe verification
 
+First-owner setup now requires server-only `ADMIN_SETUP_KEY` (32+ characters) before any privileged Auth/database calls. Missing configuration fails closed without consuming setup. Configure it only through the secure secrets form and enter it privately in **Owner setup key** at `/admin/setup`; never put it in a browser environment variable or send it in chat. Remove it after successful owner handover. The durable database latch and MFA/password requirements remain unchanged.
+
 `bunx vitest run` checks app rules; `bash tests/auth/run-isolated.sh` checks disposable account-security SQL. `bash tests/load/run-isolated.sh` tests disposable traffic only. The older full Auth E2E command refuses hosted backends. Hosted handover, email delivery, DNS/TLS, backup inventory and published behavior remain owner-only checks; no production-writing test or restore is authorized by this document.
