@@ -71,6 +71,13 @@
       "when": 1793399049638,
       "tag": "0009_admin_handover_password_and_membership",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1793399213636,
+      "tag": "0010_admin_removal_requires_server_reauthentication",
+      "breakpoints": true
     }
   ]
 }

@@ -511,6 +511,10 @@ export type Database = {
         Returns: boolean
       }
       remove_admin: { Args: { _user_id: string }; Returns: boolean }
+      remove_admin_as: {
+        Args: { _actor: string; _user_id: string }
+        Returns: boolean
+      }
     }
     Enums: {
       app_role: "admin"

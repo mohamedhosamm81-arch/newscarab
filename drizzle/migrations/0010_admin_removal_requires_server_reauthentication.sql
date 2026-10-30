@@ -1,0 +1,5 @@
+REVOKE EXECUTE ON FUNCTION public.remove_admin(uuid) FROM authenticated;
+COMMENT ON FUNCTION public.remove_admin(uuid) IS 'DEPRECATED: replaced by service-only remove_admin_as after server MFA and current-password verification';
+CREATE OR REPLACE FUNCTION public.remove_admin_as(_actor uuid,_user_id uuid) RETURNS boolean LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$ BEGIN PERFORM pg_advisory_xact_lock(hashtext('admin_membership')); IF NOT EXISTS(SELECT 1 FROM public.user_roles r JOIN public.admin_access a USING(user_id) WHERE r.user_id=_actor AND role='admin' AND NOT must_change_password) THEN RAISE EXCEPTION 'Forbidden'; END IF; IF NOT EXISTS(SELECT 1 FROM public.user_roles WHERE user_id=_user_id AND role='admin') THEN RETURN false; END IF; IF (SELECT count(*) FROM public.user_roles WHERE role='admin')<=1 THEN RAISE EXCEPTION 'Cannot remove last admin'; END IF; DELETE FROM public.user_roles WHERE user_id=_user_id AND role='admin'; RETURN true; END $$;
+REVOKE ALL ON FUNCTION public.remove_admin_as(uuid,uuid) FROM PUBLIC,anon,authenticated;
+GRANT EXECUTE ON FUNCTION public.remove_admin_as(uuid,uuid) TO service_role;
