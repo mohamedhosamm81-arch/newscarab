@@ -41,7 +41,7 @@ beforeAll(async () => {
   if (se) throw se;
   staffId = s.id;
   const { data: f, error: fe } = await admin.from("feedback")
-    .insert({ branch_id: branchId, staff_id: staffId, rating: 4, category: "service", message: `E2E rating ${RUN_ID}`, language: "en" }).select("id").single();
+    .insert({ branch_id: branchId, staff_id: staffId, rating: 4, category: "praise", message: `E2E rating ${RUN_ID}`, language: "en" }).select("id").single();
   if (fe) throw fe;
   feedbackId = f.id;
 
