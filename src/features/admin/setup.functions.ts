@@ -10,7 +10,10 @@ export const bootstrapSchema = z.object({
 
 async function adminExists(): Promise<boolean> {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  const { count } = await supabaseAdmin.from("user_roles").select("id", { count: "exact", head: true }).eq("role", "admin");
+  const { count } = await supabaseAdmin
+    .from("user_roles")
+    .select("id", { count: "exact", head: true })
+    .eq("role", "admin");
   return (count ?? 0) > 0;
 }
 
@@ -40,7 +43,9 @@ export const bootstrapAdmin = createServerFn({ method: "POST" })
       });
       if (error || !created.user) return { ok: false, code: "invalid" };
       // Atomic claim: a database lock guarantees only the first request ever becomes admin.
-      const { data: claimed, error: claimErr } = await supabaseAdmin.rpc("claim_first_admin", { _user_id: created.user.id });
+      const { data: claimed, error: claimErr } = await supabaseAdmin.rpc("claim_first_admin", {
+        _user_id: created.user.id,
+      });
       if (claimErr || !claimed) {
         await supabaseAdmin.auth.admin.deleteUser(created.user.id);
         return { ok: false, code: claimErr ? "server" : "closed" };

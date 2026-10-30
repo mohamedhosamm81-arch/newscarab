@@ -21,8 +21,12 @@ export function useAdminAuth() {
     const { data: sess } = await supabase.auth.getSession();
     if (!userData.user || !sess.session) return setState({ status: "signed-out" });
     const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
-    if (aal?.nextLevel === "aal2" && aal.currentLevel !== "aal2") return setState({ status: "mfa-required" });
-    const { data: isAdmin } = await supabase.rpc("has_role", { _user_id: userData.user.id, _role: "admin" });
+    if (aal?.nextLevel === "aal2" && aal.currentLevel !== "aal2")
+      return setState({ status: "mfa-required" });
+    const { data: isAdmin } = await supabase.rpc("has_role", {
+      _user_id: userData.user.id,
+      _role: "admin",
+    });
     if (!isAdmin) return setState({ status: "forbidden" });
     setState({ status: "admin", session: sess.session, mfaEnrolled: aal?.nextLevel === "aal2" });
   }, []);
@@ -37,7 +41,13 @@ export function useAdminAuth() {
   useEffect(() => {
     void refresh();
     const { data } = supabase.auth.onAuthStateChange((event) => {
-      if (event === "SIGNED_IN" || event === "SIGNED_OUT" || event === "USER_UPDATED" || event === "MFA_CHALLENGE_VERIFIED") void refresh();
+      if (
+        event === "SIGNED_IN" ||
+        event === "SIGNED_OUT" ||
+        event === "USER_UPDATED" ||
+        event === "MFA_CHALLENGE_VERIFIED"
+      )
+        void refresh();
     });
     return () => data.subscription.unsubscribe();
   }, [refresh]);

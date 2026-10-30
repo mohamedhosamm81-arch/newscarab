@@ -1,6 +1,14 @@
 import type { LinkIcon } from "@/data/seed";
 
-const common = { width: 20, height: 20, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.5, "aria-hidden": true } as const;
+const common = {
+  width: 20,
+  height: 20,
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 1.5,
+  "aria-hidden": true,
+} as const;
 
 export function BrandIcon({ name }: { name: LinkIcon | "mail" }) {
   switch (name) {

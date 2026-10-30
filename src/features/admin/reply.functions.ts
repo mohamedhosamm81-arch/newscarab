@@ -14,7 +14,10 @@ export const draftFeedbackReply = createServerFn({ method: "POST" })
     if (!isAdmin) throw new Error("Forbidden");
 
     const { data: row, error } = await supabase
-      .from("feedback").select("message, language, rating, category, staff:staff_id(name)").eq("id", data.id).single();
+      .from("feedback")
+      .select("message, language, rating, category, staff:staff_id(name)")
+      .eq("id", data.id)
+      .single();
     if (error || !row) throw new Error("Rating not found");
     const lang = LOCALES.find((l) => l.code === row.language);
     const langName = lang ? `${lang.nativeName} (${lang.code})` : row.language;
@@ -34,7 +37,8 @@ export const draftFeedbackReply = createServerFn({ method: "POST" })
         input: `Rating: ${row.rating}/5. Category: ${row.category}.${row.staff?.name ? ` Staff member: ${row.staff.name}.` : ""}\nCustomer message:\n${row.message}`,
       });
       for (const item of res.output ?? []) {
-        if (item.type === "message") for (const c of item.content) if (c.type === "output_text") text += c.text;
+        if (item.type === "message")
+          for (const c of item.content) if (c.type === "output_text") text += c.text;
       }
     } catch (e) {
       console.error("reply draft failed", e instanceof GatewayError ? e.code : e);
@@ -43,7 +47,10 @@ export const draftFeedbackReply = createServerFn({ method: "POST" })
     text = text.trim().slice(0, 2000);
     if (!text) throw new Error("The draft came back empty.");
 
-    const { error: ue } = await supabase.from("feedback").update({ reply_draft: text, reply_status: "draft", reply_approved_at: null }).eq("id", data.id);
+    const { error: ue } = await supabase
+      .from("feedback")
+      .update({ reply_draft: text, reply_status: "draft", reply_approved_at: null })
+      .eq("id", data.id);
     if (ue) throw new Error("Could not save the draft.");
     return { draft: text };
   });

@@ -7,7 +7,8 @@ import { translate } from "@/features/i18n/dictionary";
 import { buildLocaleHref } from "@/features/i18n/LocaleRedirect";
 
 describe("phone", () => {
-  it("converts 01003546917 to +201003546917", () => expect(toInternationalPhone("01003546917")).toBe("+201003546917"));
+  it("converts 01003546917 to +201003546917", () =>
+    expect(toInternationalPhone("01003546917")).toBe("+201003546917"));
   it("builds tel href", () => expect(telHref("01201303801")).toBe("tel:+201201303801"));
   it("rejects invalid numbers", () => {
     expect(toInternationalPhone("12345")).toBeNull();
@@ -16,7 +17,10 @@ describe("phone", () => {
 });
 
 describe("links", () => {
-  it("builds mailto with exact email", () => expect(mailtoHref("ahmed.cashair@newscarab-luxor.com")).toBe("mailto:ahmed.cashair@newscarab-luxor.com"));
+  it("builds mailto with exact email", () =>
+    expect(mailtoHref("ahmed.cashair@newscarab-luxor.com")).toBe(
+      "mailto:ahmed.cashair@newscarab-luxor.com",
+    ));
   it("returns null for missing email", () => expect(mailtoHref(null)).toBeNull());
   it("blocks javascript: and data:", () => {
     expect(safeExternalUrl("javascript:alert(1)")).toBeNull();
@@ -35,17 +39,37 @@ describe("seed data", () => {
   const g = groupStaff(LUXOR_STAFF);
   it("has 22 staff split 3/3/2/13/1", () => {
     expect(LUXOR_STAFF).toHaveLength(22);
-    expect([g.management.length, g.accounting.length, g.cashier.length, g.sales.length, g.delivery.length]).toEqual([3, 3, 2, 13, 1]);
+    expect([
+      g.management.length,
+      g.accounting.length,
+      g.cashier.length,
+      g.sales.length,
+      g.delivery.length,
+    ]).toEqual([3, 3, 2, 13, 1]);
   });
   it("keeps exact sales order", () => {
     expect(g.sales.map((s) => s.name)).toEqual([
-      "Mohamed Turk", "Abdallah Atia", "Ibrahim Ahmed", "Ramadan Abdelsalam", "Taib Farid", "Karam Ibrahim", "Mohamed Selem",
-      "Mahmoud Mansour", "Ashraf Ahmed", "Mona Ahmed", "Azhar Reda", "Zenab Ahmed", "Aya Mahmoud",
+      "Mohamed Turk",
+      "Abdallah Atia",
+      "Ibrahim Ahmed",
+      "Ramadan Abdelsalam",
+      "Taib Farid",
+      "Karam Ibrahim",
+      "Mohamed Selem",
+      "Mahmoud Mansour",
+      "Ashraf Ahmed",
+      "Mona Ahmed",
+      "Azhar Reda",
+      "Zenab Ahmed",
+      "Aya Mahmoud",
     ]);
     expect(g.sales[5]?.email).toBe("karm.salesman@newscarab-luxor.com");
   });
   it("Hesham and Arafa have no email", () => {
-    expect(LUXOR_STAFF.filter((s) => s.email === null).map((s) => s.name)).toEqual(["Hesham Sharara", "Arafa Abdellatef"]);
+    expect(LUXOR_STAFF.filter((s) => s.email === null).map((s) => s.name)).toEqual([
+      "Hesham Sharara",
+      "Arafa Abdellatef",
+    ]);
   });
   it("has 2 links + 3 branches with 2 coming soon", () => {
     expect(LINKS).toHaveLength(2);
@@ -55,10 +79,12 @@ describe("seed data", () => {
 });
 
 describe("i18n", () => {
-  const read = (c: string) => JSON.parse(readFileSync(`src/locales/${c}/common.json`, "utf8")) as Record<string, string>;
+  const read = (c: string) =>
+    JSON.parse(readFileSync(`src/locales/${c}/common.json`, "utf8")) as Record<string, string>;
   const en = read("en");
   const vars = (s: string) => (s.match(/{{\w+}}/g) ?? []).sort().join();
-  it("has 13 locale folders", () => expect(readdirSync("src/locales").sort()).toEqual(LOCALES.map((l) => l.code).sort()));
+  it("has 13 locale folders", () =>
+    expect(readdirSync("src/locales").sort()).toEqual(LOCALES.map((l) => l.code).sort()));
   for (const { code } of LOCALES) {
     it(`${code} matches English keys and placeholders`, () => {
       const d = read(code);
@@ -76,8 +102,10 @@ describe("i18n", () => {
     expect(detectLocale(null, ["sw-KE"])).toBe("en");
     expect(detectLocale("de", ["fr"])).toBe("de");
   });
-  it("falls back to English for missing keys", () => expect(translate({}, "action.call")).toBe("Call"));
-  it("redirect keeps ?src=qr", () => expect(buildLocaleHref("fr", "/branch/luxor", "?src=qr")).toBe("/fr/branch/luxor?src=qr"));
+  it("falls back to English for missing keys", () =>
+    expect(translate({}, "action.call")).toBe("Call"));
+  it("redirect keeps ?src=qr", () =>
+    expect(buildLocaleHref("fr", "/branch/luxor", "?src=qr")).toBe("/fr/branch/luxor?src=qr"));
 });
 
 import { buildFallback, loadWithFallback } from "@/features/shared/public-data";
@@ -98,7 +126,13 @@ describe("fallback + schemas", () => {
     const f = buildFallback(enDict);
     expect([f.links.length, f.branches.length]).toEqual([2, 3]);
   });
-  const base = { branchSlug: "luxor", rating: 5, category: "praise", message: "Lovely", language: "ar" };
+  const base = {
+    branchSlug: "luxor",
+    rating: 5,
+    category: "praise",
+    message: "Lovely",
+    language: "ar",
+  };
   it("accepts valid feedback", () => expect(feedbackSchema.safeParse(base).success).toBe(true));
   it("rejects rating 0, empty message, honeypot, long message", () => {
     expect(feedbackSchema.safeParse({ ...base, rating: 0 }).success).toBe(false);
@@ -106,10 +140,17 @@ describe("fallback + schemas", () => {
     expect(feedbackSchema.safeParse({ ...base, website: "spam" }).success).toBe(false);
     expect(feedbackSchema.safeParse({ ...base, message: "x".repeat(1001) }).success).toBe(false);
   });
-  it("link schema rejects javascript:", () => expect(linkSchema.safeParse({ label: "x", url: "javascript:alert(1)", icon: "website" }).success).toBe(false));
+  it("link schema rejects javascript:", () =>
+    expect(
+      linkSchema.safeParse({ label: "x", url: "javascript:alert(1)", icon: "website" }).success,
+    ).toBe(false));
   it("staff schema validates phone", () => {
-    expect(staffSchema.safeParse({ name: "A", department: "management", phone: "01003546917" }).success).toBe(true);
-    expect(staffSchema.safeParse({ name: "A", department: "management", phone: "123" }).success).toBe(false);
+    expect(
+      staffSchema.safeParse({ name: "A", department: "management", phone: "01003546917" }).success,
+    ).toBe(true);
+    expect(
+      staffSchema.safeParse({ name: "A", department: "management", phone: "123" }).success,
+    ).toBe(false);
   });
   it("rate limit blocks the 6th feedback in an hour", () => {
     expect(isRateLimited(4, 5)).toBe(false);
@@ -131,7 +172,11 @@ import { qrTarget } from "@/features/admin/tabs/QrTab";
 import { toCsv } from "@/lib/csv";
 import { passwordScore } from "@/features/admin/PasswordStrength";
 describe("admin helpers", () => {
-  it("QR encodes unprefixed URL with ?src=qr", () => expect(qrTarget("https://www.newscarab.com", "/luxor")).toBe("https://www.newscarab.com/luxor?src=qr"));
-  it("CSV export neutralizes formulas", () => expect(toCsv(["m"], [["=HYPERLINK(1)"]])).toBe("m\r\n'=HYPERLINK(1)"));
+  it("QR encodes unprefixed URL with ?src=qr", () =>
+    expect(qrTarget("https://www.newscarab.com", "/luxor")).toBe(
+      "https://www.newscarab.com/luxor?src=qr",
+    ));
+  it("CSV export neutralizes formulas", () =>
+    expect(toCsv(["m"], [["=HYPERLINK(1)"]])).toBe("m\r\n'=HYPERLINK(1)"));
   it("password under 12 chars scores 0", () => expect(passwordScore("Ab1!short")).toBe(0));
 });

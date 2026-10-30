@@ -33,7 +33,10 @@ export const scanSchema = z.object({
   path: z.string().max(200),
   source: z.enum(["qr", "direct"]),
   language: localeSchema,
-  branchSlug: z.string().regex(/^[a-z0-9-]{1,40}$/).optional(),
+  branchSlug: z
+    .string()
+    .regex(/^[a-z0-9-]{1,40}$/)
+    .optional(),
 });
 
 export const staffSchema = z.object({
@@ -41,12 +44,22 @@ export const staffSchema = z.object({
   department: z.enum(["management", "accounting", "cashier", "sales", "delivery"]),
   title: z.string().trim().max(80).optional().or(z.literal("")),
   email: z.string().trim().email().max(120).optional().or(z.literal("")),
-  phone: z.string().trim().regex(/^01[0125]\d{8}$/).optional().or(z.literal("")),
+  phone: z
+    .string()
+    .trim()
+    .regex(/^01[0125]\d{8}$/)
+    .optional()
+    .or(z.literal("")),
 });
 
 export const linkSchema = z.object({
   label: z.string().trim().min(1).max(60),
-  url: z.string().trim().url().max(500).refine((u) => u.startsWith("https://"), "https only"),
+  url: z
+    .string()
+    .trim()
+    .url()
+    .max(500)
+    .refine((u) => u.startsWith("https://"), "https only"),
   icon: z.enum(["instagram", "website"]),
 });
 

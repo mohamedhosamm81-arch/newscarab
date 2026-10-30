@@ -23,7 +23,12 @@ function SetupPage() {
     if (password.length < PASSWORD_MIN) return setMsg("Password must be at least 12 characters.");
     const r = await create({ data: { email, password } });
     if (r.ok) setDone(true);
-    else setMsg(r.code === "closed" ? "Setup is closed: an admin already exists." : "Could not create the account. Check the email and password.");
+    else
+      setMsg(
+        r.code === "closed"
+          ? "Setup is closed: an admin already exists."
+          : "Could not create the account. Check the email and password.",
+      );
   }
 
   if (isLoading) return <div className="panel mx-auto h-64 max-w-md animate-pulse" />;
@@ -32,26 +37,53 @@ function SetupPage() {
       {done ? (
         <div className="panel text-center">
           <p className="text-gold">Admin account created.</p>
-          <Link to="/admin" className="btn-gold mt-4">Go to sign in</Link>
+          <Link to="/admin" className="btn-gold mt-4">
+            Go to sign in
+          </Link>
         </div>
       ) : !data?.open ? (
         <div className="panel text-center">
           <p>Setup is closed. An admin account already exists.</p>
-          <Link to="/admin" className="btn-gold mt-4">Go to sign in</Link>
+          <Link to="/admin" className="btn-gold mt-4">
+            Go to sign in
+          </Link>
         </div>
       ) : (
         <form onSubmit={submit} className="panel flex flex-col gap-4">
           <h1 className="text-center text-xl tracking-[0.2em] text-gold uppercase">Create admin</h1>
           <div>
-            <label className="label-gold" htmlFor="s-email">Email</label>
-            <input id="s-email" type="email" className="field" value={email} onChange={(e) => setEmail(e.target.value)} required />
+            <label className="label-gold" htmlFor="s-email">
+              Email
+            </label>
+            <input
+              id="s-email"
+              type="email"
+              className="field"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+            />
           </div>
           <div>
-            <label className="label-gold" htmlFor="s-pass">Password</label>
-            <input id="s-pass" type="password" autoComplete="new-password" className="field" value={password} onChange={(e) => setPassword(e.target.value)} required />
+            <label className="label-gold" htmlFor="s-pass">
+              Password
+            </label>
+            <input
+              id="s-pass"
+              type="password"
+              autoComplete="new-password"
+              className="field"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+            />
             <PasswordStrength value={password} />
           </div>
-          {msg && <p role="alert" className="text-sm text-destructive">{msg}</p>}
+          {msg && (
+            <p role="alert" className="text-sm text-destructive">
+              {msg}
+            </p>
+          )}
           <button className="btn-gold">Create admin account</button>
         </form>
       )}

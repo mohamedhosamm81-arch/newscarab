@@ -4,7 +4,9 @@ export function StaffSearch({ value, onChange }: { value: string; onChange: (v: 
   const { t } = useI18n();
   return (
     <div role="search" className="relative mt-10">
-      <label htmlFor="staff-search" className="sr-only">{t("search.label")}</label>
+      <label htmlFor="staff-search" className="sr-only">
+        {t("search.label")}
+      </label>
       <input
         id="staff-search"
         type="search"
@@ -14,7 +16,12 @@ export function StaffSearch({ value, onChange }: { value: string; onChange: (v: 
         className="w-full border border-gold bg-background/60 py-3 ps-4 pe-12 text-base text-foreground placeholder:text-muted-foreground/70 focus:outline-none focus:shadow-[var(--shadow-gold)]"
       />
       {value && (
-        <button type="button" onClick={() => onChange("")} aria-label={t("search.clear")} className="absolute inset-y-0 end-0 flex w-12 items-center justify-center text-gold">
+        <button
+          type="button"
+          onClick={() => onChange("")}
+          aria-label={t("search.clear")}
+          className="absolute inset-y-0 end-0 flex w-12 items-center justify-center text-gold"
+        >
           ✕
         </button>
       )}

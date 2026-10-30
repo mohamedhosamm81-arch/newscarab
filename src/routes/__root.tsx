@@ -25,10 +25,7 @@ function NotFoundComponent() {
           The page you're looking for doesn't exist or has been moved.
         </p>
         <div className="mt-6">
-          <Link
-            to="/"
-            className="btn-gold"
-          >
+          <Link to="/" className="btn-gold">
             Back to Home
           </Link>
         </div>
@@ -83,7 +80,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "theme-color", content: "#030303" },
       { name: "referrer", content: "strict-origin-when-cross-origin" },
       { title: "New Scarab | Luxury Egyptian Jewellery" },
-      { name: "description", content: "Official links, branches and direct contacts of New Scarab, luxury Egyptian jewellery in Luxor." },
+      {
+        name: "description",
+        content:
+          "Official links, branches and direct contacts of New Scarab, luxury Egyptian jewellery in Luxor.",
+      },
     ],
     links: [
       {

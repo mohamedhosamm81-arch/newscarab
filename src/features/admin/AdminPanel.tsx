@@ -13,11 +13,26 @@ const TABS = {
 } as const;
 type Tab = keyof typeof TABS;
 const LABELS: Record<Tab, string> = {
-  staff: "Staff", branches: "Branches", links: "Links", translations: "Translations", inbox: "Ratings",
-  stats: "Visits", activity: "Activity", security: "Security", qr: "QR code",
+  staff: "Staff",
+  branches: "Branches",
+  links: "Links",
+  translations: "Translations",
+  inbox: "Ratings",
+  stats: "Visits",
+  activity: "Activity",
+  security: "Security",
+  qr: "QR code",
 };
 
-export function AdminPanel({ email, mfaEnrolled, onSignOut }: { email: string; mfaEnrolled: boolean; onSignOut: () => void }) {
+export function AdminPanel({
+  email,
+  mfaEnrolled,
+  onSignOut,
+}: {
+  email: string;
+  mfaEnrolled: boolean;
+  onSignOut: () => void;
+}) {
   const [chosen, setTab] = useState<Tab>("inbox");
   // Data is locked in the database until the authenticator app is verified, so only Security is offered.
   const tab: Tab = mfaEnrolled ? chosen : "security";
@@ -29,7 +44,9 @@ export function AdminPanel({ email, mfaEnrolled, onSignOut }: { email: string; m
         <p className="font-display text-2xl tracking-[0.2em] text-gold">NEW SCARAB · ADMIN</p>
         <div className="flex items-center gap-3 text-sm text-muted-foreground">
           <span>{email}</span>
-          <button className="btn-gold btn-gold-sm w-auto" onClick={onSignOut}>Sign out</button>
+          <button className="btn-gold btn-gold-sm w-auto" onClick={onSignOut}>
+            Sign out
+          </button>
         </div>
       </header>
       {!mfaEnrolled && (
@@ -39,8 +56,12 @@ export function AdminPanel({ email, mfaEnrolled, onSignOut }: { email: string; m
       )}
       <nav aria-label="Admin sections" className="mb-6 flex gap-2 overflow-x-auto pb-2">
         {visible.map((t) => (
-          <button key={t} aria-current={tab === t} onClick={() => setTab(t)}
-            className={`btn-gold btn-gold-sm w-auto shrink-0 ${tab === t ? "bg-gold text-primary-foreground" : ""}`}>
+          <button
+            key={t}
+            aria-current={tab === t}
+            onClick={() => setTab(t)}
+            className={`btn-gold btn-gold-sm w-auto shrink-0 ${tab === t ? "bg-gold text-primary-foreground" : ""}`}
+          >
             {LABELS[t]}
           </button>
         ))}

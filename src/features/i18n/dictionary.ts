@@ -13,7 +13,9 @@ export async function loadDictionary(code: LocaleCode): Promise<Dict> {
 }
 
 function stripEmpty(dict: Partial<Dict>): Partial<Dict> {
-  return Object.fromEntries(Object.entries(dict).filter(([, v]) => typeof v === "string" && v.trim() !== ""));
+  return Object.fromEntries(
+    Object.entries(dict).filter(([, v]) => typeof v === "string" && v.trim() !== ""),
+  );
 }
 
 export function translate(dict: Partial<Dict>, key: TKey, vars?: Record<string, string>): string {

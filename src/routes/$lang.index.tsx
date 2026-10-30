@@ -24,7 +24,13 @@ function Home() {
           const href = safeExternalUrl(link.url);
           if (!href) return null;
           return (
-            <a key={link.id} href={href} target="_blank" rel="noopener noreferrer" className="btn-gold">
+            <a
+              key={link.id}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-gold"
+            >
               <BrandIcon name={link.icon} />
               <span lang={link.translated ? undefined : "en"}>{link.label}</span>
             </a>
@@ -50,10 +56,17 @@ function Home() {
             {b.comingSoon ? (
               <span aria-disabled="true" className="btn-gold flex-col gap-1">
                 {b.name}
-                <span className="text-[0.65rem] tracking-[0.25em] opacity-90">{t("branches.comingSoon")}</span>
+                <span className="text-[0.65rem] tracking-[0.25em] opacity-90">
+                  {t("branches.comingSoon")}
+                </span>
               </span>
             ) : (
-              <Link to="/$lang/branch/$slug" params={{ lang: locale, slug: b.slug }} search={(s) => s} className="btn-gold">
+              <Link
+                to="/$lang/branch/$slug"
+                params={{ lang: locale, slug: b.slug }}
+                search={(s) => s}
+                className="btn-gold"
+              >
                 {b.name}
               </Link>
             )}
