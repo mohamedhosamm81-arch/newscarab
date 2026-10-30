@@ -15,13 +15,16 @@ export const Route = createFileRoute("/api/public/data")({
         const { readPublicSnapshot } = await import("@/features/shared/traffic.server");
         const dict = await loadDictionary(locale.data);
         const data = await loadWithFallback(
-          () => readPublicSnapshot(locale.data), dict, LIMITS.dataTimeoutMs,
+          () => readPublicSnapshot(locale.data),
+          dict,
+          LIMITS.dataTimeoutMs,
         );
         return Response.json(data, {
           headers: {
-            "Cache-Control": data.source === "db"
-              ? "public, max-age=60, s-maxage=60, stale-while-revalidate=120"
-              : "no-store",
+            "Cache-Control":
+              data.source === "db"
+                ? "public, max-age=60, s-maxage=60, stale-while-revalidate=120"
+                : "no-store",
           },
         });
       },
