@@ -2,9 +2,30 @@
 
 Date: 2026-10-30 UTC. Candidate: **1.0.0-rc.1**.
 
-## Verdict: NOT READY
+## Verdict: NOT READY — updated 2026-10-30 23:05 UTC
 
-The safe executable checks pass, but this candidate cannot be certified ready to publish. The formatting-check gate now passes with user-authorized, exact-path protected-file exemptions; the current optimized deployment bundle has not been freshly measured; the completed deep security scan retains critical first-admin takeover findings; and owner-only admin/MFA/email, domain, backup and published-host checks remain unfinished. No publishing was attempted. Phase 4 remains explicitly open.
+All agent-executable checks now pass, including the previously blocking formatting gate. The candidate still cannot be certified ready to publish: every remaining blocker is owner-only — it requires the owner's real admin account, private credentials, domain, backups page or publication decision, none of which may be performed or simulated here. No publishing was attempted. Phase 4 remains explicitly open.
+
+### Completed checks (agent-side, all passing)
+
+- **Formatting gate — RESOLVED:** full lint exits 0 with 0 errors / 11 existing fast-refresh warnings; only the two exact protected generated paths are exempted from formatting (owner-authorized), with 7 regression tests proving maintained source keeps full enforcement. 79 tests passed at gate resolution.
+- **Local test suite — PASS:** **85 tests / 11 files, 0 failures** (rerun 23:00 UTC; 72 original + 7 formatting-boundary + 6 setup-authorization boundary tests).
+- **Disposable database suites — PASS:** 16 handover assertions + 206 RLS-matrix assertions (222 total), run against throwaway local clusters only.
+- **Isolated load — PASS:** 200 concurrent connections p97.5 38 ms, 300-scan burst p95 244.74 ms, 20-rating burst p95 38.06 ms, zero errors; rate-limit race admits exactly 20.
+- **Security posture — PASS within scope:** 0 vulnerabilities in 55 production dependencies; quick database scan clean except two intentional public-read notices; input-size bounding fixed and tested; setup now fails closed without the owner key.
+- **Data preservation — PASS:** production counts identical before/after (0 users/admins/access/latch, 0 feedback, 16 scans, 16 rate-limit rows, 3 branches, 22 staff, 2 links, 162 activity); shop content matches the seed exactly; unused admin setup untouched.
+- **Public UI — PASS locally:** language redirects, canonical/hreflang, narrow-screen and Arabic RTL layouts, private-page headers, 404 behavior verified in browser checks.
+
+### Remaining blockers (owner-only — cannot be done or faked by the agent)
+
+1. **Real first-admin creation at /admin/setup** with the private owner key, then password change and authenticator enrollment on a real device (T04, S04 follow-up).
+2. **Domain, HTTPS and redirect verification** plus published-site headers, sitemap and email return links — requires the owner to publish and configure a domain (O01, O03 — Phase 4, still open).
+3. **Backup inventory** — owner must open the Backups page and confirm the newest UTC snapshot (O02 — Phase 4, still open).
+4. **Staff notification email** — needs an owner-verified sender domain (O06).
+5. **Final acceptance checks** — native-speaker language review, real-phone/keyboard/Lighthouse audit, printed QR scan test, real feedback-to-inbox read-back (P04–P06).
+6. **Fresh deployment bundle measurement** — only the platform's actual publish/build artifact can certify size and runtime (B04).
+
+Two moderate development-chain dependency advisories (S02) and 11 non-error fast-refresh warnings remain as low-severity follow-ups; neither blocks publication.
 
 ### Formatting-check configuration resolved — 2026-10-30 UTC
 
