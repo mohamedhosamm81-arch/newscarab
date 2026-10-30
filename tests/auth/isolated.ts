@@ -38,7 +38,10 @@ try {
   ]) {
     await sql.unsafe(readFileSync(`drizzle/migrations/${file}`, "utf8"));
   }
-  const traffic = readFileSync("drizzle/migrations/0007_qr_traffic_batching_and_atomic_limits.sql", "utf8").split("CREATE EXTENSION IF NOT EXISTS pg_cron")[0];
+  const traffic = readFileSync(
+    "drizzle/migrations/0007_qr_traffic_batching_and_atomic_limits.sql",
+    "utf8",
+  ).split("CREATE EXTENSION IF NOT EXISTS pg_cron")[0];
   if (!traffic) throw new Error("missing traffic migration");
   await sql.unsafe(traffic);
   check((await sql`select public.admin_setup_is_open() open`)[0]?.["open"], true);

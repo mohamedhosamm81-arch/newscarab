@@ -13,11 +13,23 @@ export async function verifyRlsMatrix(
     passed++;
   };
   const publicTables = [
-    "branches", "staff", "links", "site_settings", "branch_translations",
-    "staff_translations", "link_translations", "site_settings_translations",
+    "branches",
+    "staff",
+    "links",
+    "site_settings",
+    "branch_translations",
+    "staff_translations",
+    "link_translations",
+    "site_settings_translations",
   ];
   const privateTables = ["feedback", "scan_events", "rate_limits", "audit_log"];
-  const allTables = [...publicTables, ...privateTables, "user_roles", "admin_access", "admin_setup_state"];
+  const allTables = [
+    ...publicTables,
+    ...privateTables,
+    "user_roles",
+    "admin_access",
+    "admin_setup_state",
+  ];
   const run = async (role: string, id: string, aal: string, query: string) =>
     sql.begin(async (tx) => {
       await tx`select set_config('request.jwt.claim.sub',${id},true),set_config('request.jwt.claims',${JSON.stringify({ aal })},true)`;
@@ -26,7 +38,12 @@ export async function verifyRlsMatrix(
     });
   const rows = (result: unknown[]) => result.length;
   for (const table of allTables) {
-    check((await sql`select relrowsecurity from pg_class where oid=${`public.${table}`}::regclass`)[0]?.["relrowsecurity"], true);
+    check(
+      (
+        await sql`select relrowsecurity from pg_class where oid=${`public.${table}`}::regclass`
+      )[0]?.["relrowsecurity"],
+      true,
+    );
   }
   for (const [role, id, aal] of [
     ["anon", "", "aal1"],
@@ -39,39 +56,66 @@ export async function verifyRlsMatrix(
     }
     for (const table of privateTables) {
       let count = 0;
-      try { count = rows(await run(role, id, aal, `select * from public.${table}`)); }
-      catch (error) { if ((error as { code?: string }).code !== "42501") throw error; }
+      try {
+        count = rows(await run(role, id, aal, `select * from public.${table}`));
+      } catch (error) {
+        if ((error as { code?: string }).code !== "42501") throw error;
+      }
       check(count, 0);
     }
     // Even empty UPDATE/DELETE statements check the table/role authorization.
     // Verify INSERT privilege is absent for anon and RLS rejects non-admin rows.
     let denied = false;
     try {
-      await run(role, id, aal, "insert into public.branches(slug,name) values('rls-forbidden-write','RLS forbidden write')");
+      await run(
+        role,
+        id,
+        aal,
+        "insert into public.branches(slug,name) values('rls-forbidden-write','RLS forbidden write')",
+      );
     } catch (error) {
       if ((error as { code?: string }).code !== "42501") throw error;
       denied = true;
     }
     check(denied, true);
-    const visible = await run(role, id, aal, "select slug from public.branches where not is_active");
+    const visible = await run(
+      role,
+      id,
+      aal,
+      "select slug from public.branches where not is_active",
+    );
     check(visible.length, 0);
   }
   for (const table of [...publicTables, ...privateTables, "user_roles", "admin_access"]) {
-    check(rows(await run("authenticated", adminId, "aal2", `select * from public.${table}`)) > 0, true);
+    check(
+      rows(await run("authenticated", adminId, "aal2", `select * from public.${table}`)) > 0,
+      true,
+    );
   }
-  for (const [role, id] of [["anon", ""], ["authenticated", nonAdminId]]) {
+  for (const [role, id] of [
+    ["anon", ""],
+    ["authenticated", nonAdminId],
+  ]) {
     if (!role || id === undefined) throw new Error("missing role");
     for (const table of ["user_roles", "admin_access", "admin_setup_state"]) {
       let count = 0;
-      try { count = rows(await run(role, id, "aal2", `select * from public.${table}`)); }
-      catch (error) { if ((error as { code?: string }).code !== "42501") throw error; }
+      try {
+        count = rows(await run(role, id, "aal2", `select * from public.${table}`));
+      } catch (error) {
+        if ((error as { code?: string }).code !== "42501") throw error;
+      }
       check(count, 0);
     }
   }
   // Audit immutability also applies to maintenance connections.
-  for (const command of ["update public.audit_log set action='delete'", "delete from public.audit_log"]) {
+  for (const command of [
+    "update public.audit_log set action='delete'",
+    "delete from public.audit_log",
+  ]) {
     let rejected = false;
-    try { await sql.unsafe(command); } catch (error) {
+    try {
+      await sql.unsafe(command);
+    } catch (error) {
       if (!(error instanceof Error) || !error.message.includes("append-only")) throw error;
       rejected = true;
     }
