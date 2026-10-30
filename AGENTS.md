@@ -16,3 +16,4 @@
 - Feedback and scan events are written only by server functions using the service-role client after zod validation, honeypot and hashed rate limits; the public has no insert policies.
 - Admin lives at /admin (ssr:false); it talks to the database with the signed-in browser client so RLS + has_role is the only gate. Admin creation goes through the bootstrapAdmin server fn, which refuses once any admin exists; public sign-up is disabled.
 - Security headers (CSP etc.) are set in src/server.ts; frame-ancestors allows the Lovable editor for previews.
+- Admin end-to-end tests live in e2e/ and run only via `bun run test:e2e` (separate vitest config); they create a temporary admin directly with the service role and a hidden test branch, never via /admin/setup, so the one-time setup is never consumed.
