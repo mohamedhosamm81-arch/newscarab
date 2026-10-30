@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { randomUUID } from "node:crypto";
 import assert from "node:assert/strict";
 import postgres from "postgres";
+import { verifyRlsMatrix } from "./rls-matrix";
 
 // No hosted credentials, email addresses, passwords or Auth users are created.
 const sql = postgres("postgres://lovable@127.0.0.1:55441/postgres", { max: 8 });
@@ -25,6 +26,10 @@ try {
     grant usage on schema auth to anon,authenticated,service_role; grant execute on all functions in schema auth to anon,authenticated,service_role;`);
   for (const file of [
     "0000_core_schema.sql",
+    "0001_seed_shop_data.sql",
+    "0002_remove_tiktok_icon.sql",
+    "0003_feedback_english_translation.sql",
+    "0004_feedback_reply_drafts.sql",
     "0005_admin_settings_fallback_recipient.sql",
     "0006_require_mfa_for_admin_and_atomic_setup.sql",
     "0008_public_policy_mfa_helper_execute.sql",
@@ -33,6 +38,9 @@ try {
   ]) {
     await sql.unsafe(readFileSync(`drizzle/migrations/${file}`, "utf8"));
   }
+  const traffic = readFileSync("drizzle/migrations/0007_qr_traffic_batching_and_atomic_limits.sql", "utf8").split("CREATE EXTENSION IF NOT EXISTS pg_cron")[0];
+  if (!traffic) throw new Error("missing traffic migration");
+  await sql.unsafe(traffic);
   check((await sql`select public.admin_setup_is_open() open`)[0]?.["open"], true);
   const ids = [randomUUID(), randomUUID(), randomUUID(), randomUUID()];
   for (const id of ids) await sql`insert into auth.users(id) values(${id})`;
@@ -52,6 +60,13 @@ try {
   await sql`update public.admin_access set must_change_password=false where user_id=${adminId}`;
   check((await asUser(adminId, "aal1", "select public.is_mfa_admin() ok"))[0]?.["ok"], false);
   check((await asUser(adminId, "aal2", "select public.is_mfa_admin() ok"))[0]?.["ok"], true);
+  const publicBranch = (await sql`select id from public.branches where slug='luxor'`)[0]?.["id"];
+  assert.equal(typeof publicBranch, "string");
+  await sql`insert into public.branches(slug,name,is_active) values('rls-hidden','RLS hidden fixture',false)`;
+  await sql`insert into public.feedback(branch_id,rating,category,message,language) values(${String(publicBranch)},5,'praise','isolated RLS fixture','en')`;
+  await sql`insert into public.scan_events(path,source,language) values('/en','qr','en')`;
+  await sql`insert into public.rate_limits(key_hash,action) values(${"a".repeat(64)},'scan')`;
+  await verifyRlsMatrix(sql, adminId, String(ids[3]));
   check(
     (await asUser(String(ids[2]), "aal2", "select public.is_mfa_admin() ok"))[0]?.["ok"],
     false,

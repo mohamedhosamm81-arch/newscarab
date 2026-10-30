@@ -22,4 +22,4 @@
 - [x] Phase 4 preparation: shared public-origin setting, dynamic sitemap/robots, leaf canonical/OG/hreflang, QR defaults, error/private-page headers, blank .env.example, PRODUCTION.md backup/restore/rollback, 1.0.0-rc.1 CHANGELOG; 68 tests pass, read-only browser checks pass; production rows/setup unchanged
 - [ ] Phase 4 owner-only checks: verified domain + HTTPS/www redirect, latest backup UTC timestamp/inventory, published headers/auth callbacks — blocked by no configured public domain/publication and backup inventory not accessible to agent; managed read-only .gitignore cannot be amended here
 - [x] Phase 5: owner README + full English/Arabic CLIENT_GUIDE with screenshot placeholders, source-matched commands/labels, local verify command and credentials policy; 68 tests pass; production counts/setup unchanged; PHASE5_REPORT.md records evidence; Phase 4 open checks remain open
-- [ ] Phase 6: final certification report + verdict
+- [ ] Phase 6: final certification report + verdict — in progress; safe isolated regression/RLS/load checks only, hosted records/setup preserved; Phase 4 remains open
