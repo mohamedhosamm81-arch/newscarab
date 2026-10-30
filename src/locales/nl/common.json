@@ -61,5 +61,9 @@
   "error.tooLong": "Deze tekst is te lang.",
   "error.rating": "Kies een beoordeling.",
   "error.invalid": "Controleer uw gegevens.",
-  "common.optional": "optioneel"
+  "common.optional": "optioneel",
+  "search.label": "Medewerker zoeken",
+  "search.placeholder": "Naam, afdeling of e-mail",
+  "search.empty": "Geen medewerker gevonden.",
+  "search.clear": "Zoekopdracht wissen"
 }

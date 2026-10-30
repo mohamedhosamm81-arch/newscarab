@@ -61,5 +61,9 @@
   "error.tooLong": "Ten tekst jest za długi.",
   "error.rating": "Prosimy wybrać ocenę.",
   "error.invalid": "Prosimy sprawdzić wprowadzone dane.",
-  "common.optional": "opcjonalnie"
+  "common.optional": "opcjonalnie",
+  "search.label": "Szukaj pracownika",
+  "search.placeholder": "Imię, dział lub e-mail",
+  "search.empty": "Brak pracowników pasujących do wyszukiwania.",
+  "search.clear": "Wyczyść wyszukiwanie"
 }

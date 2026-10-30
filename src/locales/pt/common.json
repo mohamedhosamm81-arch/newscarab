@@ -61,5 +61,9 @@
   "error.tooLong": "Este texto é demasiado longo.",
   "error.rating": "Por favor, escolha uma avaliação.",
   "error.invalid": "Por favor, verifique os seus dados.",
-  "common.optional": "opcional"
+  "common.optional": "opcional",
+  "search.label": "Pesquisar equipa",
+  "search.placeholder": "Nome, área ou e-mail",
+  "search.empty": "Nenhum membro corresponde à sua pesquisa.",
+  "search.clear": "Limpar pesquisa"
 }

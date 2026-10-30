@@ -61,5 +61,9 @@
   "error.tooLong": "This text is too long.",
   "error.rating": "Please choose a rating.",
   "error.invalid": "Please check your entries.",
-  "common.optional": "optional"
+  "common.optional": "optional",
+  "search.label": "Search staff",
+  "search.placeholder": "Search by name, team or email",
+  "search.empty": "No staff member matches your search.",
+  "search.clear": "Clear search"
 }
