@@ -1,29 +1,41 @@
-# Welcome to your Lovable project
+# New Scarab Jewellery — QR digital hub
 
-This project was built with [Lovable](https://lovable.dev).
+Mobile-first site customers open by scanning the QR code in the Luxor shop: official links, branches, staff directory, service rating, and a private admin panel. 13 languages (en, fr, pl, de, pt, es, it, ru, tr, nl, zh, ja, ar; Arabic is right-to-left).
 
-## Build with Lovable
+## Architecture
+- **TanStack Start (React 19 + TypeScript strict) + Tailwind v4**, running on an edge worker. Pages: `/{lang}`, `/{lang}/branch/{slug}`, `/admin`, `/admin/setup`. `/` and `/luxor` redirect to the visitor's language and keep `?src=qr`.
+- **Lovable Cloud** (Postgres + Auth). Row-level security on every table; the public can only read active branches, staff, links, settings and translations. Ratings and visit counts are written only by server functions (validated with zod, honeypot, hashed rate limits: 5 ratings/hour, 60 visits/hour per visitor).
+- `src/features/*` — feature folders (i18n, branch, feedback, admin, shared). `src/locales/{code}/common.json` — interface texts. `src/data/seed.ts` — bundled copy of the shop data, shown if the database is slow (>3 s) or down.
+- Every change made in the admin is recorded by database triggers in an append-only activity log.
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+## Run
+`bun install`, `bun run dev`, `bunx vitest run` (tests).
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+## Create the admin and enable 2-step sign-in
+1. Open `/admin/setup` once and create the admin (password ≥ 12 characters). After that, setup is closed for good. Public sign-up is disabled.
+2. Sign in at `/admin`, open **Security**, and click **Enable authenticator**. Scan the code with an authenticator app. From then on, every sign-in asks for the 6-digit code.
+3. The admin is signed out automatically after 30 minutes of inactivity.
 
-## Development
+## Edit staff, branches, links
+Admin → **Staff**: edit name, title, email, phone; ↑/↓ to reorder; Deactivate hides a person without deleting. Adding an email to someone makes the Email button appear on the public page automatically.
+Admin → **Branches**: edit details, toggle Coming Soon, add a new branch. Admin → **Links**: only `https://` links are accepted.
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+## Languages
+- Admin → **Translations**: edit branch names, addresses, link labels and the subtitle per language (red dot = missing, English is shown instead), and turn languages on/off (English always stays on).
+- Interface texts live in `src/locales/{code}/common.json`. **To add a language:** copy `en/common.json` to a new folder, translate it, and add one entry to `LOCALES` in `src/features/i18n/registry.ts` (code, native name, direction, fonts). Tests check that every file has the same keys.
 
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
+## QR code
+Admin → **QR code**: download PNG or SVG for print. The code points to the unprefixed address (e.g. `https://www.newscarab.com/luxor?src=qr`) so each visitor lands in their own language, and the visit is counted as "QR".
 
-## Built with
+## Custom domain
+Recommended: a subdomain such as `welcome.newscarab.com`. Connect it in Project Settings → Domains, then update the site address in the QR tool and reprint.
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+## Backups and data retention
+Lovable Cloud keeps automatic database backups. Ratings older than 12 months can be removed with **Purge data older than 12 months** in the Ratings tab. Rate-limit records are deleted automatically after 24 hours. Visit counts contain no personal data and no cookies.
+
+## Security notes
+- Admin rights live in a separate roles table, checked by the database (`has_role`); hiding the admin page is not the protection — row-level security is.
+- The service-role key is server-only. Server errors return codes, never internals.
+- Links accept only `https://`; `javascript:`/`data:` are rejected at save time and at display time. CSV exports neutralise spreadsheet formulas. No raw HTML rendering anywhere.
+- Response headers: Content-Security-Policy, Referrer-Policy, X-Content-Type-Options, Permissions-Policy, HSTS. `frame-ancestors` allows the Lovable editor so the preview keeps working; tighten it to `'none'` if you stop editing in Lovable.
+- Leaked-password check is on; signed-in password changes require the current password.

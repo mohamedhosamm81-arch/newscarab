@@ -126,3 +126,12 @@ describe("staff search", () => {
     expect(matchesStaff("  ", ["x"])).toBe(true);
   });
 });
+
+import { qrTarget } from "@/features/admin/tabs/QrTab";
+import { toCsv } from "@/lib/csv";
+import { passwordScore } from "@/features/admin/PasswordStrength";
+describe("admin helpers", () => {
+  it("QR encodes unprefixed URL with ?src=qr", () => expect(qrTarget("https://www.newscarab.com", "/luxor")).toBe("https://www.newscarab.com/luxor?src=qr"));
+  it("CSV export neutralizes formulas", () => expect(toCsv(["m"], [["=HYPERLINK(1)"]])).toBe("m\r\n'=HYPERLINK(1)"));
+  it("password under 12 chars scores 0", () => expect(passwordScore("Ab1!short")).toBe(0));
+});
