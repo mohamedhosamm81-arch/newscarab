@@ -1,5 +1,6 @@
 import { Ltr } from "@/components/brand";
-import type { Department, StaffMember } from "@/data/seed";
+import type { Department } from "@/data/seed";
+import type { PublicStaff } from "@/features/shared/public-data";
 import { useI18n } from "@/features/i18n/context";
 import { mailtoHref, telHref } from "@/lib/contact";
 
@@ -11,17 +12,18 @@ const TITLE_KEY = {
   delivery: "title.delivery",
 } as const satisfies Record<Department, string | null>;
 
-export function StaffCard({ member }: { member: StaffMember }) {
+export function StaffCard({ member }: { member: PublicStaff }) {
   const { t } = useI18n();
   const mail = mailtoHref(member.email);
   const tel = member.phone ? telHref(member.phone) : null;
   const titleKey = TITLE_KEY[member.department];
+  const title = member.title ?? (titleKey ? t(titleKey) : null);
   return (
     <li className="border border-border bg-card/60 p-4">
       <p className="font-display text-base tracking-wider text-foreground" lang="en">
         {member.name}
       </p>
-      {titleKey && <p className="mt-1 text-xs tracking-[0.2em] text-muted-foreground uppercase">{t(titleKey)}</p>}
+      {title && <p className="mt-1 text-xs tracking-[0.2em] text-muted-foreground uppercase">{title}</p>}
       {member.phone && (
         <p className="mt-2 text-sm text-gold-soft">
           <Ltr>{member.phone}</Ltr>

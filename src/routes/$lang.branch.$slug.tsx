@@ -1,25 +1,26 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, getRouteApi, Link, notFound } from "@tanstack/react-router";
 import { Ltr, SectionHeading } from "@/components/brand";
 import { BackArrow, BrandIcon } from "@/components/icons";
-import { BRANCHES, DEPARTMENTS, LUXOR_STAFF, groupStaff } from "@/data/seed";
+import { DEPARTMENTS } from "@/data/seed";
 import { StaffCard } from "@/features/branch/StaffCard";
+import { FeedbackForm } from "@/features/feedback/FeedbackForm";
 import { useI18n } from "@/features/i18n/context";
 import { LanguageSwitcher } from "@/features/i18n/LanguageSwitcher";
 import { mailtoHref } from "@/lib/contact";
 
+const langRoute = getRouteApi("/$lang");
+
 export const Route = createFileRoute("/$lang/branch/$slug")({
-  loader: ({ params }) => {
-    const branch = BRANCHES.find((b) => b.slug === params.slug && b.isActive && !b.comingSoon);
-    if (!branch) throw notFound();
-    return { branch };
-  },
   component: BranchPage,
 });
 
 function BranchPage() {
-  const { branch } = Route.useLoaderData();
+  const { slug } = Route.useParams();
+  const { data } = langRoute.useLoaderData();
   const { t, locale } = useI18n();
-  const groups = groupStaff(LUXOR_STAFF);
+  const branch = data.branches.find((b) => b.slug === slug && !b.comingSoon);
+  if (!branch) throw notFound();
+  const staff = data.staffByBranch[slug] ?? [];
   const mail = mailtoHref(branch.email);
   return (
     <>
@@ -28,11 +29,13 @@ function BranchPage() {
         {t("branch.back")}
       </Link>
       <header className="fade-up mt-10 text-center">
-        <h1 className="text-gold-gradient text-3xl tracking-[0.15em] uppercase">{t(branch.nameKey)}</h1>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          <span aria-hidden="true">📍 </span>
-          {t("branch.luxorAddress")}
-        </p>
+        <h1 className="text-gold-gradient text-3xl tracking-[0.15em] uppercase">{branch.name}</h1>
+        {branch.address && (
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+            <span aria-hidden="true">📍 </span>
+            {branch.address}
+          </p>
+        )}
       </header>
       {mail && branch.email && (
         <a href={mail} className="btn-gold mt-6 flex-col gap-1">
@@ -45,16 +48,21 @@ function BranchPage() {
           </span>
         </a>
       )}
-      {DEPARTMENTS.map((dept) => (
-        <section key={dept} aria-labelledby={`dept-${dept}`}>
-          <SectionHeading id={`dept-${dept}`}>{t(`dept.${dept}`)}</SectionHeading>
-          <ul className="flex flex-col gap-3">
-            {groups[dept].map((m) => (
-              <StaffCard key={m.name} member={m} />
-            ))}
-          </ul>
-        </section>
-      ))}
+      {DEPARTMENTS.map((dept) => {
+        const members = staff.filter((m) => m.department === dept);
+        if (members.length === 0) return null;
+        return (
+          <section key={dept} aria-labelledby={`dept-${dept}`}>
+            <SectionHeading id={`dept-${dept}`}>{t(`dept.${dept}`)}</SectionHeading>
+            <ul className="flex flex-col gap-3">
+              {members.map((m) => (
+                <StaffCard key={m.id ?? m.name} member={m} />
+              ))}
+            </ul>
+          </section>
+        );
+      })}
+      <FeedbackForm branchSlug={slug} staff={staff} />
       <LanguageSwitcher />
     </>
   );
