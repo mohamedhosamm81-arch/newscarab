@@ -61,5 +61,9 @@
   "error.tooLong": "Este texto es demasiado largo.",
   "error.rating": "Elija una valoración.",
   "error.invalid": "Revise sus datos.",
-  "common.optional": "opcional"
+  "common.optional": "opcional",
+  "search.label": "Buscar personal",
+  "search.placeholder": "Nombre, área o correo",
+  "search.empty": "Ningún miembro coincide con su búsqueda.",
+  "search.clear": "Borrar búsqueda"
 }

@@ -15,6 +15,13 @@
       "when": 1793395670371,
       "tag": "0001_seed_shop_data",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1793396021552,
+      "tag": "0002_remove_tiktok_icon",
+      "breakpoints": true
     }
   ]
 }

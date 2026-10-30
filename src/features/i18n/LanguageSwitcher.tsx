@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { useLocation, useNavigate } from "@tanstack/react-router";
+import { getRouteApi, useLocation, useNavigate } from "@tanstack/react-router";
+
+const langRoute = getRouteApi("/$lang");
 import { GlobeIcon } from "@/components/icons";
 import { useI18n } from "./context";
 import { LOCALES, getLocale, saveLocale, type LocaleCode } from "./registry";
@@ -10,6 +12,8 @@ export function LanguageSwitcher() {
   const panelRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
   const location = useLocation();
+  const { data } = langRoute.useLoaderData();
+  const visible = LOCALES.filter((l) => l.code === "en" || data.enabledLocales.length === 0 || data.enabledLocales.includes(l.code));
 
   useEffect(() => {
     if (!open) return;
@@ -52,7 +56,7 @@ export function LanguageSwitcher() {
           >
             <h2 className="mb-4 text-center text-sm tracking-[0.2em] text-gold uppercase">{t("lang.choose")}</h2>
             <ul className="grid grid-cols-2 gap-2">
-              {LOCALES.map((l) => (
+              {visible.map((l) => (
                 <li key={l.code}>
                   <button
                     type="button"

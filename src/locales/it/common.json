@@ -61,5 +61,9 @@
   "error.tooLong": "Questo testo è troppo lungo.",
   "error.rating": "La preghiamo di scegliere una valutazione.",
   "error.invalid": "La preghiamo di verificare i dati inseriti.",
-  "common.optional": "facoltativo"
+  "common.optional": "facoltativo",
+  "search.label": "Cerca nel team",
+  "search.placeholder": "Nome, reparto o e-mail",
+  "search.empty": "Nessun membro corrisponde alla ricerca.",
+  "search.clear": "Cancella ricerca"
 }

@@ -61,5 +61,9 @@
   "error.tooLong": "Ce texte est trop long.",
   "error.rating": "Veuillez choisir une note.",
   "error.invalid": "Veuillez vérifier vos informations.",
-  "common.optional": "facultatif"
+  "common.optional": "facultatif",
+  "search.label": "Rechercher un membre",
+  "search.placeholder": "Nom, service ou e-mail",
+  "search.empty": "Aucun membre ne correspond à votre recherche.",
+  "search.clear": "Effacer la recherche"
 }

@@ -61,5 +61,9 @@
   "error.tooLong": "هذا النص طويل جدًا.",
   "error.rating": "يرجى اختيار تقييم.",
   "error.invalid": "يرجى مراجعة البيانات المدخلة.",
-  "common.optional": "اختياري"
+  "common.optional": "اختياري",
+  "search.label": "ابحث عن موظف",
+  "search.placeholder": "الاسم أو القسم أو البريد",
+  "search.empty": "لا يوجد موظف مطابق لبحثك.",
+  "search.clear": "مسح البحث"
 }

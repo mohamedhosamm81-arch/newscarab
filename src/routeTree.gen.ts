@@ -11,8 +11,11 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as LangRouteImport } from './routes/$lang'
+import { Route as AdminRouteImport } from './routes/admin'
 import { Route as LuxorRouteImport } from './routes/luxor'
 import { Route as LangIndexRouteImport } from './routes/$lang.index'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminSetupRouteImport } from './routes/admin.setup'
 import { Route as LangBranchSlugRouteImport } from './routes/$lang.branch.$slug'
 
 const IndexRoute = IndexRouteImport.update({
@@ -25,6 +28,11 @@ const LangRoute = LangRouteImport.update({
   path: '/$lang',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LuxorRoute = LuxorRouteImport.update({
   id: '/luxor',
   path: '/luxor',
@@ -35,6 +43,16 @@ const LangIndexRoute = LangIndexRouteImport.update({
   path: '/',
   getParentRoute: () => LangRoute,
 } as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminSetupRoute = AdminSetupRouteImport.update({
+  id: '/setup',
+  path: '/setup',
+  getParentRoute: () => AdminRoute,
+} as any)
 const LangBranchSlugRoute = LangBranchSlugRouteImport.update({
   id: '/branch/$slug',
   path: '/branch/$slug',
@@ -44,35 +62,67 @@ const LangBranchSlugRoute = LangBranchSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$lang': typeof LangRouteWithChildren
+  '/admin': typeof AdminRouteWithChildren
   '/luxor': typeof LuxorRoute
+  '/admin/setup': typeof AdminSetupRoute
   '/$lang/': typeof LangIndexRoute
+  '/admin/': typeof AdminIndexRoute
   '/$lang/branch/$slug': typeof LangBranchSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/luxor': typeof LuxorRoute
+  '/admin/setup': typeof AdminSetupRoute
   '/$lang': typeof LangIndexRoute
+  '/admin': typeof AdminIndexRoute
   '/$lang/branch/$slug': typeof LangBranchSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/$lang': typeof LangRouteWithChildren
+  '/admin': typeof AdminRouteWithChildren
   '/luxor': typeof LuxorRoute
+  '/admin/setup': typeof AdminSetupRoute
   '/$lang/': typeof LangIndexRoute
+  '/admin/': typeof AdminIndexRoute
   '/$lang/branch/$slug': typeof LangBranchSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/$lang' | '/luxor' | '/$lang/' | '/$lang/branch/$slug'
+  fullPaths:
+    | '/'
+    | '/$lang'
+    | '/admin'
+    | '/luxor'
+    | '/admin/setup'
+    | '/$lang/'
+    | '/admin/'
+    | '/$lang/branch/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/luxor' | '/$lang' | '/$lang/branch/$slug'
-  id: '__root__' | '/' | '/$lang' | '/luxor' | '/$lang/' | '/$lang/branch/$slug'
+  to:
+    | '/'
+    | '/luxor'
+    | '/admin/setup'
+    | '/$lang'
+    | '/admin'
+    | '/$lang/branch/$slug'
+  id:
+    | '__root__'
+    | '/'
+    | '/$lang'
+    | '/admin'
+    | '/luxor'
+    | '/admin/setup'
+    | '/$lang/'
+    | '/admin/'
+    | '/$lang/branch/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   LangRoute: typeof LangRouteWithChildren
+  AdminRoute: typeof AdminRouteWithChildren
   LuxorRoute: typeof LuxorRoute
 }
 
@@ -92,6 +142,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LangRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/luxor': {
       id: '/luxor'
       path: '/luxor'
@@ -105,6 +162,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/$lang/'
       preLoaderRoute: typeof LangIndexRouteImport
       parentRoute: typeof LangRoute
+    }
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/setup': {
+      id: '/admin/setup'
+      path: '/setup'
+      fullPath: '/admin/setup'
+      preLoaderRoute: typeof AdminSetupRouteImport
+      parentRoute: typeof AdminRoute
     }
     '/$lang/branch/$slug': {
       id: '/$lang/branch/$slug'
@@ -128,9 +199,22 @@ const LangRouteChildren: LangRouteChildren = {
 
 const LangRouteWithChildren = LangRoute._addFileChildren(LangRouteChildren)
 
+interface AdminRouteChildren {
+  AdminSetupRoute: typeof AdminSetupRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminSetupRoute: AdminSetupRoute,
+  AdminIndexRoute: AdminIndexRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   LangRoute: LangRouteWithChildren,
+  AdminRoute: AdminRouteWithChildren,
   LuxorRoute: LuxorRoute,
 }
 export const routeTree = rootRouteImport

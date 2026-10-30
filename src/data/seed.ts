@@ -2,7 +2,7 @@
 export const DEPARTMENTS = ["management", "accounting", "cashier", "sales", "delivery"] as const;
 export type Department = (typeof DEPARTMENTS)[number];
 
-export type LinkIcon = "instagram" | "tiktok" | "website";
+export type LinkIcon = "instagram" | "website";
 export interface SiteLink {
   id: string;
   label: string;
@@ -31,7 +31,6 @@ export const COMPANY_EMAIL = "Newscarabjewelery@newscarab.com";
 
 export const LINKS: readonly SiteLink[] = [
   { id: "instagram", label: "Instagram", labelKey: null, url: "https://www.instagram.com/newscarab", icon: "instagram" },
-  { id: "tiktok", label: "TikTok", labelKey: null, url: "https://vt.tiktok.com/ZSgt3kkrL/", icon: "tiktok" },
   { id: "website", label: "Website", labelKey: "links.website", url: "https://www.newscarab.com", icon: "website" },
 ];
 

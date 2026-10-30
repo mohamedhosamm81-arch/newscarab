@@ -1,4 +1,4 @@
-import { createFileRoute, notFound, Outlet } from "@tanstack/react-router";
+import { createFileRoute, notFound, Outlet, redirect } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { I18nProvider } from "@/features/i18n/context";
 import { loadDictionary } from "@/features/i18n/dictionary";
@@ -11,7 +11,7 @@ import { useScanTracking } from "@/features/shared/useScanTracking";
 const SITE = "https://www.newscarab.com";
 
 export const Route = createFileRoute("/$lang")({
-  loader: async ({ params, context }) => {
+  loader: async ({ params, context, location }) => {
     if (!isLocale(params.lang)) throw notFound();
     const locale = params.lang;
     const dict = await loadDictionary(locale);
@@ -20,6 +20,9 @@ export const Route = createFileRoute("/$lang")({
       queryFn: () => loadWithFallback(() => getPublicData({ data: { locale } }), dict, LIMITS.dataTimeoutMs),
       staleTime: 60_000,
     });
+    if (locale !== "en" && data.enabledLocales.length > 0 && !data.enabledLocales.includes(locale)) {
+      throw redirect({ href: location.href.replace(`/${locale}`, "/en"), replace: true });
+    }
     return { locale, dict, data };
   },
   head: ({ loaderData, params }) => {

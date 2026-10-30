@@ -61,5 +61,9 @@
   "error.tooLong": "Bu metin çok uzun.",
   "error.rating": "Lütfen bir puan seçin.",
   "error.invalid": "Lütfen bilgilerinizi kontrol edin.",
-  "common.optional": "isteğe bağlı"
+  "common.optional": "isteğe bağlı",
+  "search.label": "Personel ara",
+  "search.placeholder": "Ad, birim veya e-posta",
+  "search.empty": "Aramanızla eşleşen personel yok.",
+  "search.clear": "Aramayı temizle"
 }

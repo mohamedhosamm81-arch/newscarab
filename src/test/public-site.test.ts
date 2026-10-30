@@ -47,8 +47,9 @@ describe("seed data", () => {
   it("Hesham and Arafa have no email", () => {
     expect(LUXOR_STAFF.filter((s) => s.email === null).map((s) => s.name)).toEqual(["Hesham Sharara", "Arafa Abdellatef"]);
   });
-  it("has 3 links + 3 branches with 2 coming soon", () => {
-    expect(LINKS).toHaveLength(3);
+  it("has 2 links + 3 branches with 2 coming soon", () => {
+    expect(LINKS).toHaveLength(2);
+    expect(LINKS.some((l) => l.url.includes("tiktok"))).toBe(false);
     expect(BRANCHES.filter((b) => b.comingSoon)).toHaveLength(2);
   });
 });
@@ -95,7 +96,7 @@ describe("fallback + schemas", () => {
   });
   it("fallback has 3 links and 3 branches", () => {
     const f = buildFallback(enDict);
-    expect([f.links.length, f.branches.length]).toEqual([3, 3]);
+    expect([f.links.length, f.branches.length]).toEqual([2, 3]);
   });
   const base = { branchSlug: "luxor", rating: 5, category: "praise", message: "Lovely", language: "ar" };
   it("accepts valid feedback", () => expect(feedbackSchema.safeParse(base).success).toBe(true));
@@ -114,4 +115,23 @@ describe("fallback + schemas", () => {
     expect(isRateLimited(4, 5)).toBe(false);
     expect(isRateLimited(5, 5)).toBe(true);
   });
+});
+
+import { matchesStaff } from "@/features/branch/StaffSearch";
+describe("staff search", () => {
+  it("matches name, email and team case-insensitively", () => {
+    expect(matchesStaff("karm", ["Karam Ibrahim", "karm.salesman@newscarab-luxor.com"])).toBe(true);
+    expect(matchesStaff("SALES", ["Mona Ahmed", null, "Sales"])).toBe(true);
+    expect(matchesStaff("zzz", ["Mona Ahmed"])).toBe(false);
+    expect(matchesStaff("  ", ["x"])).toBe(true);
+  });
+});
+
+import { qrTarget } from "@/features/admin/tabs/QrTab";
+import { toCsv } from "@/lib/csv";
+import { passwordScore } from "@/features/admin/PasswordStrength";
+describe("admin helpers", () => {
+  it("QR encodes unprefixed URL with ?src=qr", () => expect(qrTarget("https://www.newscarab.com", "/luxor")).toBe("https://www.newscarab.com/luxor?src=qr"));
+  it("CSV export neutralizes formulas", () => expect(toCsv(["m"], [["=HYPERLINK(1)"]])).toBe("m\r\n'=HYPERLINK(1)"));
+  it("password under 12 chars scores 0", () => expect(passwordScore("Ab1!short")).toBe(0));
 });
