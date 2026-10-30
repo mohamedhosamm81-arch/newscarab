@@ -16,7 +16,8 @@
 
 ## Release-engineer brief (uploaded, 6 phases)
 - [x] Three-round release follow-up: setup fails closed with owner-key authorization before privileged calls; raw HTML chart injection removed; final lint/85 tests pass three times, disposable 222 SQL assertions pass three times, UI checked three times, isolated load passes; protected files unchanged; see RELEASE_THREE_ROUNDS.md
-- [ ] Release owner-key/account handover: privately configure ADMIN_SETUP_KEY, then owner creates account/MFA when ready; setup remains unused and locked until key configuration
+- [x] Release owner-key configuration: secure form confirmed ADMIN_SETUP_KEY saved encrypted; no value read or disclosed
+- [ ] Release account handover: owner creates account and completes password/MFA when ready; setup remains unused, successful valid-key flow unverified
 - [ ] Release dependency notices: two moderate development-chain advisories blocked by parent ranges; compatible bun audit fix fixed zero, no unsafe cross-major override applied
 - [x] Phase 1: full re-audit (deep scan complete: unclaimed admin setup still flagged; owner handover remains open)
 - [x] Phase 2: concurrency & scalability — batched public read, caching, delayed beacon, atomic visitor limits, scheduled cleanup, indexes/pagination, SQL stats, isolated 200-connection + 300-scan + 20-rating tests passed; tests/load/README.md records results and unverified hosted capacity
