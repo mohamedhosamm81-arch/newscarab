@@ -6,3 +6,6 @@ pnpm-lock.yaml
 package-lock.json
 bun.lock
 routeTree.gen.ts
+# Protected generator-owned files; maintained integration source remains checked.
+/src/integrations/supabase/previewAuthStorage.ts
+/src/integrations/supabase/types.ts
