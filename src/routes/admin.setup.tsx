@@ -4,6 +4,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { useState, type FormEvent } from "react";
 import { bootstrapAdmin, getSetupStatus, PASSWORD_MIN } from "@/features/admin/setup.functions";
 import { PasswordStrength } from "@/features/admin/PasswordStrength";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/admin/setup")({
   head: () => ({
@@ -26,20 +27,29 @@ function SetupPage() {
   const { data, isLoading } = useQuery({ queryKey: ["setup-status"], queryFn: () => status() });
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [setupKey, setSetupKey] = useState("");
+  const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
   const [done, setDone] = useState(false);
 
   async function submit(e: FormEvent) {
     e.preventDefault();
+    if (busy) return;
     if (password.length < PASSWORD_MIN) return setMsg("Password must be at least 12 characters.");
-    const r = await create({ data: { email, password } });
-    if (r.ok) setDone(true);
-    else
-      setMsg(
-        r.code === "closed"
-          ? "Setup is closed: an admin already exists."
-          : "Could not create the account. Check the email and password.",
-      );
+    setBusy(true);
+    setMsg(null);
+    try {
+      const r = await create({ data: { email, password, setupKey } });
+      if (r.ok) {
+        setPassword("");
+        setSetupKey("");
+        setDone(true);
+      } else setMsg(r.code === "closed" ? "Setup is closed." : "Could not create the account. Check your details and owner setup key.");
+    } catch {
+      setMsg("Could not create the account. Please try again.");
+    } finally {
+      setBusy(false);
+    }
   }
 
   if (isLoading) return <div className="panel mx-auto h-64 max-w-md animate-pulse" />;
@@ -54,7 +64,7 @@ function SetupPage() {
         </div>
       ) : !data?.open ? (
         <div className="panel text-center">
-          <p>Setup is closed. An admin account already exists.</p>
+          <p>{data?.locked ? "Owner setup is locked." : "Setup is closed. An admin account already exists."}</p>
           <Link to="/admin" className="btn-gold mt-4">
             Go to sign in
           </Link>
@@ -62,6 +72,10 @@ function SetupPage() {
       ) : (
         <form onSubmit={submit} className="panel flex flex-col gap-4">
           <h1 className="text-center text-xl tracking-[0.2em] text-gold uppercase">Create admin</h1>
+          <div>
+            <label className="label-gold" htmlFor="s-key">Owner setup key</label>
+            <input id="s-key" type="password" autoComplete="off" className="field" value={setupKey} onChange={(e) => setSetupKey(e.target.value)} minLength={32} maxLength={256} required />
+          </div>
           <div>
             <label className="label-gold" htmlFor="s-email">
               Email
@@ -95,7 +109,7 @@ function SetupPage() {
               {msg}
             </p>
           )}
-          <button className="btn-gold">Create admin account</button>
+          <Button type="submit" className="btn-gold" disabled={busy}>{busy ? "Creating…" : "Create admin account"}</Button>
         </form>
       )}
     </div>

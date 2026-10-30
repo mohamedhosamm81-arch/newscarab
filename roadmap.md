@@ -15,6 +15,7 @@
 - [ ] Phases 1,3-7 + final report (continue in later turns)
 
 ## Release-engineer brief (uploaded, 6 phases)
+- [ ] Three-round release follow-up: secure unused setup without creating users, inspect remaining code/dependencies, run three local lint/test + disposable SQL checks and read-only UI verification; retain owner-only release blockers
 - [x] Phase 1: full re-audit (deep scan complete: unclaimed admin setup still flagged; owner handover remains open)
 - [x] Phase 2: concurrency & scalability — batched public read, caching, delayed beacon, atomic visitor limits, scheduled cleanup, indexes/pagination, SQL stats, isolated 200-connection + 300-scan + 20-rating tests passed; tests/load/README.md records results and unverified hosted capacity
 - [x] Phase 3 implementation: server-side password-change gate, MFA steps, reset page, reauthenticated invitations/removal, permanent setup latch; 60 unit/UI tests + 16 disposable database assertions pass; production rows and unused setup preserved
