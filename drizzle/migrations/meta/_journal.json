@@ -64,6 +64,13 @@
       "when": 1793398641691,
       "tag": "0008_public_policy_mfa_helper_execute",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1793399049638,
+      "tag": "0009_admin_handover_password_and_membership",
+      "breakpoints": true
     }
   ]
 }

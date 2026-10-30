@@ -14,6 +14,24 @@ export type Database = {
   }
   public: {
     Tables: {
+      admin_access: {
+        Row: {
+          created_at: string
+          must_change_password: boolean
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          must_change_password?: boolean
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          must_change_password?: boolean
+          user_id?: string
+        }
+        Relationships: []
+      }
       admin_settings: {
         Row: {
           key: string
@@ -29,6 +47,21 @@ export type Database = {
           key?: string
           updated_at?: string
           value?: string
+        }
+        Relationships: []
+      }
+      admin_setup_state: {
+        Row: {
+          claimed: boolean
+          id: boolean
+        }
+        Insert: {
+          claimed?: boolean
+          id?: boolean
+        }
+        Update: {
+          claimed?: boolean
+          id?: boolean
         }
         Relationships: []
       }
@@ -445,6 +478,8 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      admin_password_change_required: { Args: never; Returns: boolean }
+      admin_setup_is_open: { Args: never; Returns: boolean }
       claim_first_admin: { Args: { _user_id: string }; Returns: boolean }
       consume_visitor_limit: {
         Args: { _action: string; _key: string; _limit: number }
@@ -452,6 +487,10 @@ export type Database = {
       }
       get_public_snapshot: { Args: { _locale: string }; Returns: Json }
       get_visit_stats: { Args: never; Returns: Json }
+      grant_additional_admin: {
+        Args: { _actor: string; _user_id: string }
+        Returns: boolean
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -471,6 +510,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      remove_admin: { Args: { _user_id: string }; Returns: boolean }
     }
     Enums: {
       app_role: "admin"
