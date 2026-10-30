@@ -109,7 +109,13 @@ describe("i18n", () => {
 });
 
 import { buildFallback, loadWithFallback } from "@/features/shared/public-data";
-import { feedbackSchema, isRateLimited, linkSchema, staffSchema } from "@/features/shared/schemas";
+import {
+  feedbackSchema,
+  isRateLimited,
+  linkSchema,
+  staffSchema,
+  LIMITS,
+} from "@/features/shared/schemas";
 import enDict from "@/locales/en/common.json";
 
 describe("fallback + schemas", () => {
@@ -152,9 +158,15 @@ describe("fallback + schemas", () => {
       staffSchema.safeParse({ name: "A", department: "management", phone: "123" }).success,
     ).toBe(false);
   });
-  it("rate limit blocks the 6th feedback in an hour", () => {
-    expect(isRateLimited(4, 5)).toBe(false);
-    expect(isRateLimited(5, 5)).toBe(true);
+  it("rate limit allows 20 feedback entries and blocks the 21st", () => {
+    expect(LIMITS.feedbackPerHour).toBe(20);
+    expect(isRateLimited(19, LIMITS.feedbackPerHour)).toBe(false);
+    expect(isRateLimited(20, LIMITS.feedbackPerHour)).toBe(true);
+  });
+  it("rate limit allows 300 scans and blocks the 301st", () => {
+    expect(LIMITS.scansPerHour).toBe(300);
+    expect(isRateLimited(299, LIMITS.scansPerHour)).toBe(false);
+    expect(isRateLimited(300, LIMITS.scansPerHour)).toBe(true);
   });
 });
 

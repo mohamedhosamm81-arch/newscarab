@@ -4,12 +4,15 @@ Mobile-first site customers open by scanning the QR code in the Luxor shop: offi
 
 ## Architecture
 - **TanStack Start (React 19 + TypeScript strict) + Tailwind v4**, running on an edge worker. Pages: `/{lang}`, `/{lang}/branch/{slug}`, `/admin`, `/admin/setup`. `/` and `/luxor` redirect to the visitor's language and keep `?src=qr`.
-- **Lovable Cloud** (Postgres + Auth). Row-level security on every table; the public can only read active branches, staff, links, settings and translations. Ratings and visit counts are written only by server functions (validated with zod, honeypot, hashed rate limits: 5 ratings/hour, 60 visits/hour per visitor).
+- **Lovable Cloud** (Postgres + Auth). Row-level security on every table; the public can only read active branches, staff, links, settings and translations. Ratings use a validated server function; visits use a delayed same-origin beacon. Atomic hashed rate limits allow 20 ratings/hour and 300 visits/hour per visitor; random browser IDs separate customers on shared Wi-Fi.
 - `src/features/*` — feature folders (i18n, branch, feedback, admin, shared). `src/locales/{code}/common.json` — interface texts. `src/data/seed.ts` — bundled copy of the shop data, shown if the database is slow (>3 s) or down.
 - Every change made in the admin is recorded by database triggers in an append-only activity log.
 
 ## Run
 `bun install`, `bun run dev`, `bunx vitest run` (tests).
+
+## Load testing
+Run `bash tests/load/run-isolated.sh` with local PostgreSQL binaries installed. It creates and destroys a disposable local database and never calls production setup or writes production rows. See [safe commands, results and capacity caveats](tests/load/README.md). Published hosting capacity has not been load-tested.
 
 ## Create the admin and enable 2-step sign-in
 1. Open `/admin/setup` once and create the admin (password ≥ 12 characters). After that, setup is closed for good. Public sign-up is disabled.

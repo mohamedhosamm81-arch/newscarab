@@ -1,4 +1,5 @@
-import { createFileRoute, getRouteApi, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { usePublicData } from "@/features/shared/usePublicData";
 import { Ltr, SectionHeading } from "@/components/brand";
 import { BackArrow, BrandIcon } from "@/components/icons";
 import { DEPARTMENTS } from "@/data/seed";
@@ -10,21 +11,35 @@ import { useI18n } from "@/features/i18n/context";
 import { LanguageSwitcher } from "@/features/i18n/LanguageSwitcher";
 import { mailtoHref } from "@/lib/contact";
 
-const langRoute = getRouteApi("/$lang");
-
 export const Route = createFileRoute("/$lang/branch/$slug")({
+  head: ({ params }) => ({
+    meta: [
+      { title: `New Scarab Jewellery | ${params.slug} Team` },
+      {
+        name: "description",
+        content: `Contact the New Scarab ${params.slug} team and share your rating.`,
+      },
+      { property: "og:title", content: `New Scarab Jewellery | ${params.slug} Team` },
+      {
+        property: "og:description",
+        content: `Contact the New Scarab ${params.slug} team and share your rating.`,
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   component: BranchPage,
 });
 
 function BranchPage() {
   const { slug } = Route.useParams();
-  const { data } = langRoute.useLoaderData();
+  const data = usePublicData();
+  const [query, setQuery] = useState("");
   const { t, locale } = useI18n();
   const branch = data.branches.find((b) => b.slug === slug && !b.comingSoon);
   if (!branch) throw notFound();
   const staff = data.staffByBranch[slug] ?? [];
   const mail = mailtoHref(branch.email);
-  const [query, setQuery] = useState("");
   let shown = 0;
   return (
     <>

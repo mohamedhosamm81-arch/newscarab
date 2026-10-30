@@ -1,37 +1,31 @@
 import { useQuery } from "@tanstack/react-query";
-import { db, useBranches } from "../api";
+import { db } from "../api";
 
 const DAY = 864e5;
 
 export default function StatsTab() {
-  const { data: branches } = useBranches();
   const { data, isLoading } = useQuery({
     queryKey: ["admin", "scans"],
     queryFn: async () => {
-      const since = new Date(Date.now() - 30 * DAY).toISOString();
-      const { data, error } = await db
-        .from("scan_events")
-        .select("branch_id, source, language, created_at")
-        .gte("created_at", since)
-        .limit(10000);
+      const { data, error } = await db.rpc("get_visit_stats");
       if (error) throw error;
-      return data;
+      return data as unknown as {
+        today: number;
+        week: number;
+        month: number;
+        qr: number;
+        days: { d: string; n: number }[];
+        branches: [string, number][];
+        sources: [string, number][];
+        languages: [string, number][];
+      };
     },
   });
   if (isLoading || !data) return <div className="panel h-64 animate-pulse" />;
   const now = Date.now();
-  const startToday = new Date();
-  startToday.setHours(0, 0, 0, 0);
-  type Row = { branch_id: string | null; created_at: string; language: string; source: string };
-  const count = (fn: (r: Row) => boolean) => data.filter(fn).length;
-  const group = (key: (r: Row) => string) => {
-    const m = new Map<string, number>();
-    data.forEach((r) => m.set(key(r), (m.get(key(r)) ?? 0) + 1));
-    return [...m.entries()].sort((a, b) => b[1] - a[1]);
-  };
   const days = Array.from({ length: 30 }, (_, i) => {
     const d = new Date(now - (29 - i) * DAY).toISOString().slice(0, 10);
-    return { d, n: count((r) => r.created_at.slice(0, 10) === d) };
+    return { d, n: data.days.find((x) => x.d === d)?.n ?? 0 };
   });
   const max = Math.max(1, ...days.map((x) => x.n));
   const nf = new Intl.NumberFormat("en");
@@ -40,10 +34,10 @@ export default function StatsTab() {
     <div className="flex flex-col gap-4">
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {[
-          ["Today", count((r) => new Date(r.created_at) >= startToday)],
-          ["7 days", count((r) => now - Date.parse(r.created_at) < 7 * DAY)],
-          ["30 days", data.length],
-          ["From QR", count((r) => r.source === "qr")],
+          ["Today", data.today],
+          ["7 days", data.week],
+          ["30 days", data.month],
+          ["From QR", data.qr],
         ].map(([l, n]) => (
           <div key={l} className="panel text-center">
             <p className="text-3xl text-gold">{nf.format(Number(n))}</p>
@@ -66,9 +60,9 @@ export default function StatsTab() {
       </div>
       <div className="grid gap-3 sm:grid-cols-3">
         {[
-          ["By branch", group((r) => branches?.find((b) => b.id === r.branch_id)?.name ?? "Home")],
-          ["QR vs direct", group((r) => r.source)],
-          ["By language", group((r) => r.language)],
+          ["By branch", data.branches],
+          ["QR vs direct", data.sources],
+          ["By language", data.languages],
         ].map(([title, rows]) => (
           <div key={title as string} className="panel">
             <p className="label-gold">{title as string}</p>

@@ -4,6 +4,20 @@ import { LoginForm, MfaChallenge } from "@/features/admin/LoginForm";
 import { AdminPanel } from "@/features/admin/AdminPanel";
 
 export const Route = createFileRoute("/admin/")({
+  head: () => ({
+    meta: [
+      { title: "New Scarab | Admin Inbox & Management" },
+      { name: "description", content: "Secure New Scarab team management and ratings inbox." },
+      { property: "og:title", content: "New Scarab | Admin Inbox & Management" },
+      {
+        property: "og:description",
+        content: "Secure New Scarab team management and ratings inbox.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+      { name: "robots", content: "noindex, nofollow" },
+    ],
+  }),
   component: AdminHome,
 });
 

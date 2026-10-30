@@ -1,19 +1,31 @@
-import { createFileRoute, getRouteApi, Link } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { usePublicData } from "@/features/shared/usePublicData";
 import { Ltr, SectionHeading, Wordmark } from "@/components/brand";
 import { BrandIcon } from "@/components/icons";
 import { useI18n } from "@/features/i18n/context";
 import { LanguageSwitcher } from "@/features/i18n/LanguageSwitcher";
 import { mailtoHref, safeExternalUrl } from "@/lib/contact";
 
-const langRoute = getRouteApi("/$lang");
-
 export const Route = createFileRoute("/$lang/")({
+  head: () => ({
+    meta: [
+      { title: "New Scarab Jewellery | Branches & Contacts" },
+      { name: "description", content: "Find New Scarab Jewellery branches and contact our team." },
+      { property: "og:title", content: "New Scarab Jewellery | Branches & Contacts" },
+      {
+        property: "og:description",
+        content: "Find New Scarab Jewellery branches and contact our team.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   component: Home,
 });
 
 function Home() {
   const { t, locale } = useI18n();
-  const { data } = langRoute.useLoaderData();
+  const data = usePublicData();
   const companyMail = mailtoHref(data.companyEmail);
   return (
     <>

@@ -6,6 +6,17 @@ import { bootstrapAdmin, getSetupStatus, PASSWORD_MIN } from "@/features/admin/s
 import { PasswordStrength } from "@/features/admin/PasswordStrength";
 
 export const Route = createFileRoute("/admin/setup")({
+  head: () => ({
+    meta: [
+      { title: "New Scarab | First Admin Setup" },
+      { name: "description", content: "One-time owner account setup for New Scarab." },
+      { property: "og:title", content: "New Scarab | First Admin Setup" },
+      { property: "og:description", content: "One-time owner account setup for New Scarab." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+      { name: "robots", content: "noindex, nofollow" },
+    ],
+  }),
   component: SetupPage,
 });
 
