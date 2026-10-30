@@ -47,7 +47,7 @@ export const staffSchema = z.object({
 export const linkSchema = z.object({
   label: z.string().trim().min(1).max(60),
   url: z.string().trim().url().max(500).refine((u) => u.startsWith("https://"), "https only"),
-  icon: z.enum(["instagram", "tiktok", "website"]),
+  icon: z.enum(["instagram", "website"]),
 });
 
 /** Pure sliding-window check used by the server rate limiter. */
