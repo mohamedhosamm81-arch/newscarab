@@ -66,7 +66,12 @@ export async function verifyRlsMatrix(
     for (const table of [...publicTables, ...privateTables]) {
       let inserted = false;
       try {
-        await run(role, id, aal, `insert into public.${table} overriding system value select * from public.${table} limit 1 returning *`);
+        await run(
+          role,
+          id,
+          aal,
+          `insert into public.${table} overriding system value select * from public.${table} limit 1 returning *`,
+        );
         inserted = true;
       } catch (error) {
         if ((error as { code?: string }).code !== "42501") throw error;
