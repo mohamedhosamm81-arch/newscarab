@@ -18,8 +18,8 @@ export const FEEDBACK_CATEGORIES = ["praise", "feedback", "complaint"] as const;
 /** Single source of truth for feedback: used by the form and the server handler. Messages are translation keys. */
 export const feedbackSchema = z.object({
   branchSlug: z.string().regex(/^[a-z0-9-]{1,40}$/),
-  rating: z.number({ invalid_type_error: "error.rating" }).int().min(1, "error.rating").max(5, "error.rating"),
-  category: z.enum(FEEDBACK_CATEGORIES, { errorMap: () => ({ message: "error.required" }) }),
+  rating: z.number({ error: "error.rating" }).int().min(1, "error.rating").max(5, "error.rating"),
+  category: z.enum(FEEDBACK_CATEGORIES, { error: "error.required" }),
   message: z.string().trim().min(1, "error.required").max(LIMITS.messageMax, "error.tooLong"),
   contact: z.string().trim().max(LIMITS.contactMax, "error.tooLong").optional().or(z.literal("")),
   staffId: z.string().uuid().optional().or(z.literal("")),
