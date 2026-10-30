@@ -181,3 +181,28 @@ html[lang="ja"] { --font-heading: "Noto Serif JP", "Hiragino Mincho ProN", serif
 @media (prefers-reduced-motion: reduce) {
   *, *::before { animation: none !important; transition: none !important; }
 }
+
+@utility field {
+  width: 100%;
+  border: 1px solid var(--border);
+  background: color-mix(in oklab, var(--background) 60%, transparent);
+  padding: 0.7rem 0.8rem;
+  font-size: 1rem;
+  color: var(--foreground);
+  &:focus { border-color: var(--gold); outline: none; }
+}
+
+@utility label-gold {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+@utility panel {
+  border: 1px solid var(--border);
+  background: color-mix(in oklab, var(--card) 70%, transparent);
+  padding: 1rem;
+}
