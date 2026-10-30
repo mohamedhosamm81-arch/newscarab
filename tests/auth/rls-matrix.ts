@@ -64,6 +64,14 @@ export async function verifyRlsMatrix(
       check(count, 0);
     }
     for (const table of [...publicTables, ...privateTables]) {
+      let inserted = false;
+      try {
+        await run(role, id, aal, `insert into public.${table} overriding system value select * from public.${table} limit 1 returning *`);
+        inserted = true;
+      } catch (error) {
+        if ((error as { code?: string }).code !== "42501") throw error;
+      }
+      check(inserted, false);
       for (const operation of ["update", "delete"]) {
         const query =
           operation === "delete"
@@ -107,6 +115,11 @@ export async function verifyRlsMatrix(
       true,
     );
   }
+  await sql`update public.admin_access set must_change_password=true where user_id=${adminId}`;
+  for (const table of privateTables) {
+    check(rows(await run("authenticated", adminId, "aal2", `select * from public.${table}`)), 0);
+  }
+  await sql`update public.admin_access set must_change_password=false where user_id=${adminId}`;
   for (const [role, id] of [
     ["anon", ""],
     ["authenticated", nonAdminId],
