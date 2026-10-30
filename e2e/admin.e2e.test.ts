@@ -96,7 +96,7 @@ describe("admin end-to-end", () => {
   it("edits a staff member and saves it to the database", async () => {
     await page.getByRole("button", { name: "Staff", exact: true }).click();
     await page.getByLabel("Branch").selectOption(branchId);
-    const name = page.locator(`#${CSS.escape(staffId)}-name`);
+    const name = page.locator(`[id="${staffId}-name"]`);
     await name.waitFor();
     await name.fill("E2E Edited Name");
     await page.locator("li", { has: name }).getByRole("button", { name: "Save" }).click();
@@ -104,7 +104,7 @@ describe("admin end-to-end", () => {
   }, 30_000);
 
   it("rejects an invalid phone number without saving", async () => {
-    const phone = page.locator(`#${CSS.escape(staffId)}-phone`);
+    const phone = page.locator(`[id="${staffId}-phone"]`);
     await phone.fill("12345");
     await page.locator("li", { has: phone }).getByRole("button", { name: "Save" }).click();
     await page.getByText("phone: invalid").waitFor();
