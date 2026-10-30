@@ -23,6 +23,8 @@ export function LoginForm() {
         await supabase.auth.resetPasswordForEmail(email, {
           redirectTo: `${window.location.origin}/reset-password`,
         });
+      } catch {
+        // Same response for unknown addresses and delivery failures prevents enumeration.
       } finally {
         setBusy(false);
         setResetMessage(

@@ -4,8 +4,8 @@ export const IDLE_LOGOUT_MS = 30 * 60 * 1000;
 export function adminAccessStep(
   isAdmin: boolean,
   mustChange: boolean,
-  current: string | undefined,
-  next: string | undefined,
+  current: string | null | undefined,
+  next: string | null | undefined,
 ) {
   if (!isAdmin) return "forbidden";
   if (mustChange) return "password-required";

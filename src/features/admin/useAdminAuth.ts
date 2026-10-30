@@ -55,7 +55,7 @@ export function useAdminAuth() {
         event === "USER_UPDATED" ||
         event === "MFA_CHALLENGE_VERIFIED"
       )
-        void refresh();
+        setTimeout(() => void refresh(), 0);
     });
     return () => data.subscription.unsubscribe();
   }, [refresh]);
