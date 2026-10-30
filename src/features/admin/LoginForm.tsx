@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { Button } from "@/components/ui/button";
 
 const MAX_ATTEMPTS = 5;
 const LOCKOUT_MS = 60_000;
@@ -11,9 +12,27 @@ export function LoginForm() {
   const [fails, setFails] = useState(0);
   const [lockedUntil, setLockedUntil] = useState(0);
   const [busy, setBusy] = useState(false);
+  const [resetMode, setResetMode] = useState(false);
+  const [resetMessage, setResetMessage] = useState("");
 
   async function submit(e: FormEvent) {
     e.preventDefault();
+    if (resetMode) {
+      setBusy(true);
+      try {
+        await supabase.auth.resetPasswordForEmail(email, {
+          redirectTo: `${window.location.origin}/reset-password`,
+        });
+      } catch {
+        // Same response for unknown addresses and delivery failures prevents enumeration.
+      } finally {
+        setBusy(false);
+        setResetMessage(
+          "If this address has an account, a password-reset email will arrive shortly.",
+        );
+      }
+      return;
+    }
     if (Date.now() < lockedUntil) return setError("Too many attempts. Please wait a minute.");
     setBusy(true);
     const { error: err } = await supabase.auth.signInWithPassword({ email, password });
@@ -31,7 +50,9 @@ export function LoginForm() {
 
   return (
     <form onSubmit={submit} className="panel flex flex-col gap-4">
-      <h1 className="text-center text-xl tracking-[0.2em] text-gold uppercase">Admin sign in</h1>
+      <h1 className="text-center text-xl tracking-[0.2em] text-gold uppercase">
+        {resetMode ? "Reset password" : "Admin sign in"}
+      </h1>
       <div>
         <label className="label-gold" htmlFor="a-email">
           Email
@@ -46,28 +67,47 @@ export function LoginForm() {
           required
         />
       </div>
-      <div>
-        <label className="label-gold" htmlFor="a-pass">
-          Password
-        </label>
-        <input
-          id="a-pass"
-          type="password"
-          autoComplete="current-password"
-          className="field"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          required
-        />
-      </div>
+      {!resetMode && (
+        <div>
+          <label className="label-gold" htmlFor="a-pass">
+            Password
+          </label>
+          <input
+            id="a-pass"
+            type="password"
+            autoComplete="current-password"
+            className="field"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
+        </div>
+      )}
       {error && (
         <p role="alert" className="text-sm text-destructive">
           {error}
         </p>
       )}
-      <button className="btn-gold" disabled={busy}>
-        {busy ? "Signing in…" : "Sign in"}
-      </button>
+      {resetMessage && (
+        <p role="status" className="text-sm">
+          {resetMessage}
+        </p>
+      )}
+      <Button type="submit" className="btn-gold" disabled={busy}>
+        {busy ? "Please wait…" : resetMode ? "Send reset email" : "Sign in"}
+      </Button>
+      <Button
+        type="button"
+        variant="link"
+        onClick={() => {
+          setResetMode(!resetMode);
+          setError(null);
+          setResetMessage("");
+          setPassword("");
+        }}
+      >
+        {resetMode ? "Back to sign in" : "Forgot password?"}
+      </Button>
     </form>
   );
 }

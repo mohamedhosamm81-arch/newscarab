@@ -1,5 +1,5 @@
 /**
- * End-to-end admin tests against the running app and real backend, using isolated, throw-away data.
+ * End-to-end admin tests against a disposable local Auth backend only.
  *
  * Isolation rules:
  *  - A temporary admin user is created directly (NOT via /admin/setup), so the one-time setup is never consumed.
@@ -43,6 +43,10 @@ beforeAll(async () => {
   userId = u.user.id;
   const { error: re } = await admin.from("user_roles").insert({ user_id: userId, role: "admin" });
   if (re) throw re;
+  const { error: accessError } = await admin
+    .from("admin_access")
+    .insert({ user_id: userId, must_change_password: false });
+  if (accessError) throw accessError;
 
   const { data: b, error: be } = await admin
     .from("branches")
@@ -112,6 +116,7 @@ afterAll(async () => {
   if (feedbackId) await admin.from("feedback").delete().eq("id", feedbackId);
   if (staffId) await admin.from("staff").delete().eq("id", staffId);
   if (branchId) await admin.from("branches").delete().eq("id", branchId);
+  if (userId) await admin.from("admin_access").delete().eq("user_id", userId);
   if (userId) await admin.auth.admin.deleteUser(userId); // cascades the admin role
 }, 30_000);
 
