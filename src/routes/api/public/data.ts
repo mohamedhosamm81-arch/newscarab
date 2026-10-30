@@ -1,5 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { localeSchema } from "@/features/shared/schemas";
+import { loadDictionary } from "@/features/i18n/dictionary";
+import { loadWithFallback } from "@/features/shared/public-data";
+import { LIMITS } from "@/features/shared/schemas";
 
 export const Route = createFileRoute("/api/public/data")({
   server: {
@@ -10,15 +13,15 @@ export const Route = createFileRoute("/api/public/data")({
         );
         if (!locale.success) return Response.json({ error: "invalid locale" }, { status: 400 });
         const { readPublicSnapshot } = await import("@/features/shared/traffic.server");
-        const data = await readPublicSnapshot(locale.data);
-        if (!data)
-          return Response.json(
-            { error: "temporarily unavailable" },
-            { status: 503, headers: { "Cache-Control": "no-store" } },
-          );
+        const dict = await loadDictionary(locale.data);
+        const data = await loadWithFallback(
+          () => readPublicSnapshot(locale.data), dict, LIMITS.dataTimeoutMs,
+        );
         return Response.json(data, {
           headers: {
-            "Cache-Control": "public, max-age=60, s-maxage=60, stale-while-revalidate=120",
+            "Cache-Control": data.source === "db"
+              ? "public, max-age=60, s-maxage=60, stale-while-revalidate=120"
+              : "no-store",
           },
         });
       },
