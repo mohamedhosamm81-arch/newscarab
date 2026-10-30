@@ -141,6 +141,22 @@ describe("admin end-to-end", () => {
     await card.getByRole("button", { name: "Copy" }).waitFor();
   }, 60_000);
 
+  it("saves a private fallback recipient for ratings", async () => {
+    const before = (await admin.from("admin_settings").select("value").eq("key", "rating_fallback_email").maybeSingle()).data?.value ?? null;
+    try {
+      await page.getByLabel("Fallback recipient for ratings").fill("not-an-email");
+      await page.locator("div.panel", { has: page.getByLabel("Fallback recipient for ratings") }).getByRole("button", { name: "Save" }).click();
+      await page.getByText("Please enter a valid email address.").waitFor();
+      await page.getByLabel("Fallback recipient for ratings").fill(`${RUN_ID}@example.com`);
+      await page.locator("div.panel", { has: page.getByLabel("Fallback recipient for ratings") }).getByRole("button", { name: "Save" }).click();
+      await expect.poll(async () => (await admin.from("admin_settings").select("value").eq("key", "rating_fallback_email").maybeSingle()).data?.value, { timeout: 10_000 }).toBe(`${RUN_ID}@example.com`);
+      expect((await anonClient().from("admin_settings").select("value")).data ?? []).toHaveLength(0);
+    } finally {
+      if (before === null) await admin.from("admin_settings").delete().eq("key", "rating_fallback_email");
+      else await admin.from("admin_settings").upsert({ key: "rating_fallback_email", value: before });
+    }
+  }, 30_000);
+
   it("records the edit in the activity log with the admin as actor", async () => {
     const { data } = await admin.from("audit_log").select("action, table_name, row_id, changed_fields, actor_id").eq("row_id", staffId).eq("action", "update");
     expect(data?.some((r) => r.actor_id === userId && r.table_name === "staff" && r.changed_fields?.includes("name"))).toBe(true);
