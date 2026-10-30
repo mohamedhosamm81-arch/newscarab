@@ -68,7 +68,7 @@ export async function verifyRlsMatrix(
         const query =
           operation === "delete"
             ? `delete from public.${table} returning *`
-            : `update public.${table} set ${table.startsWith("site_settings") || table === "admin_settings" ? "key=key" : "id=id"} returning *`;
+            : `update public.${table} set ${table.startsWith("site_settings") || table === "admin_settings" ? "key=key" : table === "rate_limits" || table === "audit_log" ? "created_at=created_at" : "id=id"} returning *`;
         let changed = 0;
         try {
           changed = rows(await run(role, id, aal, query));
