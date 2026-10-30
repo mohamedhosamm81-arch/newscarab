@@ -89,13 +89,13 @@ Both wrappers refuse an occupied loopback port and destroy their temporary datab
 
 All examples in `.env.example` are deliberately blank. Cloud injects managed connection settings. Do not edit generated `.env` or integration clients, paste keys into chat, or put a privileged key in a browser variable.
 
-| Name | Purpose / ownership |
-| --- | --- |
-| `VITE_SITE_URL` | Owner-approved HTTPS origin only: no path, query or credentials. Public metadata/search/QR default. Blank uses relative/request-origin metadata. |
-| `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, `VITE_SUPABASE_PROJECT_ID` | Generated public browser configuration supplied by Cloud; identifiers are not admin credentials. |
-| `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SERVICE_ROLE_KEY` | Managed server-only connection configuration. The privileged credential is not available for owner retrieval; never export it into source. |
-| `LOVABLE_CRON_SECRET`, `LOVABLE_CRON_SECRET_PREVIOUS` | Optional integration-managed scheduler credentials; keep private. |
-| `E2E_APP_URL` | Optional app target for a disposable local account-test environment; backend must be loopback. |
+| Name                                                                             | Purpose / ownership                                                                                                                              |
+| -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `VITE_SITE_URL`                                                                  | Owner-approved HTTPS origin only: no path, query or credentials. Public metadata/search/QR default. Blank uses relative/request-origin metadata. |
+| `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, `VITE_SUPABASE_PROJECT_ID` | Generated public browser configuration supplied by Cloud; identifiers are not admin credentials.                                                 |
+| `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SERVICE_ROLE_KEY`          | Managed server-only connection configuration. The privileged credential is not available for owner retrieval; never export it into source.       |
+| `LOVABLE_CRON_SECRET`, `LOVABLE_CRON_SECRET_PREVIOUS`                            | Optional integration-managed scheduler credentials; keep private.                                                                                |
+| `E2E_APP_URL`                                                                    | Optional app target for a disposable local account-test environment; backend must be loopback.                                                   |
 
 Exclude working environment/secret files, dependencies, generated output and repository metadata from source handovers; retain the blank `.env.example`. Historical secret absence is **NOT VERIFIABLE** from this documentation pass. Existing managed ignore-file limitations remain open; see PRODUCTION.md.
 
@@ -113,7 +113,7 @@ Detailed checks and cautions: [PRODUCTION.md](PRODUCTION.md). Domain/backup/publ
 
 These steps are **owner-only**, not test instructions:
 
-1. Open `[SITE ORIGIN]/admin/setup` when ready to secure the shop account. Enter your own real email and a password of at least 12 characters, then **Create admin**. Setup closes permanently after the first successful claim, including if accounts are later removed.
+1. Open `[SITE ORIGIN]/admin/setup` when ready to secure the shop account. Enter your own real email and a password of at least 12 characters, then **Create admin account**. Setup closes permanently after the first successful claim, including if accounts are later removed.
 2. Open `[ADMIN URL]` (the complete address ending in `/admin`) and **Sign in**. Complete **Step 1 · Change your password** using a different password of at least 12 characters. Data remains locked until the change succeeds.
 3. Complete **Step 2 · Enable your authenticator**: **Enable authenticator**, scan the code privately in an authenticator app, enter its six-digit code and **Confirm**. Never photograph/share the enrollment QR, password or codes in chat or these documents.
 4. Sign out and back in, confirming the authenticator prompt. Sessions end after 30 minutes of inactivity and sign-out clears private cached data.

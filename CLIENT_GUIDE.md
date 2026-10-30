@@ -14,13 +14,13 @@ Never share passwords, authenticator codes or a picture of the authenticator set
 
 Open `[ADMIN URL]` in your browser. Enter your own email and password received separately through a private handover, or the details you created yourself. Choose **Sign in**.
 
-For the first owner only: when ready, open `[SITE ORIGIN]/admin/setup`, enter your email and a password with at least 12 characters, then **Create admin**. This page closes permanently after the first account is created. Do not use it for additional accounts or recovery.
+For the first owner only: when ready, open `[SITE ORIGIN]/admin/setup`, enter your email and a password with at least 12 characters, then **Create admin account**. This page closes permanently after the first account is created. Do not use it for additional accounts or recovery.
 
 **[Screenshot placeholder: sign-in page, blank Email and Password fields and Sign in button.]**
 
 ### 2. Change your first password
 
-At **Step 1 · Change your password**, follow the form, enter your current password and choose a different new password of at least 12 characters. Confirm it and choose **Change password**. The shop pages remain locked until this succeeds. Keep the password privately, not in this guide or a chat.
+At **Step 1 · Change your password**, follow the form, enter your current password and choose a different new password of at least 12 characters. Confirm it and choose **Update password**. The shop pages remain locked until this succeeds. Keep the password privately, not in this guide or a chat.
 
 **[Screenshot placeholder: first password-change form with every password field empty.]**
 
@@ -130,13 +130,13 @@ For backups, ask the owner to check Cloud Backups and record the latest backup t
 
 افتح <bdi dir="ltr">[ADMIN URL]</bdi> في المتصفح. أدخل بريدك وكلمة المرور اللذين تسلمتهما بشكل منفصل وآمن، أو بيانات الحساب التي أنشأتها بنفسك. اضغط **Sign in** «تسجيل الدخول».
 
-لصاحب الحساب الأول فقط: عندما تكون مستعدًا، افتح <bdi dir="ltr">[SITE ORIGIN]/admin/setup</bdi>، وأدخل بريدك وكلمة مرور لا تقل عن ١٢ حرفًا أو رمزًا، ثم اضغط **Create admin** «إنشاء مدير». تُغلق صفحة الإعداد نهائيًا بعد إنشاء الحساب الأول. لا تستخدمها لإضافة مدير آخر أو لاستعادة الدخول.
+لصاحب الحساب الأول فقط: عندما تكون مستعدًا، افتح <bdi dir="ltr">[SITE ORIGIN]/admin/setup</bdi>، وأدخل بريدك وكلمة مرور لا تقل عن ١٢ حرفًا أو رمزًا، ثم اضغط **Create admin account** «إنشاء حساب مدير». تُغلق صفحة الإعداد نهائيًا بعد إنشاء الحساب الأول. لا تستخدمها لإضافة مدير آخر أو لاستعادة الدخول.
 
 **[مكان صورة: صفحة تسجيل الدخول، مع حقلي البريد وكلمة المرور فارغين وزر Sign in ظاهر.]**
 
 ### ٢. تغيير كلمة المرور الأولى
 
-عند ظهور **Step 1 · Change your password** «الخطوة الأولى: تغيير كلمة المرور»، اتبع النموذج وأدخل كلمة المرور الحالية، ثم اختر كلمة مرور جديدة مختلفة لا تقل عن ١٢ حرفًا أو رمزًا. أكدها واضغط **Change password** «تغيير كلمة المرور». تظل بيانات الإدارة محمية حتى تنجح هذه الخطوة. احفظ كلمة المرور بشكل خاص، وليس في هذا الدليل أو المحادثة.
+عند ظهور **Step 1 · Change your password** «الخطوة الأولى: تغيير كلمة المرور»، اتبع النموذج وأدخل كلمة المرور الحالية، ثم اختر كلمة مرور جديدة مختلفة لا تقل عن ١٢ حرفًا أو رمزًا. أكدها واضغط **Update password** «تحديث كلمة المرور». تظل بيانات الإدارة محمية حتى تنجح هذه الخطوة. احفظ كلمة المرور بشكل خاص، وليس في هذا الدليل أو المحادثة.
 
 **[مكان صورة: نموذج تغيير كلمة المرور الأولى، وجميع حقول كلمات المرور فارغة.]**
 
