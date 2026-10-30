@@ -80,6 +80,9 @@ async function run() {
   await fetch("http://127.0.0.1:55440/public");
   for (const connections of [20, 100, 200]) {
     const r = await autocannon({ url: "http://127.0.0.1:55440/public", connections, duration: 5 });
+    if ((r.errors + r.non2xx) / Math.max(1, r.requests.total) >= 0.01 || r.latency.p97_5 >= 500) {
+      throw new Error(`public load target failed at ${connections} connections`);
+    }
     results.push({
       scenario: `public-${connections}`,
       requests: r.requests.total,
@@ -124,6 +127,10 @@ async function run() {
       }),
     );
     durations.sort((a, b) => a - b);
+    const p95 = durations[Math.ceil(count * 0.95) - 1];
+    if (errors / count >= 0.01 || (scenario === "feedback" && (p95 === undefined || p95 >= 1000))) {
+      throw new Error(`${scenario} load target failed`);
+    }
     results.push({
       scenario,
       requests: count,
@@ -144,6 +151,11 @@ async function run() {
   const separate =
     await sql`select public.consume_visitor_limit(${hash(`${marker}-other-customer`)},'feedback',20) ok`;
   if (separate[0]?.["ok"] !== true) throw new Error("visitor isolation regression");
+  const scanKey = hash(`${marker}-scan-boundary`);
+  await sql`insert into public.rate_limits(key_hash,action) select ${scanKey},'scan' from generate_series(1,299)`;
+  const scan300 = await sql`select public.consume_visitor_limit(${scanKey},'scan',300) ok`;
+  const scan301 = await sql`select public.consume_visitor_limit(${scanKey},'scan',300) ok`;
+  if (scan300[0]?.["ok"] !== true || scan301[0]?.["ok"] !== false) throw new Error("300/hour scan boundary regression");
   results.push({
     scenario: "atomic-limit",
     concurrent: 40,
