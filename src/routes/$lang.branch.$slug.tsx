@@ -8,6 +8,7 @@ import { FeedbackForm } from "@/features/feedback/FeedbackForm";
 import { useI18n } from "@/features/i18n/context";
 import { EmailRecipientSelect } from "@/features/branch/EmailRecipientSelect";
 import { DeveloperSection } from "@/features/branch/DeveloperSection";
+import { branchBackground } from "@/features/branch/branchBackground";
 import { publicPageLinks, siteUrl } from "@/lib/site-config";
 
 export const Route = createFileRoute("/$lang/branch/$slug")({
@@ -39,8 +40,20 @@ function BranchPage() {
   const branch = data.branches.find((b) => b.slug === slug && !b.comingSoon);
   if (!branch) throw notFound();
   const staff = data.staffByBranch[slug] ?? [];
+  const bg = branchBackground(slug);
   return (
     <>
+      {bg && (
+        <>
+          <img
+            src={bg}
+            alt=""
+            aria-hidden="true"
+            className="fixed inset-0 -z-10 h-full w-full object-cover"
+          />
+          <div aria-hidden="true" className="branch-bg-veil fixed inset-0 -z-10" />
+        </>
+      )}
       <Link
         to="/$lang"
         params={{ lang: locale }}
