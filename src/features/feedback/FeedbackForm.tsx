@@ -18,7 +18,7 @@ import { StarRating } from "./StarRating";
 import { getVisitorId } from "@/features/shared/visitor";
 
 const field =
-  "w-full border border-border bg-background/60 px-3 py-3 text-base text-foreground placeholder:text-muted-foreground/70 focus:border-gold focus:outline-none";
+  "w-full border border-border bg-background/80 px-3 py-3 text-base text-foreground placeholder:text-muted-foreground/70 focus:border-gold focus:outline-none";
 
 export function FeedbackForm({ branchSlug, staff }: { branchSlug: string; staff: PublicStaff[] }) {
   const { t, locale } = useI18n();
@@ -63,7 +63,7 @@ export function FeedbackForm({ branchSlug, staff }: { branchSlug: string; staff:
       <SectionHeading id="feedback-heading">{t("feedback.heading")}</SectionHeading>
       <div aria-live="polite">
         {done ? (
-          <div className="fade-up border border-border bg-card/60 p-6 text-center">
+          <div className="fade-up border border-border bg-card/80 p-6 text-center">
             <p className="font-display text-xl text-gold">{t("feedback.thanks")}</p>
             <p className="mt-2 text-sm text-muted-foreground">{t("feedback.thanksBody")}</p>
             <button

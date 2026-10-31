@@ -18,7 +18,7 @@ export function EmailRecipientSelect({
   const href = mailtoHref(recipient?.email);
 
   return (
-    <div className="mt-6 flex flex-col gap-3">
+    <div className="mt-6 flex flex-col gap-3 border border-border bg-card/80 p-4">
       <label htmlFor="email-recipient" className="text-sm text-gold">
         {t("branch.emailLabel")}
       </label>
