@@ -16,7 +16,7 @@ export function DeveloperSection() {
     <section aria-labelledby="dept-developer">
       <SectionHeading id="dept-developer">{t("dept.developer")}</SectionHeading>
       <ul className="flex flex-col gap-3">
-        <li className="border border-border bg-card/60 p-4">
+        <li className="border border-border bg-card/80 p-4">
           <p className="font-display text-base tracking-wider text-foreground" lang="en">
             {DEVELOPER_RECIPIENT.name}
           </p>

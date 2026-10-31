@@ -20,7 +20,7 @@ export function StaffCard({ member }: { member: PublicStaff }) {
   const titleKey = TITLE_KEY[member.department];
   const title = member.title ?? (titleKey ? t(titleKey) : null);
   return (
-    <li className="border border-border bg-card/60 p-4">
+    <li className="border border-border bg-card/80 p-4">
       <p className="font-display text-base tracking-wider text-foreground" lang="en">
         {member.name}
       </p>
