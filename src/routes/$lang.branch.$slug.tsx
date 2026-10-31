@@ -6,7 +6,6 @@ import { DEPARTMENTS } from "@/data/seed";
 import { StaffCard } from "@/features/branch/StaffCard";
 import { FeedbackForm } from "@/features/feedback/FeedbackForm";
 import { useI18n } from "@/features/i18n/context";
-import { LanguageSwitcher } from "@/features/i18n/LanguageSwitcher";
 import { EmailRecipientSelect } from "@/features/branch/EmailRecipientSelect";
 import { DeveloperSection } from "@/features/branch/DeveloperSection";
 import { publicPageLinks, siteUrl } from "@/lib/site-config";
@@ -77,7 +76,6 @@ function BranchPage() {
       })}
       <DeveloperSection />
       <FeedbackForm branchSlug={slug} staff={staff} />
-      <LanguageSwitcher />
     </>
   );
 }
