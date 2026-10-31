@@ -18,7 +18,7 @@
 - Public data uses the anonymous security-invoker get_public_snapshot RPC, optional locale-keyed edge caching, and browser last-good public-only snapshots; the 3-second bundled fallback keeps the shop available during outages.
 - Feedback uses a server function; analytics uses the same-origin /api/public/scans beacon route after validation and service-only atomic SQL limits, so navigation never waits for tracking and public direct writes remain denied.
 - Admin lives at /admin (ssr:false); the signed-in browser client uses RLS + is_mfa_admin for data, with a server-side admin_access password-change gate. Bootstrap uses a durable setup latch so removal of accounts never reopens setup; public sign-up is disabled.
-- Security headers (CSP etc.) are set in src/server.ts; frame-ancestors allows the Lovable editor for previews.
+- Security headers (CSP etc.) are defined in src/lib/security-headers.ts and applied by src/server.ts; frame-ancestors allows the Lovable editor for previews.
 - Admin end-to-end tests live in e2e/ and run only via `bun run test:e2e` (separate vitest config); they create a temporary admin directly with the service role and a hidden test branch, never via /admin/setup, so the one-time setup is never consumed.
 - Admin data access in RLS and server fns uses public.is_mfa_admin() (admin role AND aal2), never has_role alone, so a password-only session sees nothing; first admin is claimed via claim_first_admin() (advisory lock, service role only).
 - Admin ratings/activity use bounded server-side pages and visit stats use RLS-protected SQL aggregation, so traffic growth does not enlarge browser downloads.
