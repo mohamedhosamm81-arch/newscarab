@@ -3,7 +3,6 @@ import { usePublicData } from "@/features/shared/usePublicData";
 import { Ltr, SectionHeading, Wordmark } from "@/components/brand";
 import { BrandIcon } from "@/components/icons";
 import { useI18n } from "@/features/i18n/context";
-import { LanguageSwitcher } from "@/features/i18n/LanguageSwitcher";
 import { mailtoHref, safeExternalUrl } from "@/lib/contact";
 import { publicPageLinks, siteUrl } from "@/lib/site-config";
 
@@ -88,7 +87,6 @@ function Home() {
           </li>
         ))}
       </ul>
-      <LanguageSwitcher />
     </>
   );
 }

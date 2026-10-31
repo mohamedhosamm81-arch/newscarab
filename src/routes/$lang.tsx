@@ -5,6 +5,7 @@ import { readLastPublicData, saveLastPublicData } from "@/features/shared/public
 import { I18nProvider } from "@/features/i18n/context";
 import { loadDictionary } from "@/features/i18n/dictionary";
 import { fontHref, getLocale, isLocale } from "@/features/i18n/registry";
+import { LanguageSwitcher } from "@/features/i18n/LanguageSwitcher";
 import { buildFallback, loadWithFallback, type PublicData } from "@/features/shared/public-data";
 import { getPublicData } from "@/features/shared/public.functions";
 import { LIMITS } from "@/features/shared/schemas";
@@ -103,6 +104,7 @@ function LangLayout() {
     <I18nProvider locale={locale} dict={dict}>
       <div className="shimmer-bg min-h-dvh" dir={dir} lang={locale}>
         <main className="page-shell">
+          <LanguageSwitcher />
           <Outlet />
         </main>
       </div>
