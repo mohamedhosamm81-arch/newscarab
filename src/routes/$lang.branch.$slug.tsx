@@ -55,39 +55,39 @@ function BranchPage() {
         </>
       )}
       <div className="relative z-10">
-      <Link
-        to="/$lang"
-        params={{ lang: locale }}
-        search={(s) => s}
-        className="btn-gold btn-gold-sm"
-      >
-        <BackArrow />
-        {t("branch.back")}
-      </Link>
-      <header className="fade-up mt-10 text-center">
-        <h1 className="text-gold-gradient text-3xl tracking-[0.15em] uppercase">{branch.name}</h1>
-        {branch.address && (
-          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-            <span aria-hidden="true">📍 </span>
-            {branch.address}
-          </p>
-        )}
-      </header>
-      <EmailRecipientSelect contacts={[{ name: branch.name, email: branch.email }, ...staff]} />
-      {DEPARTMENTS.map((dept) => {
-        const members = staff.filter((m) => m.department === dept);
-        if (members.length === 0) return null;
-        return (
-          <section key={dept} aria-labelledby={`dept-${dept}`}>
-            <SectionHeading id={`dept-${dept}`}>{t(`dept.${dept}`)}</SectionHeading>
-            <ul className="flex flex-col gap-3">
-              {members.map((m) => (
-                <StaffCard key={m.id ?? m.name} member={m} />
-              ))}
-            </ul>
-          </section>
-        );
-      })}
+        <Link
+          to="/$lang"
+          params={{ lang: locale }}
+          search={(s) => s}
+          className="btn-gold btn-gold-sm"
+        >
+          <BackArrow />
+          {t("branch.back")}
+        </Link>
+        <header className="fade-up mt-10 text-center">
+          <h1 className="text-gold-gradient text-3xl tracking-[0.15em] uppercase">{branch.name}</h1>
+          {branch.address && (
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+              <span aria-hidden="true">📍 </span>
+              {branch.address}
+            </p>
+          )}
+        </header>
+        <EmailRecipientSelect contacts={[{ name: branch.name, email: branch.email }, ...staff]} />
+        {DEPARTMENTS.map((dept) => {
+          const members = staff.filter((m) => m.department === dept);
+          if (members.length === 0) return null;
+          return (
+            <section key={dept} aria-labelledby={`dept-${dept}`}>
+              <SectionHeading id={`dept-${dept}`}>{t(`dept.${dept}`)}</SectionHeading>
+              <ul className="flex flex-col gap-3">
+                {members.map((m) => (
+                  <StaffCard key={m.id ?? m.name} member={m} />
+                ))}
+              </ul>
+            </section>
+          );
+        })}
         <DeveloperSection />
         <FeedbackForm branchSlug={slug} staff={staff} />
       </div>
