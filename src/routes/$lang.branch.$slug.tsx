@@ -49,11 +49,12 @@ function BranchPage() {
             src={bg}
             alt=""
             aria-hidden="true"
-            className="fixed inset-0 -z-10 h-full w-full object-cover"
+            className="fixed inset-0 z-0 h-full w-full object-cover"
           />
-          <div aria-hidden="true" className="branch-bg-veil fixed inset-0 -z-10" />
+          <div aria-hidden="true" className="branch-bg-veil fixed inset-0 z-0" />
         </>
       )}
+      <div className="relative z-10">
       <Link
         to="/$lang"
         params={{ lang: locale }}
@@ -87,8 +88,9 @@ function BranchPage() {
           </section>
         );
       })}
-      <DeveloperSection />
-      <FeedbackForm branchSlug={slug} staff={staff} />
+        <DeveloperSection />
+        <FeedbackForm branchSlug={slug} staff={staff} />
+      </div>
     </>
   );
 }
