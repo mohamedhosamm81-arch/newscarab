@@ -9,7 +9,6 @@ import { useI18n } from "@/features/i18n/context";
 import { LanguageSwitcher } from "@/features/i18n/LanguageSwitcher";
 import { EmailRecipientSelect } from "@/features/branch/EmailRecipientSelect";
 import { DeveloperSection } from "@/features/branch/DeveloperSection";
-import { DEVELOPER_RECIPIENT } from "@/features/feedback/recipient";
 import { publicPageLinks, siteUrl } from "@/lib/site-config";
 
 export const Route = createFileRoute("/$lang/branch/$slug")({

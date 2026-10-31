@@ -63,9 +63,5 @@
   "error.tooLong": "Слишком длинный текст.",
   "error.rating": "Пожалуйста, выберите оценку.",
   "error.invalid": "Пожалуйста, проверьте введённые данные.",
-  "common.optional": "необязательно",
-  "search.label": "Поиск сотрудника",
-  "search.placeholder": "Имя, отдел или почта",
-  "search.empty": "Сотрудники не найдены.",
-  "search.clear": "Очистить поиск"
+  "common.optional": "необязательно"
 }

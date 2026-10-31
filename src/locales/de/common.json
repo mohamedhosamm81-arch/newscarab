@@ -63,9 +63,5 @@
   "error.tooLong": "Dieser Text ist zu lang.",
   "error.rating": "Bitte wählen Sie eine Bewertung.",
   "error.invalid": "Bitte überprüfen Sie Ihre Angaben.",
-  "common.optional": "optional",
-  "search.label": "Mitarbeiter suchen",
-  "search.placeholder": "Name, Abteilung oder E-Mail",
-  "search.empty": "Kein Mitarbeiter entspricht Ihrer Suche.",
-  "search.clear": "Suche löschen"
+  "common.optional": "optional"
 }
