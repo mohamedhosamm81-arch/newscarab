@@ -38,7 +38,7 @@ export function LanguageSwitcher() {
 
   const current = getLocale(locale).nativeName;
   return (
-    <div className="mt-12 flex justify-center">
+    <div className="-mt-4 flex justify-end pb-6">
       <button
         type="button"
         className="btn-gold btn-gold-sm w-auto"
