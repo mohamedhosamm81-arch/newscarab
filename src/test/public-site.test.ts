@@ -170,16 +170,6 @@ describe("fallback + schemas", () => {
   });
 });
 
-import { matchesStaff } from "@/features/branch/StaffSearch";
-describe("staff search", () => {
-  it("matches name, email and team case-insensitively", () => {
-    expect(matchesStaff("karm", ["Karam Ibrahim", "karm.salesman@newscarab-luxor.com"])).toBe(true);
-    expect(matchesStaff("SALES", ["Mona Ahmed", null, "Sales"])).toBe(true);
-    expect(matchesStaff("zzz", ["Mona Ahmed"])).toBe(false);
-    expect(matchesStaff("  ", ["x"])).toBe(true);
-  });
-});
-
 import { qrTarget } from "@/features/admin/tabs/QrTab";
 import { toCsv } from "@/lib/csv";
 import { passwordScore } from "@/features/admin/PasswordStrength";

@@ -4,14 +4,11 @@ import { SectionHeading } from "@/components/brand";
 import { BackArrow } from "@/components/icons";
 import { DEPARTMENTS } from "@/data/seed";
 import { StaffCard } from "@/features/branch/StaffCard";
-import { matchesStaff, StaffSearch } from "@/features/branch/StaffSearch";
-import { useState } from "react";
 import { FeedbackForm } from "@/features/feedback/FeedbackForm";
 import { useI18n } from "@/features/i18n/context";
 import { LanguageSwitcher } from "@/features/i18n/LanguageSwitcher";
 import { EmailRecipientSelect } from "@/features/branch/EmailRecipientSelect";
 import { DeveloperSection } from "@/features/branch/DeveloperSection";
-import { DEVELOPER_RECIPIENT } from "@/features/feedback/recipient";
 import { publicPageLinks, siteUrl } from "@/lib/site-config";
 
 export const Route = createFileRoute("/$lang/branch/$slug")({
@@ -39,18 +36,10 @@ export const Route = createFileRoute("/$lang/branch/$slug")({
 function BranchPage() {
   const { slug } = Route.useParams();
   const data = usePublicData();
-  const [query, setQuery] = useState("");
   const { t, locale } = useI18n();
   const branch = data.branches.find((b) => b.slug === slug && !b.comingSoon);
   if (!branch) throw notFound();
   const staff = data.staffByBranch[slug] ?? [];
-  let shown = 0;
-  const developerVisible = matchesStaff(query, [
-    DEVELOPER_RECIPIENT.name,
-    DEVELOPER_RECIPIENT.email,
-    t("dept.developer"),
-    t("title.developer"),
-  ]);
   return (
     <>
       <Link
@@ -72,15 +61,8 @@ function BranchPage() {
         )}
       </header>
       <EmailRecipientSelect contacts={[{ name: branch.name, email: branch.email }, ...staff]} />
-      <StaffSearch value={query} onChange={setQuery} />
       {DEPARTMENTS.map((dept) => {
-        const deptName = t(`dept.${dept}`);
-        const members = staff.filter(
-          (m) =>
-            m.department === dept &&
-            matchesStaff(query, [m.name, m.email, m.phone, m.title, deptName]),
-        );
-        shown += members.length;
+        const members = staff.filter((m) => m.department === dept);
         if (members.length === 0) return null;
         return (
           <section key={dept} aria-labelledby={`dept-${dept}`}>
@@ -93,12 +75,7 @@ function BranchPage() {
           </section>
         );
       })}
-      {developerVisible && <DeveloperSection />}
-      {shown === 0 && !developerVisible && (
-        <p role="status" className="mt-8 text-center text-sm text-muted-foreground">
-          {t("search.empty")}
-        </p>
-      )}
+      <DeveloperSection />
       <FeedbackForm branchSlug={slug} staff={staff} />
       <LanguageSwitcher />
     </>
