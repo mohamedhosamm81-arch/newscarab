@@ -170,7 +170,6 @@ describe("fallback + schemas", () => {
   });
 });
 
-
 import { qrTarget } from "@/features/admin/tabs/QrTab";
 import { toCsv } from "@/lib/csv";
 import { passwordScore } from "@/features/admin/PasswordStrength";
