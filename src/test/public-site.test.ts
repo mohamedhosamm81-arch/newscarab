@@ -71,9 +71,10 @@ describe("seed data", () => {
       "Arafa Abdellatef",
     ]);
   });
-  it("has 2 links + 3 branches with 2 coming soon", () => {
-    expect(LINKS).toHaveLength(2);
-    expect(LINKS.some((l) => l.url.includes("tiktok"))).toBe(false);
+  it("has 3 links + 3 branches with 2 coming soon", () => {
+    expect(LINKS).toHaveLength(3);
+    expect(LINKS.map((l) => l.id)).toEqual(["instagram", "website", "tiktok"]);
+    expect(LINKS[2]?.url).toBe("https://www.tiktok.com/@new.scarab.jewell");
     expect(BRANCHES.filter((b) => b.comingSoon)).toHaveLength(2);
   });
 });
@@ -130,7 +131,13 @@ describe("fallback + schemas", () => {
   });
   it("fallback has 3 links and 3 branches", () => {
     const f = buildFallback(enDict);
-    expect([f.links.length, f.branches.length]).toEqual([2, 3]);
+    expect([f.links.length, f.branches.length]).toEqual([3, 3]);
+    expect(f.links[2]).toMatchObject({
+      id: "tiktok",
+      label: "TikTok",
+      icon: "tiktok",
+      translated: false,
+    });
   });
   const base = {
     branchSlug: "luxor",
