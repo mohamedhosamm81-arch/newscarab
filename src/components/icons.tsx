@@ -27,6 +27,14 @@ export function BrandIcon({ name }: { name: LinkIcon | "mail" }) {
           <path d="M3 12h18M12 3c2.5 2.8 2.5 15.2 0 18M12 3c-2.5 2.8-2.5 15.2 0 18" />
         </svg>
       );
+    case "tiktok":
+      return (
+        <svg {...common}>
+          <path d="M13.8 3.5v10.5" />
+          <circle cx="10.6" cy="14" r="3.2" />
+          <path d="M13.8 3.5c.4 2.8 2.4 4.7 5.2 5" />
+        </svg>
+      );
     case "mail":
       return (
         <svg {...common}>

@@ -8,6 +8,7 @@
 - [x] Stage 2: Lovable Cloud database with bundled fallback
 - [x] Stage 3: Rate-our-service form + scan counting
 - [x] Remove TikTok everywhere; hide Lovable badge
+- [x] TikTok re-added at the user's request (2026-11-02): https://www.tiktok.com/@new.scarab.jewell shown on the landing page under Instagram and Website, in all 13 languages, with its own note icon; stored link row added and the icon rule widened to allow it. Supersedes the removal above.
 - [x] Staff search on Luxor page — removed at the user's request; the team list now shows every member with no search box.
 - [ ] Email to staff member chosen in rating form (fallback recipient setting ready in Ratings tab) — blocked: needs a verified email domain owned by the user
 - [x] Stage 4: Admin panel (login + authenticator app, setup, staff/branches/links/translations editing, ratings inbox + CSV, visit stats, activity log, QR tool)

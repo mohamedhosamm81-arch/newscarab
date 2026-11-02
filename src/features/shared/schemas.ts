@@ -63,7 +63,7 @@ export const linkSchema = z.object({
     .url()
     .max(500)
     .refine((u) => u.startsWith("https://"), "https only"),
-  icon: z.enum(["instagram", "website"]),
+  icon: z.enum(["instagram", "website", "tiktok"]),
 });
 
 /** Pure sliding-window check used by the server rate limiter. */
