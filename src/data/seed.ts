@@ -84,7 +84,7 @@ export const LUXOR_STAFF: readonly StaffMember[] = [
   m("Mr. Elia Ayad", "01204298803", "elia.manager@newscarab-luxor.com"),
   s("accounting", "Malek Medhat", "malek.accountant@newscarab-luxor.com"),
   s("accounting", "Mostafa Kamal", "mostafa.accountant@newscarab-luxor.com"),
-  s("accounting", "Hesham Sharara", null),
+  s("accounting", "Hesham Sharara", "hesham.accountant@newscarab-luxor.com"),
   s("cashier", "Ahmed Elsayem", "ahmed.cashair@newscarab-luxor.com"),
   s("cashier", "Nada Ahmed", "nada.cashair@newscarab-luxor.com"),
   s("sales", "Mohamed Turk", "mohamedturk.salesman@newscarab-luxor.com"),
@@ -100,7 +100,7 @@ export const LUXOR_STAFF: readonly StaffMember[] = [
   s("sales", "Azhar Reda", "azhar.sales@newscarab-luxor.com"),
   s("sales", "Zenab Ahmed", "zenab.sales@newscarab-luxor.com"),
   s("sales", "Aya Mahmoud", "aya.sales@newscarab-luxor.com"),
-  s("delivery", "Arafa Abdellatef", null),
+  s("delivery", "Arafa Abdellatef", "arafa.delivryman@newscarab-luxor.com"),
 ];
 
 export function groupStaff(staff: readonly StaffMember[]): Record<Department, StaffMember[]> {
