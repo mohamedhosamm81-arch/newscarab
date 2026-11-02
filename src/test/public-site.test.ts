@@ -65,11 +65,17 @@ describe("seed data", () => {
     ]);
     expect(g.sales[5]?.email).toBe("karm.salesman@newscarab-luxor.com");
   });
-  it("Hesham and Arafa have no email", () => {
-    expect(LUXOR_STAFF.filter((s) => s.email === null).map((s) => s.name)).toEqual([
-      "Hesham Sharara",
-      "Arafa Abdellatef",
-    ]);
+  it("every staff member has an email, including Hesham and Arafa", () => {
+    expect(LUXOR_STAFF.filter((s) => s.email === null)).toEqual([]);
+    const byName = (n: string) => LUXOR_STAFF.find((s) => s.name === n);
+    expect(byName("Hesham Sharara")).toMatchObject({
+      department: "accounting",
+      email: "hesham.accountant@newscarab-luxor.com",
+    });
+    expect(byName("Arafa Abdellatef")).toMatchObject({
+      department: "delivery",
+      email: "arafa.delivryman@newscarab-luxor.com",
+    });
   });
   it("has 3 links + 3 branches with 2 coming soon", () => {
     expect(LINKS).toHaveLength(3);
