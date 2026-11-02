@@ -66,22 +66,44 @@
   --font-body: "Montserrat", system-ui, sans-serif;
 }
 
-html[lang="ru"] { --font-heading: "Cormorant Garamond", Georgia, serif; }
-html[lang="ar"] { --font-heading: "Cairo", Tahoma, sans-serif; --font-body: "Cairo", Tahoma, sans-serif; }
-html[lang="zh"] { --font-heading: "Noto Serif SC", "PingFang SC", "Microsoft YaHei", serif; --font-body: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; }
-html[lang="ja"] { --font-heading: "Noto Serif JP", "Hiragino Mincho ProN", serif; --font-body: "Noto Sans JP", "Hiragino Sans", sans-serif; }
+html[lang="ru"] {
+  --font-heading: "Cormorant Garamond", Georgia, serif;
+}
+html[lang="ar"] {
+  --font-heading: "Cairo", Tahoma, sans-serif;
+  --font-body: "Cairo", Tahoma, sans-serif;
+}
+html[lang="zh"] {
+  --font-heading: "Noto Serif SC", "PingFang SC", "Microsoft YaHei", serif;
+  --font-body: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+html[lang="ja"] {
+  --font-heading: "Noto Serif JP", "Hiragino Mincho ProN", serif;
+  --font-body: "Noto Sans JP", "Hiragino Sans", sans-serif;
+}
 
 @layer base {
-  * { border-color: var(--color-border); }
-  html { -webkit-text-size-adjust: 100%; }
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-body);
     min-height: 100dvh;
   }
-  h1, h2, h3 { font-family: var(--font-heading); }
-  :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+  }
+  :focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
 }
 
 @utility page-shell {
@@ -95,13 +117,12 @@ html[lang="ja"] { --font-heading: "Noto Serif JP", "Hiragino Mincho ProN", serif
 }
 
 @utility branch-bg-veil {
-  background:
-    linear-gradient(
-      180deg,
-      color-mix(in oklab, var(--background) 70%, transparent),
-      color-mix(in oklab, var(--background) 35%, transparent) 45%,
-      color-mix(in oklab, var(--background) 80%, transparent)
-    );
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--background) 70%, transparent),
+    color-mix(in oklab, var(--background) 35%, transparent) 45%,
+    color-mix(in oklab, var(--background) 80%, transparent)
+  );
 }
 
 @utility shimmer-bg {
@@ -114,7 +135,12 @@ html[lang="ja"] { --font-heading: "Noto Serif JP", "Hiragino Mincho ProN", serif
     position: fixed;
     inset: 0;
     pointer-events: none;
-    background: linear-gradient(115deg, transparent 40%, oklch(0.86 0.1 88 / 0.05) 50%, transparent 60%);
+    background: linear-gradient(
+      115deg,
+      transparent 40%,
+      oklch(0.86 0.1 88 / 0.05) 50%,
+      transparent 60%
+    );
     background-size: 250% 100%;
     animation: shimmer 9s ease-in-out infinite;
   }
@@ -151,9 +177,16 @@ html[lang="ja"] { --font-heading: "Noto Serif JP", "Hiragino Mincho ProN", serif
   text-align: center;
   line-height: 1.4;
   overflow-wrap: anywhere;
-  transition: transform 120ms ease, background-color var(--duration-base), color var(--duration-base), box-shadow var(--duration-base);
-  &:active { transform: scale(0.97); }
-  &:hover, &:active {
+  transition:
+    transform 120ms ease,
+    background-color var(--duration-base),
+    color var(--duration-base),
+    box-shadow var(--duration-base);
+  &:active {
+    transform: scale(0.97);
+  }
+  &:hover,
+  &:active {
     background: var(--gold);
     color: var(--primary-foreground);
     box-shadow: var(--shadow-gold);
@@ -181,16 +214,31 @@ html[lang="ja"] { --font-heading: "Noto Serif JP", "Hiragino Mincho ProN", serif
 }
 
 @keyframes shimmer {
-  0%, 100% { background-position: 100% 0; }
-  50% { background-position: 0 0; }
+  0%,
+  100% {
+    background-position: 100% 0;
+  }
+  50% {
+    background-position: 0 0;
+  }
 }
 @keyframes fade-up {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before { animation: none !important; transition: none !important; }
+  *,
+  *::before {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
 @utility field {
@@ -200,7 +248,10 @@ html[lang="ja"] { --font-heading: "Noto Serif JP", "Hiragino Mincho ProN", serif
   padding: 0.7rem 0.8rem;
   font-size: 1rem;
   color: var(--foreground);
-  &:focus { border-color: var(--gold); outline: none; }
+  &:focus {
+    border-color: var(--gold);
+    outline: none;
+  }
 }
 
 @utility label-gold {
@@ -245,7 +296,15 @@ html[lang="ja"] { --font-heading: "Noto Serif JP", "Hiragino Mincho ProN", serif
   translate: -50% -50%;
   pointer-events: none;
   z-index: 0;
-  background: conic-gradient(from 0deg, transparent 0deg, oklch(0.76 0.13 85 / 0.07) 40deg, transparent 90deg, transparent 180deg, oklch(0.86 0.1 88 / 0.05) 220deg, transparent 270deg);
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    oklch(0.76 0.13 85 / 0.07) 40deg,
+    transparent 90deg,
+    transparent 180deg,
+    oklch(0.86 0.1 88 / 0.05) 220deg,
+    transparent 270deg
+  );
   animation: halo-spin 80s linear infinite;
   mask-image: radial-gradient(circle, black 20%, transparent 65%);
 }
@@ -260,18 +319,89 @@ html[lang="ja"] { --font-heading: "Noto Serif JP", "Hiragino Mincho ProN", serif
   pointer-events: none;
   z-index: 60;
   border: 1px solid var(--gold);
-  box-shadow: 0 0 18px var(--gold), inset 0 0 10px oklch(0.86 0.1 88 / 0.6);
+  box-shadow:
+    0 0 18px var(--gold),
+    inset 0 0 10px oklch(0.86 0.1 88 / 0.6);
   animation: ripple-out 650ms cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
 }
 
 @utility press-feedback {
-  transition: transform 120ms ease, background-color var(--duration-base), color var(--duration-base), box-shadow var(--duration-base);
-  &:active { transform: scale(0.97); }
+  transition:
+    transform 120ms ease,
+    background-color var(--duration-base),
+    color var(--duration-base),
+    box-shadow var(--duration-base);
+  &:active {
+    transform: scale(0.97);
+  }
 }
 
-@keyframes dust-drift { to { transform: translate3d(-340px, -340px, 0); } }
-@keyframes halo-spin { to { rotate: 360deg; } }
+@keyframes dust-drift {
+  to {
+    transform: translate3d(-340px, -340px, 0);
+  }
+}
+@keyframes halo-spin {
+  to {
+    rotate: 360deg;
+  }
+}
 @keyframes ripple-out {
-  0% { transform: scale(1); opacity: 0.9; }
-  100% { transform: scale(9); opacity: 0; }
+  0% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(9);
+    opacity: 0;
+  }
+}
+
+@utility logo-frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid color-mix(in oklab, var(--primary) 70%, transparent);
+  box-shadow:
+    0 0 0 4px color-mix(in oklab, var(--background) 80%, transparent),
+    0 0 0 5px color-mix(in oklab, var(--primary) 40%, transparent),
+    0 0 40px color-mix(in oklab, var(--primary) 35%, transparent);
+  animation: logo-glow 4s ease-in-out infinite;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      115deg,
+      transparent 40%,
+      color-mix(in oklab, var(--primary) 35%, transparent) 50%,
+      transparent 60%
+    );
+    transform: translateX(-100%);
+    animation: logo-sheen 5s ease-in-out infinite;
+    pointer-events: none;
+  }
+}
+
+@keyframes logo-glow {
+  50% {
+    box-shadow:
+      0 0 0 4px color-mix(in oklab, var(--background) 80%, transparent),
+      0 0 0 5px color-mix(in oklab, var(--primary) 60%, transparent),
+      0 0 70px color-mix(in oklab, var(--primary) 55%, transparent);
+  }
+}
+@keyframes logo-sheen {
+  0%,
+  60% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-frame,
+  .logo-frame::after {
+    animation: none;
+  }
 }
