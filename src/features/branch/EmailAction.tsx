@@ -75,7 +75,7 @@ export function EmailAction({
               className="btn-gold"
               onClick={() => {
                 setOpen(false);
-                setTimeout(() => pickRecipient(staffId), 50);
+                setTimeout(() => pickRecipient(staffId), 350);
               }}
             >
               <Mail aria-hidden="true" />
