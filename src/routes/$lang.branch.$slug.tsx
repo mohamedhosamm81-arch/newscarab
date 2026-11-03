@@ -6,7 +6,6 @@ import { DEPARTMENTS } from "@/data/seed";
 import { StaffCard } from "@/features/branch/StaffCard";
 import { FeedbackForm } from "@/features/feedback/FeedbackForm";
 import { useI18n } from "@/features/i18n/context";
-import { EmailRecipientSelect } from "@/features/branch/EmailRecipientSelect";
 import { DeveloperSection } from "@/features/branch/DeveloperSection";
 import { branchBackground } from "@/features/branch/branchBackground";
 import { publicPageLinks, siteUrl } from "@/lib/site-config";
@@ -73,7 +72,6 @@ function BranchPage() {
             </p>
           )}
         </header>
-        <EmailRecipientSelect contacts={[{ name: branch.name, email: branch.email }, ...staff]} />
         {DEPARTMENTS.map((dept) => {
           const members = staff.filter((m) => m.department === dept);
           if (members.length === 0) return null;

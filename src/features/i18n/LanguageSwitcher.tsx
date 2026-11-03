@@ -38,7 +38,14 @@ export function LanguageSwitcher() {
 
   const current = getLocale(locale).nativeName;
   return (
-    <div className="-mt-4 flex justify-end pb-6">
+    <div className="relative z-20 -mt-4 flex items-center justify-end gap-2 pb-6">
+      <a
+        href="/admin"
+        className="btn-gold btn-gold-sm w-auto px-3 py-1 text-[0.65rem]"
+        aria-label="Admin login"
+      >
+        Login
+      </a>
       <button
         type="button"
         className="btn-gold btn-gold-sm w-auto"

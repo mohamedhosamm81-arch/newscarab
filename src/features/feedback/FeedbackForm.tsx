@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { PICK_EVENT, addRecipient } from "./pickRecipient";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
@@ -33,6 +34,7 @@ export function FeedbackForm({ branchSlug, staff }: { branchSlug: string; staff:
       message: "",
       contact: "",
       staffId: "",
+      staffIds: [],
       website: "",
     },
   });
@@ -57,6 +59,15 @@ export function FeedbackForm({ branchSlug, staff }: { branchSlug: string; staff:
         ? "feedback.error.server"
         : null;
   const withIds = staff.filter((s) => s.id);
+  useEffect(() => {
+    const onPick = (e: Event) => {
+      const id = (e as CustomEvent<string>).detail;
+      setDone(false);
+      form.setValue("staffIds", addRecipient(form.getValues("staffIds") ?? [], id));
+    };
+    window.addEventListener(PICK_EVENT, onPick);
+    return () => window.removeEventListener(PICK_EVENT, onPick);
+  }, [form]);
 
   return (
     <section aria-labelledby="feedback-heading">
@@ -137,23 +148,57 @@ export function FeedbackForm({ branchSlug, staff }: { branchSlug: string; staff:
             </div>
             {withIds.length > 0 && (
               <div>
-                <label
-                  htmlFor="fb-staff"
+                <p
+                  id="fb-staff-label"
                   className="mb-2 block text-xs tracking-[0.2em] text-gold uppercase"
                 >
                   {t("feedback.staff")}{" "}
                   <span className="normal-case tracking-normal text-muted-foreground">
                     ({t("common.optional")})
                   </span>
-                </label>
-                <select id="fb-staff" className={field} {...form.register("staffId")}>
-                  <option value="">{t("feedback.staffNone")}</option>
-                  {withIds.map((s) => (
-                    <option key={s.id} value={s.id ?? ""}>
-                      {s.name}
-                    </option>
-                  ))}
-                </select>
+                </p>
+                <Controller
+                  control={form.control}
+                  name="staffIds"
+                  render={({ field: f }) => {
+                    const ids = f.value ?? [];
+                    return (
+                      <div
+                        id="fb-staff"
+                        role="group"
+                        aria-labelledby="fb-staff-label"
+                        className="flex flex-col gap-2"
+                      >
+                        {withIds.map((s) => {
+                          const id = s.id ?? "";
+                          return (
+                            <label
+                              key={id}
+                              className="flex cursor-pointer items-center gap-3 border border-border bg-background/80 px-3 py-2 text-sm has-[:checked]:border-gold"
+                            >
+                              <input
+                                type="checkbox"
+                                className="size-4 accent-gold"
+                                checked={ids.includes(id)}
+                                onChange={(e) =>
+                                  f.onChange(
+                                    e.target.checked
+                                      ? addRecipient(ids, id)
+                                      : ids.filter((x) => x !== id),
+                                  )
+                                }
+                              />
+                              <span lang="en">{s.name}</span>
+                              <span className="ms-auto text-xs text-muted-foreground">
+                                {t(`dept.${s.department}`)}
+                              </span>
+                            </label>
+                          );
+                        })}
+                      </div>
+                    );
+                  }}
+                />
               </div>
             )}
             <div>
