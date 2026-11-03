@@ -10,6 +10,8 @@ import {
 } from "@/components/ui/dialog";
 import { useI18n } from "@/features/i18n/context";
 import { mailtoHref } from "@/lib/contact";
+import { pickRecipient } from "@/features/feedback/pickRecipient";
+import { useState } from "react";
 
 /** Browser compose options do not depend on an installed mail handler. */
 export function EmailAction({
@@ -18,7 +20,9 @@ export function EmailAction({
   children,
   className,
   addressOnly = false,
+  staffId,
 }: {
+  staffId?: string | null;
   email: string;
   name: string;
   children: ReactNode;
@@ -28,9 +32,10 @@ export function EmailAction({
   const { t } = useI18n();
   const mail = mailtoHref(email);
   if (!mail) return null;
+  const [open, setOpen] = useState(false);
   const recipient = encodeURIComponent(email);
   return (
-    <Dialog>
+    <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button
           variant="ghost"
@@ -64,12 +69,26 @@ export function EmailAction({
               Outlook
             </a>
           </Button>
-          <Button asChild variant="outline" className="btn-gold">
-            <a href={mail}>
+          {staffId ? (
+            <Button
+              variant="outline"
+              className="btn-gold"
+              onClick={() => {
+                setOpen(false);
+                setTimeout(() => pickRecipient(staffId), 50);
+              }}
+            >
               <Mail aria-hidden="true" />
               {t("action.email")}
-            </a>
-          </Button>
+            </Button>
+          ) : (
+            <Button asChild variant="outline" className="btn-gold">
+              <a href={mail}>
+                <Mail aria-hidden="true" />
+                {t("action.email")}
+              </a>
+            </Button>
+          )}
         </div>
       </DialogContent>
     </Dialog>

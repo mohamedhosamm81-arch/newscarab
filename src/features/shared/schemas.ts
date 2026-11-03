@@ -24,6 +24,8 @@ export const feedbackSchema = z.object({
   message: z.string().trim().min(1, "error.required").max(LIMITS.messageMax, "error.tooLong"),
   contact: z.string().trim().max(LIMITS.contactMax, "error.tooLong").optional().or(z.literal("")),
   staffId: z.string().uuid().optional().or(z.literal("")),
+  /** Several team members can receive the same rating; one row is stored per person. */
+  staffIds: z.array(z.string().uuid()).max(30).optional(),
   language: localeSchema,
   /** Honeypot: real visitors never see or fill this. */
   website: z.string().max(0).optional().or(z.literal("")),

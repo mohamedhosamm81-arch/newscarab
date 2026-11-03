@@ -73,25 +73,28 @@ export const submitFeedback = createServerFn({ method: "POST" })
         .eq("is_active", true)
         .maybeSingle();
       if (!branch) return { ok: false, code: "invalid" };
-      let staffId: string | null = null;
-      if (f.staffId) {
-        const { data: s } = await supabaseAdmin
+      const wanted = [...new Set([...(f.staffIds ?? []), ...(f.staffId ? [f.staffId] : [])])];
+      let staffIds: (string | null)[] = [null];
+      if (wanted.length > 0) {
+        const { data: rows } = await supabaseAdmin
           .from("staff")
           .select("id")
-          .eq("id", f.staffId)
-          .eq("branch_id", branch.id)
-          .maybeSingle();
-        staffId = s?.id ?? null;
+          .in("id", wanted)
+          .eq("branch_id", branch.id);
+        const valid = (rows ?? []).map((r) => r.id);
+        if (valid.length > 0) staffIds = valid;
       }
-      const { error } = await supabaseAdmin.from("feedback").insert({
-        branch_id: branch.id,
-        staff_id: staffId,
-        rating: f.rating,
-        category: f.category,
-        message: f.message,
-        contact: f.contact || null,
-        language: f.language,
-      });
+      const { error } = await supabaseAdmin.from("feedback").insert(
+        staffIds.map((staffId) => ({
+          branch_id: branch.id,
+          staff_id: staffId,
+          rating: f.rating,
+          category: f.category,
+          message: f.message,
+          contact: f.contact || null,
+          language: f.language,
+        })),
+      );
       if (error) {
         console.error("feedback insert failed", error.code);
         return { ok: false, code: "server" };
