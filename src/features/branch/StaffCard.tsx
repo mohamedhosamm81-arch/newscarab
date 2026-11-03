@@ -37,7 +37,7 @@ export function StaffCard({ member }: { member: PublicStaff }) {
           <EmailAction
             email={member.email ?? ""}
             name={member.name}
-              staffId={member.id}
+            staffId={member.id}
             addressOnly
             className="h-auto max-w-full whitespace-normal p-0 text-xs text-muted-foreground hover:text-gold"
           >

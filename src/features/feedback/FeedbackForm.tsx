@@ -156,14 +156,19 @@ export function FeedbackForm({ branchSlug, staff }: { branchSlug: string; staff:
                   <span className="normal-case tracking-normal text-muted-foreground">
                     ({t("common.optional")})
                   </span>
-                </label>
+                </p>
                 <Controller
                   control={form.control}
                   name="staffIds"
                   render={({ field: f }) => {
                     const ids = f.value ?? [];
                     return (
-                      <div id="fb-staff" className="flex flex-col gap-2">
+                      <div
+                        id="fb-staff"
+                        role="group"
+                        aria-labelledby="fb-staff-label"
+                        className="flex flex-col gap-2"
+                      >
                         {withIds.map((s) => {
                           const id = s.id ?? "";
                           return (
@@ -173,11 +178,13 @@ export function FeedbackForm({ branchSlug, staff }: { branchSlug: string; staff:
                             >
                               <input
                                 type="checkbox"
-                                className="size-4 accent-[var(--gold)]"
+                                className="size-4 accent-gold"
                                 checked={ids.includes(id)}
                                 onChange={(e) =>
                                   f.onChange(
-                                    e.target.checked ? addRecipient(ids, id) : ids.filter((x) => x !== id),
+                                    e.target.checked
+                                      ? addRecipient(ids, id)
+                                      : ids.filter((x) => x !== id),
                                   )
                                 }
                               />
