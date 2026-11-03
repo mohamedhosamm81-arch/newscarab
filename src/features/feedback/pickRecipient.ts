@@ -3,7 +3,7 @@ export const PICK_EVENT = "scarab:pick-staff";
 
 export function pickRecipient(staffId: string) {
   window.dispatchEvent(new CustomEvent<string>(PICK_EVENT, { detail: staffId }));
-  document.getElementById("feedback-heading")?.scrollIntoView({ behavior: "smooth" });
+  document.getElementById("feedback-heading")?.scrollIntoView({ block: "start" });
 }
 
 /** Adds an id once, keeping the existing selection. */
