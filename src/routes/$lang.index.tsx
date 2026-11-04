@@ -40,6 +40,31 @@ function Home() {
       <div className="logo-frame mx-auto mb-10">
         <img src={logo.url} alt="New Scarab Jewellery" className="block w-full" />
       </div>
+            <ul className="flex flex-col gap-3">
+        {data.branches.map((b) => (
+          <li key={b.slug}>
+            {b.comingSoon ? (
+              <span aria-disabled="true" className="btn-gold flex-col gap-1">
+                {b.name}
+                <span className="text-[0.65rem] tracking-[0.25em] opacity-90">
+                  {t("branches.comingSoon")}
+                </span>
+              </span>
+            ) : (
+              <Link
+                to="/$lang/branch/$slug"
+                params={{ lang: locale, slug: b.slug }}
+                search={(s) => s}
+                className="btn-gold"
+              >
+                {b.name}
+              </Link>
+            )}
+          </li>
+        ))}
+      </ul>
+
+      <SectionHeading>{t("links.heading")}</SectionHeading>
       <nav aria-label={t("links.heading")} className="flex flex-col gap-3">
         {data.links.map((link) => {
           const href = safeExternalUrl(link.url);
@@ -70,30 +95,6 @@ function Home() {
         )}
       </nav>
 
-      <SectionHeading>{t("branches.heading")}</SectionHeading>
-      <ul className="flex flex-col gap-3">
-        {data.branches.map((b) => (
-          <li key={b.slug}>
-            {b.comingSoon ? (
-              <span aria-disabled="true" className="btn-gold flex-col gap-1">
-                {b.name}
-                <span className="text-[0.65rem] tracking-[0.25em] opacity-90">
-                  {t("branches.comingSoon")}
-                </span>
-              </span>
-            ) : (
-              <Link
-                to="/$lang/branch/$slug"
-                params={{ lang: locale, slug: b.slug }}
-                search={(s) => s}
-                className="btn-gold"
-              >
-                {b.name}
-              </Link>
-            )}
-          </li>
-        ))}
-      </ul>
       </div>
     </>
   );
