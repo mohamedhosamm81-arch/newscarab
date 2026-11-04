@@ -26,7 +26,13 @@ export async function boundedRequest(request: Request, limit: number): Promise<R
     body.set(chunk, offset);
     offset += chunk.byteLength;
   }
-  return new Request(request, { body });
+  // Build from plain fields: cloning a consumed Request breaks in some runtimes.
+  return new Request(request.url, {
+    method: request.method,
+    headers: request.headers,
+    body,
+    signal: request.signal,
+  });
 }
 
 export const SERVER_FUNCTION_BODY_MAX = 16 * 1024;
