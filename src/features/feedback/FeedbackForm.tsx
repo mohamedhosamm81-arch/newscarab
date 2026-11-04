@@ -93,10 +93,19 @@ export function FeedbackForm({ branchSlug, staff }: { branchSlug: string; staff:
           <form
             noValidate
             className="flex flex-col gap-5"
-            onSubmit={form.handleSubmit((d) => mutation.mutate(d))}
+            onSubmit={form.handleSubmit(
+              (d) => mutation.mutate(d),
+              (errors) => {
+                if (errors.rating) {
+                  const el = document.getElementById("fb-rating");
+                  el?.scrollIntoView({ behavior: "smooth", block: "center" });
+                  el?.querySelector<HTMLElement>("button, input")?.focus({ preventScroll: true });
+                }
+              },
+            )}
           >
             <p className="text-center text-sm text-muted-foreground">{t("feedback.intro")}</p>
-            <fieldset>
+            <fieldset id="fb-rating" className="scroll-mt-24">
               <legend className="mb-2 text-xs tracking-[0.2em] text-gold uppercase">
                 {t("feedback.rating")}
               </legend>
@@ -145,6 +154,27 @@ export function FeedbackForm({ branchSlug, staff }: { branchSlug: string; staff:
                 {...form.register("message")}
               />
               {err("message")}
+            </div>
+            <div>
+              <label
+                htmlFor="fb-contact"
+                className="mb-2 block text-xs tracking-[0.2em] text-gold uppercase"
+              >
+                {t("feedback.contact")}{" "}
+                <span className="normal-case tracking-normal text-muted-foreground">
+                  ({t("common.optional")})
+                </span>
+              </label>
+              <input
+                id="fb-contact"
+                dir="ltr"
+                autoComplete="email"
+                maxLength={LIMITS.contactMax}
+                placeholder={t("feedback.contactPlaceholder")}
+                className={field}
+                {...form.register("contact")}
+              />
+              {err("contact")}
             </div>
             {withIds.length > 0 && (
               <div>
@@ -201,27 +231,6 @@ export function FeedbackForm({ branchSlug, staff }: { branchSlug: string; staff:
                 />
               </div>
             )}
-            <div>
-              <label
-                htmlFor="fb-contact"
-                className="mb-2 block text-xs tracking-[0.2em] text-gold uppercase"
-              >
-                {t("feedback.contact")}{" "}
-                <span className="normal-case tracking-normal text-muted-foreground">
-                  ({t("common.optional")})
-                </span>
-              </label>
-              <input
-                id="fb-contact"
-                dir="ltr"
-                autoComplete="email"
-                maxLength={LIMITS.contactMax}
-                placeholder={t("feedback.contactPlaceholder")}
-                className={field}
-                {...form.register("contact")}
-              />
-              {err("contact")}
-            </div>
             <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
               <input tabIndex={-1} autoComplete="off" {...form.register("website")} />
             </div>

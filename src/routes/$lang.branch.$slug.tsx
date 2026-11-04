@@ -6,7 +6,6 @@ import { DEPARTMENTS } from "@/data/seed";
 import { StaffCard } from "@/features/branch/StaffCard";
 import { FeedbackForm } from "@/features/feedback/FeedbackForm";
 import { useI18n } from "@/features/i18n/context";
-import { DeveloperSection } from "@/features/branch/DeveloperSection";
 import { branchBackground } from "@/features/branch/branchBackground";
 import { publicPageLinks, siteUrl } from "@/lib/site-config";
 
@@ -86,7 +85,6 @@ function BranchPage() {
             </section>
           );
         })}
-        <DeveloperSection />
         <FeedbackForm branchSlug={slug} staff={staff} />
       </div>
     </>
