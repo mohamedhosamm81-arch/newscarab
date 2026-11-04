@@ -176,6 +176,18 @@ export function FeedbackForm({ branchSlug, staff }: { branchSlug: string; staff:
               />
               {err("contact")}
             </div>
+            <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+              <input tabIndex={-1} autoComplete="off" {...form.register("website")} />
+            </div>
+            <p className="text-xs leading-relaxed text-muted-foreground">{t("feedback.privacy")}</p>
+            {serverError && (
+              <p role="alert" className="text-sm text-destructive">
+                {t(serverError)}
+              </p>
+            )}
+            <button type="submit" className="btn-gold" disabled={mutation.isPending}>
+              {mutation.isPending ? t("feedback.sending") : t("feedback.submit")}
+            </button>
             {withIds.length > 0 && (
               <div>
                 <p
@@ -231,18 +243,6 @@ export function FeedbackForm({ branchSlug, staff }: { branchSlug: string; staff:
                 />
               </div>
             )}
-            <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
-              <input tabIndex={-1} autoComplete="off" {...form.register("website")} />
-            </div>
-            <p className="text-xs leading-relaxed text-muted-foreground">{t("feedback.privacy")}</p>
-            {serverError && (
-              <p role="alert" className="text-sm text-destructive">
-                {t(serverError)}
-              </p>
-            )}
-            <button type="submit" className="btn-gold" disabled={mutation.isPending}>
-              {mutation.isPending ? t("feedback.sending") : t("feedback.submit")}
-            </button>
           </form>
         )}
       </div>
