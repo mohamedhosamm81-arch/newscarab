@@ -10,6 +10,7 @@
 - [x] Remove TikTok everywhere; hide Lovable badge
 - [x] TikTok re-added at the user's request (2026-11-02): https://www.tiktok.com/@new.scarab.jewell shown on the landing page under Instagram and Website, in all 13 languages, with its own note icon; stored link row added and the icon rule widened to allow it. Supersedes the removal above.
 - [x] Staff search on Luxor page — removed at the user's request; the team list now shows every member with no search box.
+- [x] Luxor address shown as a gold location card (pin icon + "Open in Google Maps") that opens the branch pin (https://maps.app.goo.gl/4kaEdGhQNr9z8p448) in a new tab, in all 13 languages.
 - [ ] Email to staff member chosen in rating form (fallback recipient setting ready in Ratings tab) — blocked: needs a verified email domain owned by the user
 - [x] Stage 4: Admin panel (login + authenticator app, setup, staff/branches/links/translations editing, ratings inbox + CSV, visit stats, activity log, QR tool)
 - [x] Stage 5: sitemap, security headers, README, final checklist audit

@@ -49,6 +49,23 @@ export function GlobeIcon() {
   return <BrandIcon name="website" />;
 }
 
+export function MapPinIcon() {
+  return (
+    <svg {...common} width={18} height={18}>
+      <path d="M12 21s-6.5-5.4-6.5-10.2A6.5 6.5 0 0 1 12 4.3a6.5 6.5 0 0 1 6.5 6.5C18.5 15.6 12 21 12 21Z" />
+      <circle cx="12" cy="10.6" r="2.4" />
+    </svg>
+  );
+}
+
+export function MapsArrowIcon() {
+  return (
+    <svg {...common} width={16} height={16} className="rtl:-scale-x-100">
+      <path d="M5 12h13M13 6l6 6-6 6" />
+    </svg>
+  );
+}
+
 export function BackArrow() {
   return (
     <svg {...common} className="rtl:-scale-x-100">

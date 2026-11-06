@@ -30,9 +30,9 @@ export function EmailAction({
   addressOnly?: boolean;
 }) {
   const { t } = useI18n();
+  const [open, setOpen] = useState(false);
   const mail = mailtoHref(email);
   if (!mail) return null;
-  const [open, setOpen] = useState(false);
   const recipient = encodeURIComponent(email);
   return (
     <Dialog open={open} onOpenChange={setOpen}>
