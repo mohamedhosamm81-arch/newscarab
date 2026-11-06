@@ -33,68 +33,72 @@ function Home() {
   const companyMail = mailtoHref(data.companyEmail);
   return (
     <>
-      <img src={homeBg.url} alt="" aria-hidden="true" className="fixed inset-0 z-0 h-full w-full object-cover" />
+      <img
+        src={homeBg.url}
+        alt=""
+        aria-hidden="true"
+        className="fixed inset-0 z-0 h-full w-full object-cover"
+      />
       <div aria-hidden="true" className="branch-bg-veil fixed inset-0 z-0" />
       <div className="relative z-10">
-      <h1 className="sr-only">{t("meta.title")}</h1>
-      <div className="logo-frame mx-auto mb-10">
-        <img src={logo.url} alt="New Scarab Jewellery" className="block w-full" />
-      </div>
-            <ul className="flex flex-col gap-3">
-        {data.branches.map((b) => (
-          <li key={b.slug}>
-            {b.comingSoon ? (
-              <span aria-disabled="true" className="btn-gold flex-col gap-1">
-                {b.name}
-                <span className="text-[0.65rem] tracking-[0.25em] opacity-90">
-                  {t("branches.comingSoon")}
+        <h1 className="sr-only">{t("meta.title")}</h1>
+        <div className="logo-frame mx-auto mb-10">
+          <img src={logo.url} alt="New Scarab Jewellery" className="block w-full" />
+        </div>
+        <ul className="flex flex-col gap-3">
+          {data.branches.map((b) => (
+            <li key={b.slug}>
+              {b.comingSoon ? (
+                <span aria-disabled="true" className="btn-gold flex-col gap-1">
+                  {b.name}
+                  <span className="text-[0.65rem] tracking-[0.25em] opacity-90">
+                    {t("branches.comingSoon")}
+                  </span>
                 </span>
-              </span>
-            ) : (
-              <Link
-                to="/$lang/branch/$slug"
-                params={{ lang: locale, slug: b.slug }}
-                search={(s) => s}
+              ) : (
+                <Link
+                  to="/$lang/branch/$slug"
+                  params={{ lang: locale, slug: b.slug }}
+                  search={(s) => s}
+                  className="btn-gold"
+                >
+                  {b.name}
+                </Link>
+              )}
+            </li>
+          ))}
+        </ul>
+
+        <SectionHeading>{t("links.heading")}</SectionHeading>
+        <nav aria-label={t("links.heading")} className="flex flex-col gap-3">
+          {data.links.map((link) => {
+            const href = safeExternalUrl(link.url);
+            if (!href) return null;
+            return (
+              <a
+                key={link.id}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="btn-gold"
               >
-                {b.name}
-              </Link>
-            )}
-          </li>
-        ))}
-      </ul>
-
-      <SectionHeading>{t("links.heading")}</SectionHeading>
-      <nav aria-label={t("links.heading")} className="flex flex-col gap-3">
-        {data.links.map((link) => {
-          const href = safeExternalUrl(link.url);
-          if (!href) return null;
-          return (
-            <a
-              key={link.id}
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-gold"
-            >
-              <BrandIcon name={link.icon} />
-              <span lang={link.translated ? undefined : "en"}>{link.label}</span>
+                <BrandIcon name={link.icon} />
+                <span lang={link.translated ? undefined : "en"}>{link.label}</span>
+              </a>
+            );
+          })}
+          {companyMail && (
+            <a href={companyMail} className="btn-gold flex-col gap-1">
+              <span className="flex items-center gap-3">
+                <BrandIcon name="mail" />
+                {data.companyEmailLabel}
+              </span>
+              <span className="text-[0.7rem] tracking-normal normal-case opacity-80">
+                <Ltr>{data.companyEmail}</Ltr>
+              </span>
             </a>
-          );
-        })}
-        {companyMail && (
-          <a href={companyMail} className="btn-gold flex-col gap-1">
-            <span className="flex items-center gap-3">
-              <BrandIcon name="mail" />
-              {data.companyEmailLabel}
-            </span>
-            <span className="text-[0.7rem] tracking-normal normal-case opacity-80">
-              <Ltr>{data.companyEmail}</Ltr>
-            </span>
-          </a>
-        )}
-      </nav>
-
+          )}
+        </nav>
       </div>
     </>
   );
