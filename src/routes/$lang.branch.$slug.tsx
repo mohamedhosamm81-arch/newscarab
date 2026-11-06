@@ -64,11 +64,8 @@ function BranchPage() {
         </Link>
         <header className="fade-up mt-10 text-center">
           <h1 className="text-gold-gradient text-3xl tracking-[0.15em] uppercase">{branch.name}</h1>
-          {branch.address && (
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-              <span aria-hidden="true">📍 </span>
-              {branch.address}
-            </p>
+          {branch.address && mapsUrl && (
+            <BranchLocation address={branch.address} mapsUrl={mapsUrl} />
           )}
         </header>
         {DEPARTMENTS.map((dept) => {
