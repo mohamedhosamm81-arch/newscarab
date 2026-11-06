@@ -7,6 +7,8 @@ import { StaffCard } from "@/features/branch/StaffCard";
 import { FeedbackForm } from "@/features/feedback/FeedbackForm";
 import { useI18n } from "@/features/i18n/context";
 import { branchBackground } from "@/features/branch/branchBackground";
+import { branchMapsUrl } from "@/features/branch/branchMaps";
+import { BranchLocation } from "@/features/branch/BranchLocation";
 import { publicPageLinks, siteUrl } from "@/lib/site-config";
 
 export const Route = createFileRoute("/$lang/branch/$slug")({
@@ -39,6 +41,7 @@ function BranchPage() {
   if (!branch) throw notFound();
   const staff = data.staffByBranch[slug] ?? [];
   const bg = branchBackground(slug);
+  const mapsUrl = branchMapsUrl(slug);
   return (
     <>
       {bg && (
