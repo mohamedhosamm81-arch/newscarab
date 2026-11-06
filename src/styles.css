@@ -116,6 +116,26 @@ html[lang="ja"] {
   padding-block: max(2rem, env(safe-area-inset-top)) max(2.5rem, env(safe-area-inset-bottom));
 }
 
+/* ---- Branch location card: gold pin pill that opens Google Maps ---- */
+@utility branch-location {
+  border-radius: var(--radius);
+  box-shadow: inset 0 0 0 1px oklch(0.76 0.13 85 / 0.08);
+  transition:
+    transform 120ms ease,
+    border-color var(--duration-base),
+    background-color var(--duration-base),
+    box-shadow var(--duration-base);
+  &:hover,
+  &:active {
+    border-color: var(--gold);
+    background: color-mix(in oklab, var(--gold) 12%, var(--card));
+    box-shadow: var(--shadow-gold);
+  }
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
 @utility branch-bg-veil {
   background: linear-gradient(
     180deg,
