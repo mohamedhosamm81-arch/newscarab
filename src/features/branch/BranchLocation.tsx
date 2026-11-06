@@ -9,7 +9,7 @@ export function BranchLocation({ address, mapsUrl }: { address: string; mapsUrl:
       href={mapsUrl}
       target="_blank"
       rel="noopener noreferrer"
-      className="branch-location group mt-5 flex w-full items-center gap-3 border border-gold/45 bg-card/95 p-3 text-start backdrop-blur-sm"
+      className="branch-location group mt-5 flex w-full items-center gap-3 border border-gold/45 bg-card p-3 text-start"
     >
       <span
         aria-hidden="true"
