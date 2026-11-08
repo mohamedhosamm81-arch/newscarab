@@ -149,6 +149,7 @@ describe("fallback + schemas", () => {
     branchSlug: "luxor",
     rating: 5,
     category: "praise",
+    name: "Sara",
     message: "Lovely",
     language: "ar",
   };
@@ -158,6 +159,13 @@ describe("fallback + schemas", () => {
     expect(feedbackSchema.safeParse({ ...base, message: "  " }).success).toBe(false);
     expect(feedbackSchema.safeParse({ ...base, website: "spam" }).success).toBe(false);
     expect(feedbackSchema.safeParse({ ...base, message: "x".repeat(1001) }).success).toBe(false);
+  });
+  it("requires the sender name and caps it at 80 characters", () => {
+    expect(feedbackSchema.safeParse({ ...base, name: "" }).success).toBe(false);
+    expect(feedbackSchema.safeParse({ ...base, name: "   " }).success).toBe(false);
+    expect(feedbackSchema.safeParse({ ...base, name: "x".repeat(81) }).success).toBe(false);
+    const { name: _omit, ...noName } = base;
+    expect(feedbackSchema.safeParse(noName).success).toBe(false);
   });
   it("link schema rejects javascript:", () =>
     expect(
