@@ -90,6 +90,7 @@ export const submitFeedback = createServerFn({ method: "POST" })
           staff_id: staffId,
           rating: f.rating,
           category: f.category,
+          sender_name: f.name,
           message: f.message,
           contact: f.contact || null,
           language: f.language,
