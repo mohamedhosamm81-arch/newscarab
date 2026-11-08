@@ -33,7 +33,6 @@ export function EmailAction({
   const [open, setOpen] = useState(false);
   const mail = mailtoHref(email);
   if (!mail) return null;
-  const recipient = encodeURIComponent(email);
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
