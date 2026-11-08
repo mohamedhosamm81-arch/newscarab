@@ -31,6 +31,7 @@ export function FeedbackForm({ branchSlug, staff }: { branchSlug: string; staff:
       branchSlug,
       language: locale,
       rating: 0,
+      name: "",
       message: "",
       contact: "",
       staffId: "",
@@ -96,8 +97,9 @@ export function FeedbackForm({ branchSlug, staff }: { branchSlug: string; staff:
             onSubmit={form.handleSubmit(
               (d) => mutation.mutate(d),
               (errors) => {
-                if (errors.rating) {
-                  const el = document.getElementById("fb-rating");
+                const target = errors.name ? "fb-name" : errors.rating ? "fb-rating" : null;
+                if (target) {
+                  const el = document.getElementById(target);
                   el?.scrollIntoView({ behavior: "smooth", block: "center" });
                   el?.querySelector<HTMLElement>("button, input")?.focus({ preventScroll: true });
                 }
@@ -138,6 +140,23 @@ export function FeedbackForm({ branchSlug, staff }: { branchSlug: string; staff:
               </div>
               {err("category")}
             </fieldset>
+            <div>
+              <label
+                htmlFor="fb-name"
+                className="mb-2 block text-xs tracking-[0.2em] text-gold uppercase"
+              >
+                {t("feedback.name")}
+              </label>
+              <input
+                id="fb-name"
+                autoComplete="name"
+                maxLength={80}
+                placeholder={t("feedback.namePlaceholder")}
+                className={field}
+                {...form.register("name")}
+              />
+              {err("name")}
+            </div>
             <div>
               <label
                 htmlFor="fb-message"

@@ -24,7 +24,7 @@ export default function InboxTab() {
       let q = db
         .from("feedback")
         .select(
-          "id, rating, category, message, message_en, reply_draft, reply_status, contact, language, status, created_at, branch_id, staff:staff_id(name)",
+          "id, sender_name, rating, category, message, message_en, reply_draft, reply_status, contact, language, status, created_at, branch_id, staff:staff_id(name)",
         )
         .order("created_at", { ascending: false })
         .order("id", { ascending: false })
@@ -64,7 +64,7 @@ export default function InboxTab() {
         let q = db
           .from("feedback")
           .select(
-            "id, rating, category, message, message_en, reply_draft, reply_status, contact, language, status, created_at, branch_id, staff:staff_id(name)",
+            "id, sender_name, rating, category, message, message_en, reply_draft, reply_status, contact, language, status, created_at, branch_id, staff:staff_id(name)",
           )
           .order("created_at", { ascending: false })
           .order("id", { ascending: false })
@@ -81,6 +81,7 @@ export default function InboxTab() {
       const rows = all.map((r) => [
         r.created_at,
         branchName(r.branch_id),
+        r.sender_name ?? "",
         r.rating,
         r.category,
         r.message,
@@ -95,6 +96,7 @@ export default function InboxTab() {
           [
             "date",
             "branch",
+            "name",
             "rating",
             "category",
             "message",
@@ -200,8 +202,9 @@ export default function InboxTab() {
               {r.message}
             </p>
             <TranslatedMessage id={r.id} language={r.language} messageEn={r.message_en} />
-            {(r.contact || r.staff?.name) && (
+            {(r.sender_name || r.contact || r.staff?.name) && (
               <p className="mt-2 text-sm text-muted-foreground">
+                {r.sender_name && <>From: {r.sender_name} </>}
                 {r.contact && (
                   <>
                     Contact: <bdi dir="ltr">{r.contact}</bdi>{" "}

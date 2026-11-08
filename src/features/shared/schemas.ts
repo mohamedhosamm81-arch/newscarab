@@ -21,6 +21,8 @@ export const feedbackSchema = z.object({
   branchSlug: z.string().regex(/^[a-z0-9-]{1,40}$/),
   rating: z.number({ error: "error.rating" }).int().min(1, "error.rating").max(5, "error.rating"),
   category: z.enum(FEEDBACK_CATEGORIES, { error: "error.required" }),
+  /** Sender name is required so the team knows who wrote the rating. */
+  name: z.string().trim().min(1, "error.required").max(80, "error.tooLong"),
   message: z.string().trim().min(1, "error.required").max(LIMITS.messageMax, "error.tooLong"),
   contact: z.string().trim().max(LIMITS.contactMax, "error.tooLong").optional().or(z.literal("")),
   staffId: z.string().uuid().optional().or(z.literal("")),

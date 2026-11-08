@@ -33,7 +33,6 @@ export function EmailAction({
   const [open, setOpen] = useState(false);
   const mail = mailtoHref(email);
   if (!mail) return null;
-  const recipient = encodeURIComponent(email);
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
@@ -51,24 +50,6 @@ export function EmailAction({
           {email}
         </DialogDescription>
         <div className="grid gap-3">
-          <Button asChild variant="outline" className="btn-gold">
-            <a
-              href={`https://mail.google.com/mail/?view=cm&fs=1&to=${recipient}`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Gmail
-            </a>
-          </Button>
-          <Button asChild variant="outline" className="btn-gold">
-            <a
-              href={`https://outlook.live.com/mail/0/deeplink/compose?to=${recipient}`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Outlook
-            </a>
-          </Button>
           {staffId ? (
             <Button
               variant="outline"
