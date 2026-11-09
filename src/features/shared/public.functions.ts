@@ -100,25 +100,6 @@ export const submitFeedback = createServerFn({ method: "POST" })
         console.error("feedback insert failed", error.code);
         return { ok: false, code: "server" };
       }
-      try {
-        const named = staffIds.filter((s): s is string => !!s);
-        const { data: people } = named.length
-          ? await supabaseAdmin.from("staff").select("name").in("id", named)
-          : { data: [] as { name: string }[] };
-        const { notifyNewMessage } = await import("./notify-email.server");
-        await notifyNewMessage({
-          branch: f.branchSlug,
-          staff: (people ?? []).map((p) => p.name),
-          name: f.name,
-          rating: f.rating,
-          category: f.category,
-          message: f.message,
-          contact: f.contact || null,
-          language: f.language,
-        });
-      } catch {
-        console.error("gmail notify error");
-      }
       return { ok: true };
     } catch {
       console.error("feedback handler error");
