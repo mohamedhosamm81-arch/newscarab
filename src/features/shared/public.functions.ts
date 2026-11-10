@@ -114,7 +114,7 @@ export const submitFeedback = createServerFn({ method: "POST" })
             contact: f.contact || undefined, branch: f.branchSlug, staff: staffNames || undefined,
           },
           idempotencyKey: `feedback-notify-${inserted?.[0]?.id ?? crypto.randomUUID()}`,
-          replyTo: f.contact || undefined,
+          ...(f.contact ? { replyTo: f.contact } : {}),
         });
       } catch (e) {
         console.error("feedback notification email failed", (e as { code?: string })?.code);
