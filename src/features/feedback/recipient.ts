@@ -1,7 +1,7 @@
 export const FALLBACK_RECIPIENT_KEY = "rating_fallback_email";
 export const DEVELOPER_RECIPIENT = {
   name: "Mohamed Hossam Developer",
-  email: "mohamedhosamm81@gmail.com",
+  email: "mhosamm89@gmail.com",
 } as const;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 

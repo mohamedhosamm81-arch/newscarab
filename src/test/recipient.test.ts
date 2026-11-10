@@ -7,8 +7,8 @@ describe("selectable developer email", () => {
     const developer = selectableEmailRecipients([]).find(
       (recipient) => recipient.name === "Mohamed Hossam Developer",
     );
-    expect(developer?.email).toBe("mohamedhosamm81@gmail.com");
-    expect(mailtoHref(developer?.email)).toBe("mailto:mohamedhosamm81@gmail.com");
+    expect(developer?.email).toBe("mhosamm89@gmail.com");
+    expect(mailtoHref(developer?.email)).toBe("mailto:mhosamm89@gmail.com");
   });
   it("preserves existing staff identities alongside the developer", () => {
     const staff = { name: "Ahmed cashair", email: "ahmed.cashair@newscarab-luxor.com" };

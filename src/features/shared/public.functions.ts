@@ -108,7 +108,7 @@ export const submitFeedback = createServerFn({ method: "POST" })
           staffNames = (st ?? []).map((r) => r.name).join(", ");
         }
         const { sendTemplateEmail } = await import("@/lib/email-templates/send-email");
-        await sendTemplateEmail("feedback-notification", "mohamedhosamm81@gmail.com", {
+        await sendTemplateEmail("feedback-notification", "mhosamm89@gmail.com", {
           templateData: {
             name: f.name, rating: f.rating, category: f.category, message: f.message,
             contact: f.contact || undefined, branch: f.branchSlug, staff: staffNames || undefined,

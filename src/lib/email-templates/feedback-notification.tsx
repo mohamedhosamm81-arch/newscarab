@@ -37,7 +37,7 @@ export const template = {
   component: FeedbackNotification,
   subject: (d: Record<string, any>) => `New Scarab — New ${d['category'] ?? 'feedback'} (${d['rating'] ?? '?'}/5)`,
   displayName: 'Feedback notification',
-  to: 'mohamedhosamm81@gmail.com',
+  to: 'mhosamm89@gmail.com',
   previewData: { name: 'Ahmed Hassan', rating: 5, category: 'compliment', message: 'Thank you for the excellent service.', branch: 'luxor', staff: 'Azhar Reda, Hesham Sharara' },
 } satisfies TemplateEntry
 
