@@ -37,3 +37,16 @@ describe("rating notification recipient", () => {
     expect(resolveRatingRecipient(null, "")).toBeNull();
   });
 });
+
+describe("notification reply-to", () => {
+  it("keeps a real contact email so Reply works", () => {
+    expect(replyToIfValid("guest@example.com")).toBe("guest@example.com");
+    expect(replyToIfValid("  guest@example.com  ")).toBe("guest@example.com");
+  });
+  it("drops a phone number or partial address instead of failing the send", () => {
+    expect(replyToIfValid("01012345678")).toBeUndefined();
+    expect(replyToIfValid("guest@example")).toBeUndefined();
+    expect(replyToIfValid("")).toBeUndefined();
+    expect(replyToIfValid(undefined)).toBeUndefined();
+  });
+});
