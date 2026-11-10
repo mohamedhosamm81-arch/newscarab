@@ -20,11 +20,11 @@ const FeedbackNotification = ({ name, rating, category, message, contact, branch
       <Container style={container}>
         <Heading style={h1}>NEW SCARAB — New feedback</Heading>
         <Hr style={hr} />
-        <Text style={row}><b>Name:</b> {name || '—'}</Text>
+        <Text style={row}><b>From:</b> {name || '—'}</Text>
         <Text style={row}><b>Rating:</b> {rating ? `${rating}/5 ${'★'.repeat(rating)}` : '—'}</Text>
         <Text style={row}><b>Type:</b> {category || '—'}</Text>
         {branch ? <Text style={row}><b>Branch:</b> {branch}</Text> : null}
-        {staff ? <Text style={row}><b>Team member:</b> {staff}</Text> : null}
+        {staff ? <Text style={row}><b>{staff.includes(',') ? 'Rated team members' : 'Rated team member'}:</b> {staff}</Text> : null}
         {contact ? <Text style={row}><b>Contact:</b> {contact}</Text> : null}
         <Text style={row}><b>Message:</b></Text>
         <Text style={msg}>{message || '—'}</Text>
@@ -38,7 +38,7 @@ export const template = {
   subject: (d: Record<string, any>) => `New Scarab — New ${d['category'] ?? 'feedback'} (${d['rating'] ?? '?'}/5)`,
   displayName: 'Feedback notification',
   to: 'mohamedhosamm81@gmail.com',
-  previewData: { name: 'Ahmed Hassan', rating: 5, category: 'compliment', message: 'Thank you for the excellent service.', branch: 'luxor', staff: 'Azhar Reda' },
+  previewData: { name: 'Ahmed Hassan', rating: 5, category: 'compliment', message: 'Thank you for the excellent service.', branch: 'luxor', staff: 'Azhar Reda, Hesham Sharara' },
 } satisfies TemplateEntry
 
 const main = { backgroundColor: '#ffffff', fontFamily: 'Montserrat, Arial, sans-serif' }
