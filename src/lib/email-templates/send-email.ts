@@ -2,6 +2,7 @@ import * as React from "react";
 import { render } from "@react-email/render";
 import { EmailAPIError, sendLovableEmail } from "@lovable.dev/email-js";
 import { TEMPLATES } from "./registry";
+import type { TemplateData } from "./registry";
 
 // Server-only: reads LOVABLE_API_KEY. Never import from client components.
 

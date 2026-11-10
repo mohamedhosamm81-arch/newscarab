@@ -1,11 +1,14 @@
 import type { ComponentType } from "react";
 import { template as feedbackNotification } from "./feedback-notification";
 
+/** Values handed to a template when it is rendered. */
+export type TemplateData = Record<string, unknown>;
+
 export interface TemplateEntry {
-  component: ComponentType<any>;
-  subject: string | ((data: Record<string, any>) => string);
+  component: ComponentType<TemplateData>;
+  subject: string | ((data: TemplateData) => string);
   displayName?: string;
-  previewData?: Record<string, any>;
+  previewData?: TemplateData;
   /** Fixed recipient — overrides caller-provided recipientEmail when set. */
   to?: string;
 }
