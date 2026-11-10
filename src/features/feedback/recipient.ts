@@ -1,7 +1,7 @@
 export const FALLBACK_RECIPIENT_KEY = "rating_fallback_email";
 export const DEVELOPER_RECIPIENT = {
   name: "Mohamed Hossam Developer",
-  email: "mohamedhosamm81@gmail.com",
+  email: "mhosamm89@gmail.com",
 } as const;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -31,4 +31,12 @@ export function resolveRatingRecipient(
   if (isValidEmail(staffEmail)) return staffEmail.trim();
   if (isValidEmail(fallbackEmail)) return fallbackEmail.trim();
   return null;
+}
+
+/**
+ * A reply-to address only when the visitor typed a real email. Anything else (a phone
+ * number, a partial address) makes the whole notification fail to send, so it is dropped.
+ */
+export function replyToIfValid(contact: string | null | undefined): string | undefined {
+  return isValidEmail(contact) ? contact.trim() : undefined;
 }

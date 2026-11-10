@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { getRequestHeader } from "@tanstack/react-start/server";
+import { replyToIfValid } from "@/features/feedback/recipient";
 import { feedbackSchema, LIMITS, localeSchema } from "./schemas";
 import type { PublicData } from "./public-data";
 
@@ -84,18 +85,21 @@ export const submitFeedback = createServerFn({ method: "POST" })
         const valid = (rows ?? []).map((r) => r.id);
         if (valid.length > 0) staffIds = valid;
       }
-      const { data: inserted, error } = await supabaseAdmin.from("feedback").insert(
-        staffIds.map((staffId) => ({
-          branch_id: branch.id,
-          staff_id: staffId,
-          rating: f.rating,
-          category: f.category,
-          sender_name: f.name,
-          message: f.message,
-          contact: f.contact || null,
-          language: f.language,
-        })),
-      ).select("id");
+      const { data: inserted, error } = await supabaseAdmin
+        .from("feedback")
+        .insert(
+          staffIds.map((staffId) => ({
+            branch_id: branch.id,
+            staff_id: staffId,
+            rating: f.rating,
+            category: f.category,
+            sender_name: f.name,
+            message: f.message,
+            contact: f.contact || null,
+            language: f.language,
+          })),
+        )
+        .select("id");
       if (error) {
         console.error("feedback insert failed", error.code);
         return { ok: false, code: "server" };
@@ -108,13 +112,19 @@ export const submitFeedback = createServerFn({ method: "POST" })
           staffNames = (st ?? []).map((r) => r.name).join(", ");
         }
         const { sendTemplateEmail } = await import("@/lib/email-templates/send-email");
-        await sendTemplateEmail("feedback-notification", "mohamedhosamm81@gmail.com", {
+        const replyTo = replyToIfValid(f.contact);
+        await sendTemplateEmail("feedback-notification", "mhosamm89@gmail.com", {
           templateData: {
-            name: f.name, rating: f.rating, category: f.category, message: f.message,
-            contact: f.contact || undefined, branch: f.branchSlug, staff: staffNames || undefined,
+            name: f.name,
+            rating: f.rating,
+            category: f.category,
+            message: f.message,
+            contact: f.contact || undefined,
+            branch: f.branchSlug,
+            staff: staffNames || undefined,
           },
           idempotencyKey: `feedback-notify-${inserted?.[0]?.id ?? crypto.randomUUID()}`,
-          ...(f.contact ? { replyTo: f.contact } : {}),
+          ...(replyTo ? { replyTo } : {}),
         });
       } catch (e) {
         console.error("feedback notification email failed", (e as { code?: string })?.code);

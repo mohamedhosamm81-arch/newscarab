@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { resolveRatingRecipient, selectableEmailRecipients } from "@/features/feedback/recipient";
+import {
+  replyToIfValid,
+  resolveRatingRecipient,
+  selectableEmailRecipients,
+} from "@/features/feedback/recipient";
 import { mailtoHref } from "@/lib/contact";
 
 describe("selectable developer email", () => {
@@ -7,8 +11,8 @@ describe("selectable developer email", () => {
     const developer = selectableEmailRecipients([]).find(
       (recipient) => recipient.name === "Mohamed Hossam Developer",
     );
-    expect(developer?.email).toBe("mohamedhosamm81@gmail.com");
-    expect(mailtoHref(developer?.email)).toBe("mailto:mohamedhosamm81@gmail.com");
+    expect(developer?.email).toBe("mhosamm89@gmail.com");
+    expect(mailtoHref(developer?.email)).toBe("mailto:mhosamm89@gmail.com");
   });
   it("preserves existing staff identities alongside the developer", () => {
     const staff = { name: "Ahmed cashair", email: "ahmed.cashair@newscarab-luxor.com" };
@@ -31,5 +35,18 @@ describe("rating notification recipient", () => {
   });
   it("returns null when neither is set", () => {
     expect(resolveRatingRecipient(null, "")).toBeNull();
+  });
+});
+
+describe("notification reply-to", () => {
+  it("keeps a real contact email so Reply works", () => {
+    expect(replyToIfValid("guest@example.com")).toBe("guest@example.com");
+    expect(replyToIfValid("  guest@example.com  ")).toBe("guest@example.com");
+  });
+  it("drops a phone number or partial address instead of failing the send", () => {
+    expect(replyToIfValid("01012345678")).toBeUndefined();
+    expect(replyToIfValid("guest@example")).toBeUndefined();
+    expect(replyToIfValid("")).toBeUndefined();
+    expect(replyToIfValid(undefined)).toBeUndefined();
   });
 });
