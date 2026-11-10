@@ -84,7 +84,7 @@ export const submitFeedback = createServerFn({ method: "POST" })
         const valid = (rows ?? []).map((r) => r.id);
         if (valid.length > 0) staffIds = valid;
       }
-      const { error } = await supabaseAdmin.from("feedback").insert(
+      const { data: inserted, error } = await supabaseAdmin.from("feedback").insert(
         staffIds.map((staffId) => ({
           branch_id: branch.id,
           staff_id: staffId,
@@ -95,10 +95,29 @@ export const submitFeedback = createServerFn({ method: "POST" })
           contact: f.contact || null,
           language: f.language,
         })),
-      );
+      ).select("id");
       if (error) {
         console.error("feedback insert failed", error.code);
         return { ok: false, code: "server" };
+      }
+      try {
+        let staffNames = "";
+        const ids = staffIds.filter((s): s is string => !!s);
+        if (ids.length) {
+          const { data: st } = await supabaseAdmin.from("staff").select("name").in("id", ids);
+          staffNames = (st ?? []).map((r) => r.name).join(", ");
+        }
+        const { sendTemplateEmail } = await import("@/lib/email-templates/send-email");
+        await sendTemplateEmail("feedback-notification", "mohamedhosamm81@gmail.com", {
+          templateData: {
+            name: f.name, rating: f.rating, category: f.category, message: f.message,
+            contact: f.contact || undefined, branch: f.branchSlug, staff: staffNames || undefined,
+          },
+          idempotencyKey: `feedback-notify-${inserted?.[0]?.id ?? crypto.randomUUID()}`,
+          replyTo: f.contact || undefined,
+        });
+      } catch (e) {
+        console.error("feedback notification email failed", (e as { code?: string })?.code);
       }
       return { ok: true };
     } catch {
