@@ -20,6 +20,7 @@ import { Route as AdminSetupRouteImport } from './routes/admin.setup'
 import { Route as LangBranchSlugRouteImport } from './routes/$lang.branch.$slug'
 import { Route as ApiPublicDataRouteImport } from './routes/api/public/data'
 import { Route as ApiPublicScansRouteImport } from './routes/api/public/scans'
+import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -76,6 +77,12 @@ const ApiPublicScansRoute = ApiPublicScansRouteImport.update({
   path: '/api/public/scans',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LovableEmailTransactionalPreviewRoute =
+  LovableEmailTransactionalPreviewRouteImport.update({
+    id: '/lovable/email/transactional/preview',
+    path: '/lovable/email/transactional/preview',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -89,6 +96,7 @@ export interface FileRoutesByFullPath {
   '/$lang/branch/$slug': typeof LangBranchSlugRoute
   '/api/public/data': typeof ApiPublicDataRoute
   '/api/public/scans': typeof ApiPublicScansRoute
+  '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -100,6 +108,7 @@ export interface FileRoutesByTo {
   '/$lang/branch/$slug': typeof LangBranchSlugRoute
   '/api/public/data': typeof ApiPublicDataRoute
   '/api/public/scans': typeof ApiPublicScansRoute
+  '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -114,6 +123,7 @@ export interface FileRoutesById {
   '/$lang/branch/$slug': typeof LangBranchSlugRoute
   '/api/public/data': typeof ApiPublicDataRoute
   '/api/public/scans': typeof ApiPublicScansRoute
+  '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -129,6 +139,7 @@ export interface FileRouteTypes {
     | '/$lang/branch/$slug'
     | '/api/public/data'
     | '/api/public/scans'
+    | '/lovable/email/transactional/preview'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -140,6 +151,7 @@ export interface FileRouteTypes {
     | '/$lang/branch/$slug'
     | '/api/public/data'
     | '/api/public/scans'
+    | '/lovable/email/transactional/preview'
   id:
     | '__root__'
     | '/'
@@ -153,6 +165,7 @@ export interface FileRouteTypes {
     | '/$lang/branch/$slug'
     | '/api/public/data'
     | '/api/public/scans'
+    | '/lovable/email/transactional/preview'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -163,6 +176,7 @@ export interface RootRouteChildren {
   ResetPasswordRoute: typeof ResetPasswordRoute
   ApiPublicDataRoute: typeof ApiPublicDataRoute
   ApiPublicScansRoute: typeof ApiPublicScansRoute
+  LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -244,6 +258,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicScansRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/lovable/email/transactional/preview': {
+      id: '/lovable/email/transactional/preview'
+      path: '/lovable/email/transactional/preview'
+      fullPath: '/lovable/email/transactional/preview'
+      preLoaderRoute: typeof LovableEmailTransactionalPreviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -279,6 +300,7 @@ const rootRouteChildren: RootRouteChildren = {
   ResetPasswordRoute: ResetPasswordRoute,
   ApiPublicDataRoute: ApiPublicDataRoute,
   ApiPublicScansRoute: ApiPublicScansRoute,
+  LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
