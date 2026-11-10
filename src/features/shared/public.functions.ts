@@ -109,13 +109,14 @@ export const submitFeedback = createServerFn({ method: "POST" })
           staffNames = (st ?? []).map((r) => r.name).join(", ");
         }
         const { sendTemplateEmail } = await import("@/lib/email-templates/send-email");
+        const replyTo = replyToIfValid(f.contact);
         await sendTemplateEmail("feedback-notification", "mhosamm89@gmail.com", {
           templateData: {
             name: f.name, rating: f.rating, category: f.category, message: f.message,
             contact: f.contact || undefined, branch: f.branchSlug, staff: staffNames || undefined,
           },
           idempotencyKey: `feedback-notify-${inserted?.[0]?.id ?? crypto.randomUUID()}`,
-          ...(f.contact ? { replyTo: f.contact } : {}),
+          ...(replyTo ? { replyTo } : {}),
         });
       } catch (e) {
         console.error("feedback notification email failed", (e as { code?: string })?.code);

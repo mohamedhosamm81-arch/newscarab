@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { resolveRatingRecipient, selectableEmailRecipients } from "@/features/feedback/recipient";
+import {
+  replyToIfValid,
+  resolveRatingRecipient,
+  selectableEmailRecipients,
+} from "@/features/feedback/recipient";
 import { mailtoHref } from "@/lib/contact";
 
 describe("selectable developer email", () => {
