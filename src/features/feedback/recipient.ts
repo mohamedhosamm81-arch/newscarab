@@ -37,8 +37,6 @@ export function resolveRatingRecipient(
  * A reply-to address only when the visitor typed a real email. Anything else (a phone
  * number, a partial address) makes the whole notification fail to send, so it is dropped.
  */
-export function replyToIfValid(
-  contact: string | null | undefined,
-): string | undefined {
+export function replyToIfValid(contact: string | null | undefined): string | undefined {
   return isValidEmail(contact) ? contact.trim() : undefined;
 }
