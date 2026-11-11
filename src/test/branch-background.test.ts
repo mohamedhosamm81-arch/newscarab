@@ -13,7 +13,9 @@ describe("branch page background", () => {
     expect(branchBackground("unknown")).toBeNull();
   });
   it("shows the same photo behind the home page as behind the Luxor branch", () => {
-    expect(branchBackground("luxor")).not.toBeNull();
-    expect(branchBackground("luxor")).toBe(branchBackground("luxor"));
+    const home = branchBackground(HOME_BACKGROUND_BRANCH);
+    expect(HOME_BACKGROUND_BRANCH).toBe("luxor");
+    expect(home).toBe(branchBackground("luxor"));
+    expect(home).toMatch(/luxor-branch-bg\.jpeg$/);
   });
 });

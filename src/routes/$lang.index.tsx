@@ -2,7 +2,10 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { usePublicData } from "@/features/shared/usePublicData";
 import { Ltr, SectionHeading } from "@/components/brand";
 import logo from "@/assets/newscarab-logo.jpg.asset.json";
-import { branchBackground } from "@/features/branch/branchBackground";
+import {
+  branchBackground,
+  HOME_BACKGROUND_BRANCH,
+} from "@/features/branch/branchBackground";
 import { BrandIcon } from "@/components/icons";
 import { useI18n } from "@/features/i18n/context";
 import { mailtoHref, safeExternalUrl } from "@/lib/contact";
@@ -31,7 +34,7 @@ function Home() {
   const { t, locale } = useI18n();
   const data = usePublicData();
   const companyMail = mailtoHref(data.companyEmail);
-  const homeBg = branchBackground("luxor");
+  const homeBg = branchBackground(HOME_BACKGROUND_BRANCH);
   return (
     <>
       {homeBg && (
