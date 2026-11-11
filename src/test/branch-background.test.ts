@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { branchBackground } from "@/features/branch/branchBackground";
+import { branchBackground, HOME_BACKGROUND_BRANCH } from "@/features/branch/branchBackground";
 
 describe("branch page background", () => {
   it("shows the shop photo behind the Luxor branch page", () => {
