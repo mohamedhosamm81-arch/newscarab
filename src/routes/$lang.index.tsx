@@ -2,7 +2,10 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { usePublicData } from "@/features/shared/usePublicData";
 import { Ltr, SectionHeading } from "@/components/brand";
 import logo from "@/assets/newscarab-logo.jpg.asset.json";
-import homeBg from "@/assets/home-gold-bg.jpeg.asset.json";
+import {
+  branchBackground,
+  HOME_BACKGROUND_BRANCH,
+} from "@/features/branch/branchBackground";
 import { BrandIcon } from "@/components/icons";
 import { useI18n } from "@/features/i18n/context";
 import { mailtoHref, safeExternalUrl } from "@/lib/contact";
@@ -31,14 +34,17 @@ function Home() {
   const { t, locale } = useI18n();
   const data = usePublicData();
   const companyMail = mailtoHref(data.companyEmail);
+  const homeBg = branchBackground(HOME_BACKGROUND_BRANCH);
   return (
     <>
-      <img
-        src={homeBg.url}
-        alt=""
-        aria-hidden="true"
-        className="fixed inset-0 z-0 h-full w-full object-cover"
-      />
+      {homeBg && (
+        <img
+          src={homeBg}
+          alt=""
+          aria-hidden="true"
+          className="fixed inset-0 z-0 h-full w-full object-cover"
+        />
+      )}
       <div aria-hidden="true" className="branch-bg-veil fixed inset-0 z-0" />
       <div className="relative z-10">
         <h1 className="sr-only">{t("meta.title")}</h1>
