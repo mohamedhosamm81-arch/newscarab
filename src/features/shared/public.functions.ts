@@ -113,7 +113,7 @@ export const submitFeedback = createServerFn({ method: "POST" })
         }
         const { sendTemplateEmail } = await import("@/lib/email-templates/send-email");
         const replyTo = replyToIfValid(f.contact);
-        await sendTemplateEmail("feedback-notification", "mhosamm89@gmail.com", {
+        await sendTemplateEmail("feedback-notification", "malek.accountant@newscarab-luxor.com", {
           templateData: {
             name: f.name,
             rating: f.rating,
