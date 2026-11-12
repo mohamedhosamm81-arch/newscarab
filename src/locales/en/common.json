@@ -53,6 +53,7 @@
   "feedback.contact": "Contact email",
   "feedback.contactPlaceholder": "So we can reply to you",
   "feedback.staff": "Team member",
+  "feedback.staffMulti": "You can choose more than one",
   "feedback.staffNone": "Not specific",
   "feedback.privacy": "Your message is sent to the branch management. Contact details are optional.",
   "feedback.submit": "Send",

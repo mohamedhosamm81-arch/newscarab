@@ -53,6 +53,7 @@
   "feedback.contact": "Correo de contacto",
   "feedback.contactPlaceholder": "Para que podamos responderle",
   "feedback.staff": "Miembro del equipo",
+  "feedback.staffMulti": "Puedes elegir más de uno",
   "feedback.staffNone": "Ninguno en particular",
   "feedback.privacy": "Su mensaje se envía a la dirección de la tienda. Los datos de contacto son opcionales.",
   "feedback.submit": "Enviar",

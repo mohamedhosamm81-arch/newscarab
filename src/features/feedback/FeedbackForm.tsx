@@ -218,6 +218,7 @@ export function FeedbackForm({ branchSlug, staff }: { branchSlug: string; staff:
                     ({t("common.optional")})
                   </span>
                 </p>
+                <p className="mb-2 text-xs text-muted-foreground">{t("feedback.staffMulti")}</p>
                 <Controller
                   control={form.control}
                   name="staffIds"

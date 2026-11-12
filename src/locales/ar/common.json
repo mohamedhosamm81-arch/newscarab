@@ -53,6 +53,7 @@
   "feedback.contact": "البريد الإلكتروني للتواصل",
   "feedback.contactPlaceholder": "لنتمكن من الرد عليك",
   "feedback.staff": "عضو الفريق",
+  "feedback.staffMulti": "يمكنك اختيار أكثر من شخص",
   "feedback.staffNone": "غير محدد",
   "feedback.privacy": "تُرسل رسالتك إلى إدارة الفرع. بيانات التواصل اختيارية.",
   "feedback.submit": "إرسال",
