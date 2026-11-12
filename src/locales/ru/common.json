@@ -53,6 +53,7 @@
   "feedback.contact": "Электронная почта",
   "feedback.contactPlaceholder": "Чтобы мы могли вам ответить",
   "feedback.staff": "Сотрудник",
+  "feedback.staffMulti": "Можно выбрать несколько",
   "feedback.staffNone": "Не указан",
   "feedback.privacy": "Ваше сообщение будет передано руководству бутика. Контактные данные указывать не обязательно.",
   "feedback.submit": "Отправить",

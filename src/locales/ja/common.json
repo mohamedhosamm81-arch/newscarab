@@ -53,6 +53,7 @@
   "feedback.contact": "連絡用メール",
   "feedback.contactPlaceholder": "ご返信のため",
   "feedback.staff": "スタッフ",
+  "feedback.staffMulti": "複数選択できます",
   "feedback.staffNone": "指定なし",
   "feedback.privacy": "メッセージは店舗の管理者に送信されます。連絡先の入力は任意です。",
   "feedback.submit": "送信",
