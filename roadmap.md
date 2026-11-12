@@ -11,7 +11,7 @@
 - [x] TikTok re-added at the user's request (2026-11-02): https://www.tiktok.com/@new.scarab.jewell shown on the landing page under Instagram and Website, in all 13 languages, with its own note icon; stored link row added and the icon rule widened to allow it. Supersedes the removal above.
 - [x] Staff search on Luxor page — removed at the user's request; the team list now shows every member with no search box.
 - [x] Luxor address shown as a gold location card (pin icon + "Open in Google Maps") that opens the branch pin (https://maps.app.goo.gl/4kaEdGhQNr9z8p448) in a new tab, in all 13 languages.
-- [ ] Automatically email each submitted feedback message to mhosamm89@gmail.com with sender name, rating, feedback type and message — replaces Malek as recipient per 2026-11-09 request; blocked: no sender email domain configured, owner must complete email domain setup before integration and delivery verification.
+- [x] Automatically email each submitted feedback message to malek.accountant@newscarab-luxor.com (changed 2026-11-12).
 - [x] Stage 4: Admin panel (login + authenticator app, setup, staff/branches/links/translations editing, ratings inbox + CSV, visit stats, activity log, QR tool)
 - [x] Stage 5: sitemap, security headers, README, final checklist audit
 - [ ] Verify admin end-to-end (MFA, edits, activity log) — owner account now created; password update and authenticator enrollment still pending, so admin data access stays blocked by design
