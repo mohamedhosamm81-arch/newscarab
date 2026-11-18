@@ -39,6 +39,8 @@ function Home() {
           src={homeBg}
           alt=""
           aria-hidden="true"
+          decoding="async"
+          fetchPriority="high"
           className="fixed inset-0 z-0 h-full w-full object-cover"
         />
       )}

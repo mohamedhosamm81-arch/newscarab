@@ -50,6 +50,8 @@ function BranchPage() {
             src={bg}
             alt=""
             aria-hidden="true"
+            decoding="async"
+            fetchPriority="high"
             className="fixed inset-0 z-0 h-full w-full object-cover"
           />
           <div aria-hidden="true" className="branch-bg-veil fixed inset-0 z-0" />
