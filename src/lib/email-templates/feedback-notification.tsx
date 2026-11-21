@@ -72,7 +72,7 @@ export const template = {
   subject: (data: TemplateData) =>
     `New Scarab — New ${textOf(data, "category") ?? "feedback"} (${ratingOf(data) ?? "?"}/5)`,
   displayName: "Feedback notification",
-  to: "newscarab1@gmail.com",
+  to: "newscarab@newscarab-luxor.com",
   previewData: {
     name: "Ahmed Hassan",
     rating: 5,
