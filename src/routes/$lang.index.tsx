@@ -1,8 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { usePublicData } from "@/features/shared/usePublicData";
 import { Ltr, SectionHeading } from "@/components/brand";
-import logo from "@/assets/newscarab-logo.jpg.asset.json";
-import { branchBackground, HOME_BACKGROUND_BRANCH } from "@/features/branch/branchBackground";
+import logoWebp from "@/assets/newscarab-logo.webp";
+import {
+  BG_SIZES,
+  BG_SRCSET,
+  bgPreloadLink,
+  branchBackground,
+  HOME_BACKGROUND_BRANCH,
+} from "@/features/branch/branchBackground";
 import { BrandIcon } from "@/components/icons";
 import { useI18n } from "@/features/i18n/context";
 import { mailtoHref, safeExternalUrl } from "@/lib/contact";
@@ -22,7 +28,7 @@ export const Route = createFileRoute("/$lang/")({
       { name: "twitter:card", content: "summary" },
       { property: "og:url", content: siteUrl(`/${params.lang}`) },
     ],
-    links: publicPageLinks(params.lang),
+    links: [bgPreloadLink, ...publicPageLinks(params.lang)],
   }),
   component: Home,
 });
@@ -39,6 +45,8 @@ function Home() {
           src={homeBg}
           alt=""
           aria-hidden="true"
+          srcSet={BG_SRCSET}
+          sizes={BG_SIZES}
           decoding="async"
           fetchPriority="high"
           className="fixed inset-0 z-0 h-full w-full object-cover"
@@ -48,7 +56,14 @@ function Home() {
       <div className="relative z-10">
         <h1 className="sr-only">{t("meta.title")}</h1>
         <div className="logo-frame mx-auto mb-10">
-          <img src={logo.url} alt="New Scarab Jewellery" className="block w-full" />
+          <img
+            src={logoWebp}
+            alt="New Scarab Jewellery"
+            width={480}
+            height={352}
+            fetchPriority="high"
+            className="block h-auto w-full"
+          />
         </div>
         <ul className="flex flex-col gap-3">
           {data.branches.map((b) => (

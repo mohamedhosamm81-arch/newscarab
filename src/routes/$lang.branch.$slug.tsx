@@ -6,7 +6,12 @@ import { DEPARTMENTS } from "@/data/seed";
 import { StaffCard } from "@/features/branch/StaffCard";
 import { FeedbackForm } from "@/features/feedback/FeedbackForm";
 import { useI18n } from "@/features/i18n/context";
-import { branchBackground } from "@/features/branch/branchBackground";
+import {
+  BG_SIZES,
+  BG_SRCSET,
+  bgPreloadLink,
+  branchBackground,
+} from "@/features/branch/branchBackground";
 import { branchMapsUrl } from "@/features/branch/branchMaps";
 import { BranchLocation } from "@/features/branch/BranchLocation";
 import { publicPageLinks, siteUrl } from "@/lib/site-config";
@@ -28,7 +33,7 @@ export const Route = createFileRoute("/$lang/branch/$slug")({
       { name: "twitter:card", content: "summary" },
       { property: "og:url", content: siteUrl(`/${params.lang}/branch/${params.slug}`) },
     ],
-    links: publicPageLinks(params.lang, `/branch/${params.slug}`),
+    links: [bgPreloadLink, ...publicPageLinks(params.lang, `/branch/${params.slug}`)],
   }),
   component: BranchPage,
 });
@@ -50,6 +55,8 @@ function BranchPage() {
             src={bg}
             alt=""
             aria-hidden="true"
+            srcSet={BG_SRCSET}
+            sizes={BG_SIZES}
             decoding="async"
             fetchPriority="high"
             className="fixed inset-0 z-0 h-full w-full object-cover"

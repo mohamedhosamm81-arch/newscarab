@@ -11,3 +11,10 @@ describe("site background", () => {
     expect(branchBackground(HOME_BACKGROUND_BRANCH)).toBe(branchBackground("giza"));
   });
 });
+
+describe("mobile background", () => {
+  it("offers a smaller phone-sized background first", async () => {
+    const { BG_SRCSET } = await import("@/features/branch/branchBackground");
+    expect(BG_SRCSET).toMatch(/site-bg-mobile\.webp 720w/);
+  });
+});
