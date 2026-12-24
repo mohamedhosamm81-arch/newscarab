@@ -12,6 +12,18 @@ const common = {
 
 export function BrandIcon({ name }: { name: LinkIcon | "mail" }) {
   switch (name) {
+    case "facebook":
+      return (
+        <svg {...common}>
+          <path d="M14 21v-8h3l.5-4H14V7c0-1.2.4-2 2-2h2V2.5c-.7-.1-1.7-.2-3-.2-3 0-5 1.8-5 5V9H7v4h3v8" />
+        </svg>
+      );
+    case "x":
+      return (
+        <svg {...common}>
+          <path d="M4 3h4l12 18h-4L4 3Zm16 0-7 8M4 21l7-8" />
+        </svg>
+      );
     case "instagram":
       return (
         <svg {...common}>

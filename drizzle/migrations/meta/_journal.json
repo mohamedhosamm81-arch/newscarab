@@ -78,6 +78,13 @@
       "when": 1793399213636,
       "tag": "0010_admin_removal_requires_server_reauthentication",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1798119396792,
+      "tag": "0011_allow_optional_official_social_links",
+      "breakpoints": true
     }
   ]
 }

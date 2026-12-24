@@ -20,6 +20,7 @@ export type Database = {
           must_change_password: boolean
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           must_change_password?: boolean
@@ -38,6 +39,7 @@ export type Database = {
           updated_at: string
           value: string
         }
+        ComputedFields: never
         Insert: {
           key: string
           updated_at?: string
@@ -55,6 +57,7 @@ export type Database = {
           claimed: boolean
           id: boolean
         }
+        ComputedFields: never
         Insert: {
           claimed?: boolean
           id?: boolean
@@ -75,6 +78,7 @@ export type Database = {
           row_id: string | null
           table_name: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_id?: string | null
@@ -103,6 +107,7 @@ export type Database = {
           locale: string
           name: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           branch_id: string
@@ -138,6 +143,7 @@ export type Database = {
           slug: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           coming_soon?: boolean
@@ -178,6 +184,7 @@ export type Database = {
           staff_id: string | null
           status: Database["public"]["Enums"]["feedback_status"]
         }
+        ComputedFields: never
         Insert: {
           branch_id: string
           category: Database["public"]["Enums"]["feedback_category"]
@@ -236,6 +243,7 @@ export type Database = {
           link_id: string
           locale: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           label: string
@@ -267,6 +275,7 @@ export type Database = {
           sort_order: number
           url: string
         }
+        ComputedFields: never
         Insert: {
           icon: string
           id?: string
@@ -292,6 +301,7 @@ export type Database = {
           id: number
           key_hash: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           created_at?: string
@@ -315,6 +325,7 @@ export type Database = {
           path: string
           source: Database["public"]["Enums"]["scan_source"]
         }
+        ComputedFields: never
         Insert: {
           branch_id?: string | null
           created_at?: string
@@ -344,15 +355,16 @@ export type Database = {
       site_settings: {
         Row: {
           key: string
-          value: Json
+          value: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           key: string
-          value: Json
+          value: NonNullable<Json>
         }
         Update: {
           key?: string
-          value?: Json
+          value?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -362,6 +374,7 @@ export type Database = {
           locale: string
           value: string
         }
+        ComputedFields: never
         Insert: {
           key: string
           locale: string
@@ -394,6 +407,7 @@ export type Database = {
           sort_order: number
           title: string | null
         }
+        ComputedFields: never
         Insert: {
           branch_id: string
           department: Database["public"]["Enums"]["department"]
@@ -434,6 +448,7 @@ export type Database = {
           staff_id: string
           title: string | null
         }
+        ComputedFields: never
         Insert: {
           id?: string
           locale: string
@@ -464,6 +479,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -481,15 +497,21 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      admin_password_change_required: { Args: never; Returns: boolean }
-      admin_setup_is_open: { Args: never; Returns: boolean }
+      admin_password_change_required: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
+      admin_setup_is_open: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       claim_first_admin: { Args: { _user_id: string }; Returns: boolean }
       consume_visitor_limit: {
         Args: { _action: string; _key: string; _limit: number }
         Returns: boolean
       }
       get_public_snapshot: { Args: { _locale: string }; Returns: Json }
-      get_visit_stats: { Args: never; Returns: Json }
+      get_visit_stats: { Args: Record<PropertyKey, never>; Returns: Json }
       grant_additional_admin: {
         Args: { _actor: string; _user_id: string }
         Returns: boolean
@@ -501,8 +523,11 @@ export type Database = {
         }
         Returns: boolean
       }
-      is_mfa_admin: { Args: never; Returns: boolean }
-      purge_expired_rate_limits: { Args: never; Returns: undefined }
+      is_mfa_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      purge_expired_rate_limits: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       record_public_scan: {
         Args: {
           _branch_slug?: string

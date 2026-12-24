@@ -1,5 +1,6 @@
 # New Scarab roadmap (brief: uploaded spec)
 
+- [x] Official links: admin fields for Facebook and X; saving a blank URL hides any official link and saving HTTPS shows it automatically. Existing rows preserved; missing platforms are created on save. 105 tests pass, changed-source lint and build pass, browser confirms empty links stay hidden and admin stays gated. Already-applied/superseded entries 0002–0010 were recorded without replaying old SQL; their original source was restored afterward for fresh-database portability. Migration 0011 widens only official link validation.
 - [x] Replace inactive device-only email buttons with Gmail/Outlook/device-email choices across staff, developer and branch contacts; no sending or stored-data changes.
 - [x] Show Mohamed Hossam Developer as a "Developer" section inside the team area on branch pages (13 languages, mailto), kept out of stored staff records.
 - [x] Move the language button to the top of every public page (renders once in the /$lang layout; right in LTR, left in RTL).

@@ -2,7 +2,7 @@
 export const DEPARTMENTS = ["management", "accounting", "cashier", "sales", "delivery"] as const;
 export type Department = (typeof DEPARTMENTS)[number];
 
-export type LinkIcon = "instagram" | "website" | "tiktok";
+export type LinkIcon = "instagram" | "website" | "tiktok" | "facebook" | "x";
 export interface SiteLink {
   id: string;
   label: string;
